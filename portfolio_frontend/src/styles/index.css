@@ -3,14 +3,17 @@
 /*
  * Design tokens
  * Neutral, soft palette (off-white surfaces, charcoal ink) with a small
- * green/yellow accent reserved for details. Change the accent here only.
+ * purple accent reserved for details. Change the accent tokens here only.
  */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Caveat', 'Segoe Script', cursive;
 
   --color-page: #f9f9f9;
   --color-panel: #ffffff;
   --color-tile: #f3f3f3;
+  --color-bubble: #ebebeb;
+
   --color-ink: #333333;
   --color-ink-soft: #666666;
   --color-ink-muted: #999999;
@@ -20,11 +23,13 @@
   --color-placeholder-strong: #bdbdbd;
   --color-mascot: #777777;
 
-  --color-accent: #BC46F0;
-  --color-accent-soft: #EAD7EF;
+  --color-accent: #bc46f0;
+  --color-accent-soft: #ead7ef;
 
   --radius-card: 1.5rem;
   --radius-tile: 1rem;
+  --radius-control: 0.75rem;
+
   --shadow-soft: 0 2px 6px rgb(0 0 0 / 0.2);
   --shadow-icon: 0 2px 8px rgb(0 0 0 / 0.12);
 }
@@ -33,6 +38,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
   }
 
   body {

@@ -27,7 +27,7 @@ export function ShowcaseSection({ id, title, subtitle, effect, tone, items, rend
   const titleId = `${id}-title`
 
   return (
-    <section ref={scope} id={id} aria-labelledby={titleId} className={`py-[72px] sm:py-[100px] ${tone === 'muted' ? 'bg-page' : 'bg-panel'}`}>
+    <section ref={scope} id={id} aria-labelledby={titleId} className={`py-16 sm:py-24 ${tone === 'muted' ? 'bg-page' : 'bg-panel'}`}>
       <SectionTitle id={titleId} title={title} subtitle={subtitle} effect={effect} />
       <Container>
         <ul className="grid gap-4 py-6 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">

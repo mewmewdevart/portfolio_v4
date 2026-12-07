@@ -101,7 +101,7 @@ export function SectionTitle({ id, title, subtitle, effect }: SectionTitleProps)
           {renderVisualTitle()}
         </span>
       </h2>
-      <p data-subtitle className="mt-1 text-[11px] font-light tracking-[0.4em] text-ink">
+      <p data-subtitle className="mt-1 text-xs font-normal tracking-[0.3em] text-ink-soft">
         {Array.from(subtitle).map((char, index) => <span key={index} className="inline-block">{char === ' ' ? ' ' : char}</span>)}
       </p>
     </div>

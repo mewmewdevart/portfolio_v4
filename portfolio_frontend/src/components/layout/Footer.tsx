@@ -1,4 +1,5 @@
 import { siteConfig } from '../../data/site'
+import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
 import { SocialLinks } from '../ui/SocialLinks'
 import { TileField } from '../ui/TileField'
@@ -11,7 +12,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-panel py-[72px] sm:py-[100px]">
+    <footer id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-panel py-16 sm:py-24">
       <Container className="relative lg:grid lg:grid-cols-[minmax(0,324px)_1fr_minmax(0,324px)] lg:items-center lg:gap-8">
         <TileField side="left" rows={3} className="hidden lg:block" />
 
@@ -20,13 +21,10 @@ export function Footer() {
             Contato
           </h2>
           <SocialLinks />
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="rounded-full bg-ink px-8 py-3 text-[15px] font-extrabold tracking-wider text-white shadow-soft transition-transform hover:scale-105"
-          >
+          <ButtonLink href={`mailto:${siteConfig.email}`} size="md">
             Fale comigo
-          </a>
-          <p className="mt-8 text-[10px] leading-relaxed text-ink-soft">
+          </ButtonLink>
+          <p className="mt-6 text-[11px] leading-relaxed text-ink-soft">
             Todos os vídeos, imagens e textos deste site
             <br />
             não podem ser reproduzidos sem autorização.

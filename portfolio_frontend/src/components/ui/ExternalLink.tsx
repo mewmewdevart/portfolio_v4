@@ -1,17 +1,22 @@
-import type { ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ReactNode } from 'react'
 
-interface ExternalLinkProps {
+interface ExternalLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel'> {
   href: string
   children: ReactNode
-  className?: string
 }
 
-/** Link that opens in a new tab and announces it to screen readers. */
-export function ExternalLink({ href, children, className = '' }: ExternalLinkProps) {
+/** Link that opens in a new tab and announces it consistently to screen readers. */
+export function ExternalLink({ href, children, 'aria-label': ariaLabel, ...props }: ExternalLinkProps) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={ariaLabel ? `${ariaLabel} (abre em uma nova aba)` : undefined}
+      {...props}
+    >
       {children}
-      <span className="sr-only"> (abre em uma nova aba)</span>
+      {!ariaLabel && <span className="sr-only"> (abre em uma nova aba)</span>}
     </a>
   )
 }

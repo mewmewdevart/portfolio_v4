@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navItems } from '../../data/site'
+import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
 import { Logo } from './Logo'
 
@@ -30,7 +31,7 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="relative text-[13px] tracking-wider text-ink uppercase after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+                  className="relative text-xs font-medium tracking-[0.18em] text-ink uppercase after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
                 >
                   {item.label}
                 </a>
@@ -40,12 +41,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#contato"
-            className="hidden rounded-full bg-ink px-5 py-2.5 text-xs font-bold tracking-wider text-white shadow-soft transition-transform hover:scale-105 sm:inline-flex"
-          >
+          <ButtonLink href="#contato" size="md" className="hidden sm:inline-flex">
             Contato
-          </a>
+          </ButtonLink>
           <button
             type="button"
             className="grid size-10 place-items-center rounded-full text-ink md:hidden"
@@ -65,7 +63,7 @@ export function Header() {
         <ul className="flex flex-col items-center gap-1 py-6">
           {[...navItems, { label: 'Contato', href: '#contato' as const }].map((item) => (
             <li key={item.href}>
-              <a href={item.href} onClick={closeMenu} className="block px-6 py-3 text-sm tracking-[0.3em] text-ink uppercase">
+              <a href={item.href} onClick={closeMenu} className="block px-6 py-3 text-sm font-medium tracking-[0.25em] text-ink uppercase">
                 {item.label}
               </a>
             </li>
