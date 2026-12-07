@@ -18,16 +18,18 @@ export const navItems: NavItem[] = [
 ]
 
 export const mascotMessages = [
-  'Oi! Sou a Larissa — Frontend Software Developer na F1RST (Santander).',
-  'Código limpo, acessibilidade (WCAG) e Core Web Vitals na prática.',
-  'React, Angular, TypeScript, Design Systems e IA no fluxo de dev.',
-  'Do design de jogos e web design à arquitetura de grandes plataformas.',
+  'Olá! Sou a Larissa, Dev Frontend na F1RST (Santander).',
+  'Construo interfaces acessíveis (WCAG) e de alta performance.',
+  'React, Angular, TypeScript, Design Systems e IA aplicada!',
+  'De Design de Jogos e Pixel Art à arquitetura web escalável.',
 ] as const
 
 export const profile = {
   bio: [
-    'Frontend Software Developer na F1RST (Santander), atuando no Portal do Desenvolvedor (BaaS) com foco em arquitetura, performance, SEO técnico, segurança e UX.',
-    'Com base em Engenharia de Software (42), Web Design (FIAP) e Design de Jogos, uno React, Angular, TypeScript, acessibilidade (WCAG) e IA aplicada para criar soluções inclusivas e escaláveis.',
+    'Frontend Software Developer na F1RST (Santander), contribuindo para o Portal do Desenvolvedor (BaaS) com foco em arquitetura, performance, SEO técnico, segurança e UX.',
+    // 'Experiência com React, Angular, TypeScript, Design Systems, APIs REST e aplicação de Inteligência Artificial para acelerar entregas, automatizar processos e apoiar análises técnicas.',
+    // 'Atuação guiada por Secure by Design, acessibilidade digital (WCAG / ABNT NBR 17225), Core Web Vitals e padronização de interfaces.',
+    // 'Com formação em Design de Jogos, Engenharia de Software (42) e Web Design (FIAP), combino UX, criatividade e engenharia para gerar impacto real.',
   ],
 }
 
@@ -38,15 +40,15 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: 'Qualidade',
-    items: ['Acessibilidade (WCAG / NBR 17225)', 'Core Web Vitals', 'SEO & AEO Técnico', 'Secure by Design', 'Testes E2E (Cypress)', 'Pixel Perfect'],
+    items: ['WCAG & NBR 17225', 'Core Web Vitals', 'SEO & AEO Técnico', 'Secure by Design', 'Cypress', 'Pixel Perfect'],
   },
   {
     label: 'Design',
-    items: ['Design Systems', 'Figma', 'UX / UI', 'Web Design', 'Design de Jogos', 'Pixel Art'],
+    items: ['Design Systems', 'Figma', 'UX / UI', 'Pixel Art', 'Design de Jogos', 'Web Design'],
   },
   {
     label: 'Atuação',
-    items: ['APIs REST & GraphQL', 'Microfrontends', 'Portais BaaS', 'Marketplaces', 'IA na Engenharia'],
+    items: ['APIs REST', 'GraphQL', 'IA Aplicada à Engenharia', 'Microfrontends', 'Marketplaces', 'Portais BaaS'],
   },
 ]
 
