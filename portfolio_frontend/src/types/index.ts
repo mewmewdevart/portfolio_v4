@@ -8,7 +8,17 @@ export interface SkillGroup {
   items: string[]
 }
 
-export type ProjectRole = 'Design' | 'Animação' | 'Front-end' | 'Back-end'
+export type ProjectRole =
+  | 'Design'
+  | 'Design System'
+  | 'UX/UI'
+  | 'Pixel Art'
+  | 'Game Design'
+  | 'Animação'
+  | 'Front-end'
+  | 'Arquitetura'
+  | 'Acessibilidade'
+  | 'Back-end'
 
 export type SectionTone = 'muted' | 'white'
 
@@ -38,7 +48,7 @@ export interface ShowcaseSectionConfig {
   items: ShowcaseItem[]
 }
 
-export type SocialNetwork = 'github' | 'linkedin' | 'instagram' | 'behance' | 'figma'
+export type SocialNetwork = 'github' | 'linkedin' | 'behance' | 'figma' | 'codepen'
 
 export interface SocialLink {
   network: SocialNetwork

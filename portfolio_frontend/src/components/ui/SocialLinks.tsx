@@ -6,10 +6,10 @@ import { Tooltip } from './Tooltip'
 
 const hoverBrandClasses: Record<SocialNetwork, string> = {
   figma: 'hover:bg-[#F24E1E] hover:text-white focus-visible:bg-[#F24E1E] focus-visible:text-white',
-  instagram: 'hover:bg-[#E4405F] hover:text-white focus-visible:bg-[#E4405F] focus-visible:text-white',
   linkedin: 'hover:bg-[#0A66C2] hover:text-white focus-visible:bg-[#0A66C2] focus-visible:text-white',
   github: 'hover:bg-[#24292F] hover:text-white focus-visible:bg-[#24292F] focus-visible:text-white',
   behance: 'hover:bg-[#1769FF] hover:text-white focus-visible:bg-[#1769FF] focus-visible:text-white',
+  codepen: 'hover:bg-[#1E1F26] hover:text-white focus-visible:bg-[#1E1F26] focus-visible:text-white',
 }
 
 /** Row of round white icon buttons (used in the profile and the footer). */

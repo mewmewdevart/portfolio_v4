@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.exemplo.com.br/sitemap.xml
+Sitemap: https://mewmewdevart.github.io/sitemap.xml

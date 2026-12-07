@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-panel py-16 sm:py-24">
       <Container className="relative lg:grid lg:grid-cols-[minmax(0,324px)_1fr_minmax(0,324px)] lg:items-center lg:gap-8">
-        <TileField side="left" rows={3} className="hidden lg:block" />
+        <TileField side="left" rows={3} minWidth={1024} className="hidden lg:block" />
 
         <div className="mx-auto flex max-w-[400px] flex-col items-center gap-6 px-6 text-center">
           <h2 id="contact-title" className="sr-only">
@@ -22,16 +22,16 @@ export function Footer() {
             Fale comigo
           </ButtonLink>
           <p className="mt-6 text-[11px] leading-relaxed text-ink-soft">
-            Todos os vídeos, imagens e textos deste site
+            {siteConfig.name} · {siteConfig.role}
             <br />
-            não podem ser reproduzidos sem autorização.
+            {siteConfig.location}
           </p>
           <p className="text-[11px] text-ink-muted">
-            © {currentYear} {siteConfig.shortName}.
+            © {currentYear} {siteConfig.shortName}. Todos os direitos reservados.
           </p>
         </div>
 
-        <TileField side="right" rows={3} className="hidden lg:block" />
+        <TileField side="right" rows={3} minWidth={1024} className="hidden lg:block" />
       </Container>
     </footer>
   )
