@@ -13,24 +13,6 @@ interface ProjectDetailPageProps {
 const DEFAULT_DOCUMENT_TITLE = `${siteConfig.name} · ${siteConfig.role} & Web Designer`
 const PLACEHOLDER_SRC = '/images/placeholder.svg'
 
-const SATELLITE_SLOTS = [
-  {
-    key: 'bottom-right',
-    desktopClass: 'sm:bottom-10 sm:right-[2%] sm:z-20 sm:w-[34%] aspect-[4/3]',
-    mobileClass: 'aspect-[4/3]',
-  },
-  {
-    key: 'top-left',
-    desktopClass: 'sm:top-1 sm:left-0 sm:z-20 sm:w-[23%] aspect-[3/2]',
-    mobileClass: 'aspect-[3/2]',
-  },
-  {
-    key: 'bottom-left',
-    desktopClass: 'sm:bottom-0 sm:left-[5%] sm:z-20 sm:w-[15%] aspect-[6/5]',
-    mobileClass: 'aspect-[6/5]',
-  },
-] as const
-
 /** Blog-style project detail page sharing the portfolio's Header, Footer, and visual tokens. */
 export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const scope = useRef<HTMLDivElement>(null)
@@ -68,18 +50,12 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const relatedProjects = getRelatedProjects(project)
   const categoryLabel = sectionLabels[project.categoria]
   const backHref = `#${project.categoria}`
-  const galleryItems = project.gallery.slice(0, 6)
-  const mainImage = galleryItems[0] ?? (project.image ? { src: project.image, alt: project.imageLabel ?? project.title } : null)
-  const satelliteItems = SATELLITE_SLOTS.map((slot, index) => {
-    const entry = galleryItems[index + 1]
-    return {
-      ...slot,
-      src: entry?.src ?? PLACEHOLDER_SRC,
-      alt: entry?.alt ?? '',
-      isPlaceholder: !entry,
-    }
-  })
-  const extraImage = galleryItems[5]
+  const desktopScreen = project.image
+    ? { src: project.image, alt: project.imageLabel ?? project.title }
+    : null
+  const mobileScreen = project.mobileImage
+    ? { src: project.mobileImage, alt: project.mobileImageLabel ?? project.title, isPlaceholder: false }
+    : { src: PLACEHOLDER_SRC, alt: '', isPlaceholder: true }
 
   return (
     <div ref={scope}>
@@ -145,82 +121,73 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           </Container>
         </header>
 
-        {/* Moodboard em colagem com tela principal ao centro e placeholders ao redor */}
-        <div className="bg-bubble py-8">
+        {/* Vitrine em máscaras de dispositivos móveis (Tablet atrás + Smartphone à frente) */}
+        <div className="bg-bubble py-8 sm:py-12">
           <Container width="wide">
-            <div className="relative mx-auto max-w-[1280px] sm:py-6">
-              {/* Satélites sobrepostos no desktop/tablet */}
-              {satelliteItems.map((slot) => (
-                <figure
-                  key={slot.key}
-                  aria-hidden={slot.isPlaceholder || undefined}
-                  className={`hidden overflow-hidden rounded-tile border-[6px] border-white bg-white sm:absolute sm:block md:border-[8px] ${slot.desktopClass}`}
-                >
-                  <img
-                    src={slot.src}
-                    alt={slot.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="block size-full object-cover"
-                  />
-                </figure>
-              ))}
-
-              {/* Tela principal centralizada sem cortes */}
-              <figure className="relative z-10 mx-auto w-full overflow-hidden rounded-card border-[6px] border-white bg-white sm:w-[68%] sm:border-[10px] md:w-[66%]">
-                {mainImage ? (
-                  <img
-                    src={mainImage.src}
-                    alt={mainImage.alt}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="block h-auto w-full"
-                  />
-                ) : (
-                  <div className="relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-page via-panel to-accent-soft/45 p-6 sm:p-10">
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="rounded-full border border-line bg-panel px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] text-ink-soft uppercase">
-                        {project.context ?? categoryLabel}
-                      </span>
-                      <span className="font-script text-2xl font-semibold text-ink sm:text-3xl">
-                        {siteConfig.shortName}
-                        <span className="text-accent">.</span>
-                      </span>
+            <div className="relative mx-auto max-w-[960px] sm:pr-14 md:pr-24">
+              {/* Tablet (imagem atrás da máscara) */}
+              <figure className="relative z-0 mx-auto w-full max-w-[780px]">
+                <div className="absolute inset-x-[3.3%] inset-y-[4.1%] z-0 overflow-hidden rounded-[12px] bg-white">
+                  {desktopScreen ? (
+                    <img
+                      src={desktopScreen.src}
+                      alt={desktopScreen.alt}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="block size-full object-contain object-center"
+                    />
+                  ) : (
+                    <div className="flex size-full flex-col justify-between bg-gradient-to-br from-page via-panel to-accent-soft/45 p-5 sm:p-10">
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="rounded-full border border-line bg-panel px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-ink-soft uppercase sm:text-[11px]">
+                          {project.context ?? categoryLabel}
+                        </span>
+                        <span className="font-script text-xl font-semibold text-ink sm:text-3xl">
+                          {siteConfig.shortName}
+                          <span className="text-accent">.</span>
+                        </span>
+                      </div>
+                      <div className="max-w-[540px]">
+                        <p className="text-base leading-snug font-bold text-ink sm:text-2xl">{project.title}</p>
+                        <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-ink-soft sm:text-sm">{project.subtitle}</p>
+                      </div>
                     </div>
-                    <div className="max-w-[620px]">
-                      <p className="text-xl leading-snug font-bold text-ink sm:text-3xl">{project.title}</p>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-soft sm:text-sm">{project.subtitle}</p>
-                    </div>
-                  </div>
-                )}
+                  )}
+                </div>
+                <img
+                  src="/images/devices/tablet-frame.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={1024}
+                  height={784}
+                  className="pointer-events-none relative z-10 block h-auto w-full select-none"
+                />
               </figure>
 
-              {/* 6ª imagem opcional caso o projeto tenha 6 capturas */}
-              {extraImage && (
-                <figure className="hidden overflow-hidden rounded-tile border-[6px] border-white bg-white sm:absolute sm:bottom-2 sm:left-[38%] sm:z-20 sm:block sm:w-[22%] md:border-[8px]">
-                  <img src={extraImage.src} alt={extraImage.alt} loading="lazy" decoding="async" className="block h-auto w-full" />
-                </figure>
-              )}
-
-              {/* Grade compacta das miniaturas no mobile */}
-              <div className="mt-4 grid grid-cols-3 items-start gap-3 sm:hidden">
-                {satelliteItems.map((slot) => (
-                  <figure
-                    key={`mobile-${slot.key}`}
-                    aria-hidden={slot.isPlaceholder || undefined}
-                    className={`overflow-hidden rounded-tile border-[5px] border-white bg-white ${slot.mobileClass}`}
-                  >
-                    <img
-                      src={slot.src}
-                      alt={slot.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="block size-full object-cover"
-                    />
-                  </figure>
-                ))}
-              </div>
+              {/* Smartphone (imagem atrás da máscara, sobreposto à frente no canto direito) */}
+              <figure
+                aria-hidden={mobileScreen.isPlaceholder || undefined}
+                className="relative z-20 mx-auto mt-6 w-[180px] sm:absolute sm:right-2 sm:-bottom-3 sm:mt-0 sm:w-[205px] md:right-4 md:w-[230px]"
+              >
+                <div className="absolute inset-x-[6.9%] top-[4.3%] bottom-[5.3%] z-0 overflow-hidden rounded-[14px] bg-white">
+                  <img
+                    src={mobileScreen.src}
+                    alt={mobileScreen.alt}
+                    loading="eager"
+                    decoding="async"
+                    className="block size-full object-cover object-top"
+                  />
+                </div>
+                <img
+                  src="/images/devices/phone-frame.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={290}
+                  height={605}
+                  className="pointer-events-none relative z-10 block h-auto w-full drop-shadow-lg select-none"
+                />
+              </figure>
             </div>
           </Container>
         </div>
