@@ -1,10 +1,10 @@
-import type { Banner, NavItem, SkillGroup, SocialLink } from '../types'
+import type { NavItem, SkillGroup, SocialLink } from '../types'
 
 /** Global site configuration. Replace the placeholders with real data. */
 export const siteConfig = {
-  name: 'Seu Nome',
-  shortName: 'seunome',
-  role: 'Desenvolvedor(a) Front-end & Motion Designer',
+  name: 'Larissa C. Benedito',
+  shortName: 'MewMewDevArt',
+  role: 'Desenvolvedora FrontEnd & Designer',
   location: 'Brasil',
   email: 'contato@exemplo.com.br',
   url: 'https://www.exemplo.com.br',
@@ -33,13 +33,6 @@ export const skillGroups: SkillGroup[] = [
   { label: 'Ferramentas', items: ['Lorem', 'Ipsum', 'Dolor'] },
   { label: 'Áreas', items: ['Lorem ipsum', 'Dolor sit', 'Amet consectetur', 'Adipiscing elit', 'Sed do'] },
   { label: 'Gosto de', items: ['Lorem', 'Ipsum', 'Dolor', 'Sit', 'Amet', 'Elit'] },
-]
-
-export const banners: Banner[] = [
-  { id: 'banner-1', label: 'Lorem ipsum', href: '#design' },
-  { id: 'banner-2', label: 'Dolor sit', href: '#web' },
-  { id: 'banner-3', label: 'Amet elit', href: '#blog' },
-  { id: 'banner-4', label: 'Sed tempor', href: '#oss' },
 ]
 
 export const socialLinks: SocialLink[] = [

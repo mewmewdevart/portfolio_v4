@@ -1,11 +1,14 @@
 import { siteConfig } from '../../data/site'
 
-/** Text wordmark in Inter. Replace with an SVG logo when available. */
-export function Logo({ className = 'text-2xl' }: { className?: string }) {
+/** Header brand mark combining logo icon and handwriting wordmark. */
+export function Logo({ className = 'text-3xl' }: { className?: string }) {
   return (
-    <span className={`font-sans leading-none font-semibold tracking-tight text-ink ${className}`}>
-      {siteConfig.shortName}
-      <span className="text-accent">.</span>
+    <span className={`flex items-center gap-2 font-script leading-none font-semibold text-ink ${className}`}>
+      <img src="/logo.svg" alt="" className="w-15" />
+      <span>
+        {siteConfig.shortName}
+        <span className="text-accent">.</span>
+      </span>
     </span>
   )
 }

@@ -19,7 +19,6 @@ export function HeroSection() {
           .from('[data-hero-dot]', { scale: 0, duration: 0.4, ease: 'back.out(3)' })
           .from('[data-mascot]', { yPercent: 60, scaleX: 1.2, scaleY: 0.9, duration: 0.7, ease: 'back.out(2)' }, '-=0.6')
           .from('[data-bubble]', { scale: 0.78, autoAlpha: 0, transformOrigin: 'right center', duration: 0.4, ease: 'back.out(2)' })
-          .from('[data-hint]', { autoAlpha: 0, duration: 0.4 }, '<')
 
         // Idle "breathing" of the mascot
         gsap.to('[data-mascot-body]', { scaleX: 1.05, scaleY: 1.02, transformOrigin: 'bottom center', duration: 1.2, ease: 'sine.inOut', repeat: -1, yoyo: true })
@@ -45,7 +44,7 @@ export function HeroSection() {
   return (
     <section ref={scope} id="inicio" aria-labelledby="hero-title">
       <div data-hero-card className="relative mx-auto grid h-[300px] max-w-[740px] place-items-center overflow-hidden rounded-card bg-page sm:h-[360px]">
-        <h1 id="hero-title" className="-mt-8 font-sans text-[56px] leading-none font-semibold tracking-tight text-ink min-[420px]:text-[76px] sm:text-[120px] md:text-[136px]">
+        <h1 id="hero-title" className="-mt-6 font-script text-[44px] leading-none font-semibold text-ink min-[420px]:text-[54px] sm:-mt-8 sm:text-[80px] md:text-[92px]">
           <span data-hero-logo className="inline-block px-4">
             {siteConfig.shortName}
             <span data-hero-dot className="inline-block text-accent">.</span>
@@ -60,7 +59,7 @@ export function HeroSection() {
           <p
             data-bubble
             role="status"
-            className="mb-10 max-w-[150px] rounded-xl bg-[#ebebeb] px-3 py-2 text-[10px] leading-relaxed font-bold text-ink sm:mb-12 sm:max-w-[260px] sm:px-4 sm:py-2.5 sm:text-xs"
+            className="mb-10 max-w-[160px] rounded-control bg-bubble px-3 py-2 text-xs leading-relaxed font-bold text-ink sm:mb-12 sm:max-w-[260px] sm:px-4 sm:py-2.5"
           >
             {mascotMessages[messageIndex]}
           </p>

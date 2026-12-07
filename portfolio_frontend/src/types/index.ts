@@ -47,12 +47,6 @@ export interface ShowcaseSectionConfig {
   items: ShowcaseItem[]
 }
 
-export interface Banner {
-  id: string
-  label: string
-  href: string
-}
-
 export type SocialNetwork = 'github' | 'linkedin' | 'instagram' | 'behance' | 'figma'
 
 export interface SocialLink {

@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { banners, profile, siteConfig, skillGroups } from '../../data/site'
+import { profile, siteConfig, skillGroups } from '../../data/site'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { PlaceholderImage } from '../ui/PlaceholderImage'
 import { SocialLinks } from '../ui/SocialLinks'
@@ -33,24 +33,6 @@ export function AboutSection() {
           <div className="mt-6">
             <SocialLinks />
           </div>
-
-          <ul className="mt-6 grid w-full max-w-[340px] grid-cols-2 gap-3">
-            {banners.map((banner) => (
-              <li key={banner.id}>
-                <a
-                  href={banner.href}
-                  className="group relative flex h-[62px] items-center overflow-hidden rounded-[10px] bg-panel px-3 shadow-icon transition-transform hover:-translate-y-0.5"
-                >
-                  <span className="relative z-10 text-left text-[11px] leading-tight font-black text-ink-soft">{banner.label}</span>
-                  {/* gray mascot-like blob placeholder */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-2 -bottom-4 h-12 w-16 rounded-t-[32px] bg-placeholder transition-transform duration-300 group-hover:-translate-y-1"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         {/* Skills table */}

@@ -12,7 +12,7 @@ const projectRoles: ProjectRole[][] = [
 
 const formatRoles = (roles: ProjectRole[]) => `Atuação: ${roles.join('  ')}`
 
-export const designWorks: ShowcaseItem[] = createList(14, (index) => ({
+export const designWorks: ShowcaseItem[] = createList(6, (index) => ({
   id: `design-${index + 1}`,
   title: `Design Lorem ${index + 1}`,
   caption: formatRoles(projectRoles[index % projectRoles.length]),
@@ -20,7 +20,7 @@ export const designWorks: ShowcaseItem[] = createList(14, (index) => ({
   url: 'https://www.exemplo.com.br',
 }))
 
-export const projects: Project[] = createList(15, (index) => {
+export const projects: Project[] = createList(6, (index) => {
   const roles = projectRoles[index % projectRoles.length]
   return {
     id: `project-${index + 1}`,
