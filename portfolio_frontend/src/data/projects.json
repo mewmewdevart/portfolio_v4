@@ -5,6 +5,8 @@
       "categoria": "web",
       "banner": "/images/projects/mutirao.webp",
       "bannerAlt": "Miniatura da Landing Page e Dashboard do projeto Mutirão - Citizen Tech, FIAP",
+      "bannerTablet": "/images/projects/mutirao-tablet.webp",
+      "bannerTabletAlt": "Tela do painel Início do Mutirão no tablet com cuidados de hoje da Mari",
       "bannerMobile": "/images/projects/mutirao-mobile.webp",
       "bannerMobileAlt": "Tela mobile do painel Início do Mutirão com cuidados de hoje da Mari",
       "titulo": "[ Landing Page & Dashboard ] Mutirão - Citizen Tech, FIAP",
@@ -116,8 +118,8 @@
     {
       "id": "web-retro-portfolio",
       "categoria": "web",
-      "banner": "",
-      "bannerAlt": "Portfólio web gamificado retrô com acessibilidade WCAG",
+      "banner": "/images/projects/gamefield.webp",
+      "bannerAlt": "Portfólio WebXP gamificado retrô com sala RPG em pixel art e acessibilidade WCAG",
       "titulo": "[ Portfólio Interativo ] Retrô OS & RPG - Google AI x DEV",
       "subtitulo": "Portfólio vencedor do desafio Google AI x DEV combinando sistema retrô e RPG 2D acessível.",
       "contexto": "Vencedor · New Year, New You Challenge",
@@ -134,72 +136,6 @@
       "skills": ["React 19", "TypeScript", "XState", "WCAG · 1º Lugar"],
       "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
       "linkProjeto": ""
-    },
-    {
-      "id": "web-baas-santander",
-      "categoria": "web",
-      "banner": "",
-      "bannerAlt": "Portal do Desenvolvedor BaaS do Santander",
-      "titulo": "[ Portal Corporativo ] Developer Portal BaaS - F1RST, Santander",
-      "subtitulo": "Evolução do Portal do Desenvolvedor BaaS com foco em arquitetura, performance, SEO/AEO e segurança.",
-      "contexto": "F1RST Digital Services · Santander",
-      "ano": "2025–2026",
-      "descricao": [
-        "Atuação como Engenheira de Software Frontend Pleno na evolução do Portal do Desenvolvedor Banking as a Service (BaaS) do Santander, viabilizando integrações escaláveis e seguras de serviços financeiros.",
-        "O trabalho envolve desenvolvimento de aplicações modulares em Angular e TypeScript alinhadas ao Design System corporativo, integrações com APIs REST e aplicação de IA no ciclo de engenharia."
-      ],
-      "destaques": [
-        "Arquitetura frontend em Angular, TypeScript, RxJS e Design System corporativo.",
-        "Otimização contínua de Core Web Vitals, SEO/AEO técnico, acessibilidade (WCAG / ABNT NBR 17225) e Secure by Design.",
-        "Colaboração com times multidisciplinares e internacionais em iniciativas de inovação e internacionalização."
-      ],
-      "skills": ["Angular", "TypeScript", "SEO/AEO", "WCAG"],
-      "linkCodigo": "",
-      "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
-    },
-    {
-      "id": "web-governanca-wcag",
-      "categoria": "web",
-      "banner": "",
-      "bannerAlt": "Microfrontends de governança e auditoria de acessibilidade",
-      "titulo": "[ Microfrontends ] Auditoria WCAG & Pixel Perfect - F1RST, Santander",
-      "subtitulo": "Microfrontends com Module Federation para auditoria automatizada de acessibilidade e validação visual.",
-      "contexto": "F1RST Digital Services · Governança Frontend",
-      "ano": "2025–2026",
-      "descricao": [
-        "Desenvolvimento de microfrontends baseados em Module Federation voltados à governança de qualidade frontend em escala corporativa.",
-        "A solução apoia times na verificação contínua de conformidade com WCAG e ABNT NBR 17225 e em validações visuais Pixel Perfect antes da entrega em produção."
-      ],
-      "destaques": [
-        "Arquitetura desacoplada com Module Federation, Angular e TypeScript.",
-        "Auditoria de critérios de acessibilidade digital (WCAG e ABNT NBR 17225).",
-        "Apoio de Inteligência Artificial em análises técnicas, automações e governança de código."
-      ],
-      "skills": ["Module Federation", "Angular", "ABNT NBR 17225"],
-      "linkCodigo": "",
-      "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
-    },
-    {
-      "id": "web-clarke-marketplace",
-      "categoria": "web",
-      "banner": "",
-      "bannerAlt": "Plataforma Marketplace e site institucional da Clarke Energia",
-      "titulo": "[ Marketplace & Site ] Plataforma Web - Clarke Energia",
-      "subtitulo": "Desenvolvimento de interfaces para o Marketplace, Design System FotonUI e site institucional 2024.",
-      "contexto": "Clarke Energia · Engenheira de Software",
-      "ano": "2024",
-      "descricao": [
-        "Participação em equipe remota e multidisciplinar no desenvolvimento full-stack e frontend de produtos-chave da Clarke Energia, incluindo o Marketplace da empresa e o novo site institucional (2024).",
-        "Implementação rigorosa do Design System definido no Figma com foco em acessibilidade, qualidade visual e cobertura de testes automatizados."
-      ],
-      "destaques": [
-        "Interfaces construídas com React, TypeScript, Radix UI, Tailwind CSS e integrações GraphQL.",
-        "Criação e manutenção de testes automatizados end-to-end (E2E) com Cypress.",
-        "Colaboração via pair programming, revisões de código (PRs) e boas práticas de acessibilidade."
-      ],
-      "skills": ["React", "TypeScript", "Radix UI", "Tailwind", "Cypress"],
-      "linkCodigo": "",
-      "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
     }
   ],
   "design": [

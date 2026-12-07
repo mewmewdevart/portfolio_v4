@@ -45,6 +45,8 @@ export interface ProjectJsonEntry {
   categoria: ProjectCategory
   banner: string
   bannerAlt: string
+  bannerTablet?: string
+  bannerTabletAlt?: string
   bannerMobile?: string
   bannerMobileAlt?: string
   galeria?: ProjectGalleryItem[]
@@ -77,6 +79,8 @@ export interface ShowcaseItem {
   linkProjeto?: string
   image?: string
   imageLabel?: string
+  tabletImage?: string
+  tabletImageLabel?: string
   mobileImage?: string
   mobileImageLabel?: string
   gallery: ProjectGalleryItem[]

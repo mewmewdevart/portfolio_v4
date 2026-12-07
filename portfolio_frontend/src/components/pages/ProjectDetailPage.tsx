@@ -50,9 +50,11 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const relatedProjects = getRelatedProjects(project)
   const categoryLabel = sectionLabels[project.categoria]
   const backHref = `#${project.categoria}`
-  const desktopScreen = project.image
-    ? { src: project.image, alt: project.imageLabel ?? project.title }
-    : null
+  const desktopScreen = project.tabletImage
+    ? { src: project.tabletImage, alt: project.tabletImageLabel ?? project.title }
+    : project.image
+      ? { src: project.image, alt: project.imageLabel ?? project.title }
+      : null
   const mobileScreen = project.mobileImage
     ? { src: project.mobileImage, alt: project.mobileImageLabel ?? project.title, isPlaceholder: false }
     : { src: PLACEHOLDER_SRC, alt: '', isPlaceholder: true }
