@@ -186,7 +186,7 @@ export function HeroSection() {
           })}
         </div>
 
-        <h1 id="hero-title" className="-mt-6 font-script text-[44px] leading-none font-semibold text-ink min-[420px]:text-[54px] sm:-mt-8 sm:text-[80px] md:text-[92px]">
+        <h1 id="hero-title" className="-mt-8 font-script text-[44px] leading-none font-semibold text-ink min-[420px]:text-[54px] sm:text-[80px] md:text-[92px]">
           <span data-hero-logo className="inline-block px-4">
             {siteConfig.shortName}
             <span data-hero-dot className="inline-block text-accent">.</span>
@@ -196,66 +196,70 @@ export function HeroSection() {
           </span>
         </h1>
 
-        <div className="absolute right-0 bottom-0 flex items-end gap-3.5 pr-3">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-end gap-2.5 pr-2.5 pl-3 sm:gap-3.5 sm:pr-3 sm:pl-6">
           <p
             data-bubble
             role="status"
-            className="relative mb-5 max-w-[165px] rounded-control bg-bubble px-3 py-2 text-xs leading-relaxed font-bold text-ink sm:mb-6 sm:max-w-[260px] sm:px-4 sm:py-2.5"
+            className="relative mb-6 min-w-0 max-w-[240px] rounded-control bg-bubble px-2.5 py-1.5 text-[11px] leading-snug font-bold text-ink sm:mb-8 sm:max-w-[270px] sm:px-4 sm:py-2.5 sm:text-xs sm:leading-relaxed"
           >
             {mascotMessages[messageIndex]}
-            <svg aria-hidden="true" viewBox="0 0 12 14" className="absolute right-[-10px] bottom-2 h-3.5 w-3 fill-bubble">
+            <svg aria-hidden="true" viewBox="0 0 12 14" className="absolute right-[-9px] bottom-2.5 h-3 w-2.5 fill-bubble sm:right-[-10px] sm:h-3.5 sm:w-3">
               <path d="M0 0 C4 4 8 6 12 8 C7 9 3 11 0 14 Z" />
             </svg>
           </p>
-          <div className="relative flex flex-col items-end">
+          <div className="relative flex shrink-0 flex-col items-end">
             <button
               type="button"
               data-mascot
               onClick={handleMascotClick}
               aria-label="Mascote gato: clique para trocar a mensagem"
-              className="relative -mb-4 h-[64px] w-[105px] cursor-pointer sm:-mb-5 sm:h-[72px] sm:w-[118px]"
+              className="relative -mb-1.5 h-[68px] w-[76px] shrink-0 cursor-pointer sm:-mb-2 sm:h-[88px] sm:w-[98px]"
             >
               <svg
                 data-mascot-body
-                viewBox="0 0 313 190"
+                viewBox="0 0 280 248"
                 fill="none"
                 aria-hidden="true"
                 className="block size-full overflow-visible"
               >
-                <ellipse cx="156.5" cy="148.574" rx="156.5" ry="130.5" className="fill-mascot" />
+                {/* Corpinho arredondado saindo abaixo da cabeça */}
                 <path
-                  d="M124.418 31.2596C124.418 31.2596 92.1678 -1.56954 76.4519 1.63163C60.736 4.83279 67.8513 58.2844 67.8513 58.2844L124.418 31.2596Z"
+                  d="M68 176C54 196 46 222 46 248H234C234 222 226 196 212 176Z"
                   className="fill-mascot"
                 />
+                {/* Bigodes */}
+                <g className="stroke-mascot" strokeWidth="13" strokeLinecap="round">
+                  <path d="M54 114 L16 110" />
+                  <path d="M54 134 L18 144" />
+                  <path d="M226 114 L264 110" />
+                  <path d="M226 134 L262 144" />
+                </g>
+                {/* Cabeça + orelhas */}
                 <path
-                  d="M188.082 32.7613C188.082 32.7613 222.439 -2.65817 236.206 0.159634C249.972 2.97744 253.082 61 253.082 61L188.112 32.7916L188.082 32.7613Z"
+                  d="M140 38C118 38 96 10 78 10C62 10 58 38 58 72C43 92 40 120 44 142C50 176 90 194 140 194C190 194 230 176 236 142C240 120 237 92 222 72C222 38 218 10 202 10C184 10 162 38 140 38Z"
                   className="fill-mascot"
-                />
-                <path
-                  d="M185.593 91.0669C183.927 90.7184 182.261 91.7637 181.857 93.4562C181.705 94.1033 180.14 99.7281 171.103 99.7281C162.066 99.7281 160.955 94.3522 160.804 93.7051C160.602 92.3611 159.541 91.4153 158.229 91.1664C158.178 91.1664 158.128 91.1166 158.077 91.1166C156.411 90.7682 154.745 91.8135 154.341 93.5059C154.19 94.153 152.625 99.7779 143.587 99.7779C134.55 99.7779 133.439 94.4019 133.338 93.7548C133.086 92.0624 131.47 90.9175 129.754 91.1664C128.037 91.4153 126.826 93.0082 127.129 94.7006C127.734 98.5832 131.975 106 143.638 106C150.555 106 154.897 103.362 157.471 100.425C159.945 103.362 164.237 105.95 171.103 105.95C182.665 105.95 187.209 98.5832 188.016 94.7006C188.37 93.058 187.259 91.4153 185.593 91.0669Z"
-                  className="fill-white"
                 />
                 <g data-cat-eyes="open">
                   <path
-                    d="M123.082 66.5C123.082 69.5376 120.172 72 116.582 72C112.992 72 110.082 69.5376 110.082 66.5C110.082 63.4624 112.992 61 116.582 61C120.172 61 123.082 63.4624 123.082 66.5Z"
+                    d="M69 106Q69 104 72 104L86 104C90 104 92 124 98 124C104 124 106 104 110 104L122 104Q125 104 125 107C126 134 114 147 97 147C80 147 68 134 69 106Z"
                     className="fill-white"
                   />
                   <path
-                    d="M203.082 66.5C203.082 69.5376 200.396 72 197.082 72C193.768 72 191.082 69.5376 191.082 66.5C191.082 63.4624 193.768 61 197.082 61C200.396 61 203.082 63.4624 203.082 66.5Z"
+                    d="M155 106Q155 104 158 104L170 104C174 104 176 124 182 124C188 124 190 104 194 104L208 104Q211 104 211 107C212 134 200 147 183 147C166 147 154 134 155 106Z"
                     className="fill-white"
                   />
                 </g>
                 <g data-cat-eyes="blink" className="opacity-0">
-                  <rect x="102" y="59" width="27.2827" height="8.73048" rx="4.36524" className="fill-white" />
-                  <rect x="186.031" y="59" width="27.2827" height="8.73048" rx="4.36524" className="fill-white" />
+                  <rect x="73" y="118" width="48" height="9" rx="4.5" className="fill-white" />
+                  <rect x="159" y="118" width="48" height="9" rx="4.5" className="fill-white" />
                 </g>
                 <g data-cat-eyes="sparkle" className="opacity-0">
                   <path
-                    d="M113.5 84C113.5 74.2059 104.794 65.5 95 65.5C104.794 65.5 113.5 56.7941 113.5 47C113.5 56.7941 122.206 65.5 132 65.5C122.206 65.5 113.5 74.2059 113.5 84Z"
+                    d="M97 100C97 112 87 122 75 122C87 122 97 132 97 144C97 132 107 122 119 122C107 122 97 112 97 100Z"
                     className="fill-white"
                   />
                   <path
-                    d="M201.5 84C201.5 74.2059 192.794 65.5 183 65.5C192.794 65.5 201.5 56.7941 201.5 47C201.5 56.7941 210.206 65.5 220 65.5C210.206 65.5 201.5 74.2059 201.5 84Z"
+                    d="M183 100C183 112 173 122 161 122C173 122 183 132 183 144C183 132 193 122 205 122C193 122 183 112 183 100Z"
                     className="fill-white"
                   />
                 </g>
