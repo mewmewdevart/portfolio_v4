@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens
+ * Neutral, soft palette (off-white surfaces, charcoal ink) with a small
+ * purple accent reserved for details. Change the accent tokens here only.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Caveat', 'Segoe Script', cursive;
+
+  --color-page: #f9f9f9;
+  --color-panel: #ffffff;
+  --color-bubble: #ebebeb;
+
+  --color-ink: #333333;
+  --color-ink-soft: #666666;
+  --color-ink-muted: #999999;
+  --color-line: #e6e6e6;
+
+  --color-placeholder: #d9d9d9;
+  --color-mascot: #777777;
+
+  --color-accent: #bc46f0;
+  --color-accent-soft: #ead7ef;
+
+  --radius-card: 1.5rem;
+  --radius-tile: 1rem;
+  --radius-control: 0.75rem;
+
+  --shadow-soft: 0 2px 6px rgb(0 0 0 / 0.2);
+  --shadow-icon: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
