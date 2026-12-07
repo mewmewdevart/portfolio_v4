@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useSyncExternalStore } from 'react'
 import { gsap, motionQueries, useGSAP } from '../../lib/gsap'
 import { MiniTile } from './MiniTile'
 
@@ -30,20 +30,38 @@ interface TileFieldProps {
   side: 'left' | 'right'
   /** Number of 3-column rows to render (defaults to 6 for hero/about, 3 for footer) */
   rows?: number
+  /** Minimum viewport width (px) at which this decorative field is shown; skips DOM/GSAP below it */
+  minWidth?: number
   /** Optional list of image paths mapped across tiles */
   images?: readonly string[]
   className?: string
+}
+
+function useMinWidth(minWidth?: number) {
+  const query = minWidth ? `(min-width: ${minWidth}px)` : null
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      if (!query) return () => {}
+      const mq = window.matchMedia(query)
+      mq.addEventListener('change', onStoreChange)
+      return () => mq.removeEventListener('change', onStoreChange)
+    },
+    () => (query ? window.matchMedia(query).matches : true),
+    () => false,
+  )
 }
 
 /**
  * 3-column grid of decorative placeholder tiles flanking a central column.
  * Tiles reveal with a subtle scroll-triggered stagger, using static placeholder images.
  */
-export function TileField({ side, rows = 6, images, className = '' }: TileFieldProps) {
+export function TileField({ side, rows = 6, minWidth, images, className = '' }: TileFieldProps) {
   const scope = useRef<HTMLDivElement>(null)
+  const isVisible = useMinWidth(minWidth)
 
   useGSAP(
     () => {
+      if (!isVisible) return
       const mm = gsap.matchMedia()
 
       mm.add(motionQueries.allowMotion, () => {
@@ -59,8 +77,10 @@ export function TileField({ side, rows = 6, images, className = '' }: TileFieldP
 
       return () => mm.revert()
     },
-    { scope },
+    { scope, dependencies: [isVisible] },
   )
+
+  if (!isVisible) return null
 
   const pattern = ROW_PATTERNS[side]
   const tiles = Array.from({ length: rows }, (_, rowIndex) => pattern[rowIndex % pattern.length])

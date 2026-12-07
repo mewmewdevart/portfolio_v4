@@ -39,10 +39,10 @@ export function IntroCurtain() {
       mm.add(motionQueries.allowMotion, () => {
         gsap
           .timeline({ onComplete: () => setIsDone(true) })
-          .from('[data-intro-logo]', { clipPath: 'inset(0 100% 0 0)', duration: 0.9, ease: 'power2.inOut' })
-          .to('[data-intro-logo]', { autoAlpha: 0, duration: 0.3, delay: 0.3 })
-          .to('[data-panel="left"]', { xPercent: -101, borderBottomRightRadius: '100%', duration: 0.9, ease: 'power3.inOut' }, '<')
-          .to('[data-panel="right"]', { xPercent: 101, borderBottomLeftRadius: '100%', duration: 0.9, ease: 'power3.inOut' }, '<')
+          .from('[data-intro-logo]', { clipPath: 'inset(0 100% 0 0)', duration: 0.65, ease: 'power2.inOut' })
+          .to('[data-intro-logo]', { autoAlpha: 0, duration: 0.25, delay: 0.15 })
+          .to('[data-panel="left"]', { xPercent: -101, borderBottomRightRadius: '100%', duration: 0.65, ease: 'power3.inOut' }, '<')
+          .to('[data-panel="right"]', { xPercent: 101, borderBottomLeftRadius: '100%', duration: 0.65, ease: 'power3.inOut' }, '<')
       })
 
       return () => mm.revert()
