@@ -30,17 +30,56 @@ export type SectionTone = 'muted' | 'white'
  */
 export type TitleEffect = 'roll' | 'wipe' | 'drop'
 
+export type ProjectCategory = 'web' | 'design' | 'oss' | 'blog'
+
+export type MoodboardSpan = 'full' | 'large' | 'wide' | 'medium' | 'compact'
+
+export interface ProjectGalleryItem {
+  src: string
+  alt: string
+  span?: MoodboardSpan
+}
+
+export interface ProjectJsonEntry {
+  id: string
+  categoria: ProjectCategory
+  banner: string
+  bannerAlt: string
+  galeria?: ProjectGalleryItem[]
+  titulo: string
+  subtitulo: string
+  contexto?: string
+  ano?: string
+  descricao?: string[]
+  destaques?: string[]
+  skills: string[]
+  linkCodigo: string
+  linkProjeto: string
+}
+
+export type ProjectsJson = Record<ProjectCategory, ProjectJsonEntry[]>
+
 export interface ShowcaseItem {
   id: string
+  categoria: ProjectCategory
   title: string
+  subtitle: string
+  context?: string
+  year?: string
+  description: string[]
+  highlights: string[]
+  skills: string[]
   caption: string
   url: string
+  linkCodigo?: string
+  linkProjeto?: string
   image?: string
   imageLabel?: string
+  gallery: ProjectGalleryItem[]
 }
 
 export interface ShowcaseSectionConfig {
-  id: string
+  id: ProjectCategory
   title: string
   subtitle: string
   effect: TitleEffect

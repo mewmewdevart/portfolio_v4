@@ -1,0 +1,478 @@
+{
+  "web": [
+    {
+      "id": "web-mutirao-gs-2026",
+      "categoria": "web",
+      "banner": "/images/projects/mutirao.webp",
+      "bannerAlt": "Miniatura da Landing Page e Dashboard do projeto Mutirão - Citizen Tech, FIAP",
+      "galeria": [
+        {
+          "src": "/images/projects/mutirao.webp",
+          "alt": "Landing Page e Dashboard do projeto Mutirão - Citizen Tech, FIAP"
+        }
+      ],
+      "titulo": "[ Landing Page & Dashboard ] Mutirão - Citizen Tech, FIAP",
+      "subtitulo": "Plataforma Citizen Tech para organização de cuidados familiares com acessibilidade e chatbot.",
+      "contexto": "FIAP · Global Solution · Citizen Tech",
+      "ano": "2026",
+      "descricao": [
+        "O Mutirão nasceu no contexto do desafio Citizen Tech da FIAP para aliviar a sobrecarga de cuidadores e familiares que compartilham a rotina de cuidado de uma pessoa idosa ou dependente.",
+        "O projeto integra uma landing page explicativa com um painel interativo de demonstração para organizar turnos, medicações, recados da rede de apoio e orientações sobre direitos e serviços, apoiado por recursos de acessibilidade e chatbot."
+      ],
+      "destaques": [
+        "Landing page estruturada em HTML, CSS e JavaScript com hierarquia semântica e foco em clareza.",
+        "Fluxo de demonstração reunindo agenda de cuidados, controle de medicamentos e recados compartilhados.",
+        "Recursos de acessibilidade integrados e assistente conversacional (chatbot) para orientar quem cuida."
+      ],
+      "skills": ["HTML/CSS/JS", "Acessibilidade", "Chatbot"],
+      "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
+      "linkProjeto": ""
+    },
+    {
+      "id": "web-khipu-guaraci",
+      "categoria": "web",
+      "banner": "/images/projects/khipu.webp",
+      "bannerAlt": "Miniatura do Portal Institucional Khipu - Guaraci, VR Code Arena",
+      "titulo": "[ Portal Institucional ] Khipu - VR Code Arena, FIAP",
+      "subtitulo": "Portal narrativo e acessível para a cidade submarina de Guaraci com assistente conversacional.",
+      "contexto": "FIAP · VR Code Arena",
+      "ano": "2026",
+      "descricao": [
+        "Khipu é um portal institucional e narrativo ambientado na cidade submarina fictícia de Guaraci, explorando estética autoral e experiência interativa logo na primeira dobra.",
+        "A interface combina painel de ajustes de acessibilidade, rádio comunal integrada e o assistente ChasquiBot para guiar a navegação do visitante pelo universo do projeto."
+      ],
+      "destaques": [
+        "Menu dedicado de ajustes de acessibilidade acessível logo no topo da interface.",
+        "Assistente conversacional ChasquiBot e player de áudio Rádio Comunal integrados à experiência.",
+        "Construção em HTML, CSS e JavaScript com foco em identidade visual e navegação intuitiva."
+      ],
+      "skills": ["HTML/CSS/JS", "Acessibilidade", "Chatbot"],
+      "linkCodigo": "https://github.com/mewmewdevart",
+      "linkProjeto": ""
+    },
+    {
+      "id": "web-aurora-fiap",
+      "categoria": "web",
+      "banner": "/images/projects/aurora.webp",
+      "bannerAlt": "Miniatura da Landing Page do projeto Aurora - People Analytics, FIAP",
+      "titulo": "[ Landing Page ] Aurora - Enterprise Challenge, FIAP",
+      "subtitulo": "Landing page institucional de People Analytics com recursos de acessibilidade e VLibras.",
+      "contexto": "FIAP · Enterprise Challenge",
+      "ano": "2026",
+      "descricao": [
+        "Aurora é uma proposta de plataforma de People Analytics voltada para apoiar lideranças no cruzamento de dados de performance, cultura e engajamento.",
+        "A landing page apresenta a solução, fluxo de funcionamento, simulação de impacto e prévia do dashboard, incorporando VLibras e aviso de privacidade e cookies."
+      ],
+      "destaques": [
+        "Estrutura completa de landing page SaaS com seções de solução, depoimentos, simulação de impacto e FAQ.",
+        "Integração com VLibras para tradução em Língua Brasileira de Sinais e boas práticas de acessibilidade.",
+        "Interface responsiva com prévia visual do painel analítico da plataforma."
+      ],
+      "skills": ["HTML/CSS/JS", "Acessibilidade", "VLibras"],
+      "linkCodigo": "https://github.com/mewmewdevart",
+      "linkProjeto": ""
+    },
+    {
+      "id": "web-one-beat-min",
+      "categoria": "web",
+      "banner": "/images/projects/one-beat-min.webp",
+      "bannerAlt": "Miniatura da Landing Page do jogo One Beat Min - Sue The Real",
+      "titulo": "[ Landing Page ] One Beat Min - Sue The Real",
+      "subtitulo": "Landing page acessível e multilíngue desenvolvida em React para o jogo One Beat Min.",
+      "contexto": "Sue The Real · Estúdio Independente",
+      "ano": "2025",
+      "descricao": [
+        "Página desenvolvida em React para apresentar o jogo One Beat Min, título de luta e ritmo centrado em batalhas de beatbox do estúdio paulistano Sue The Real.",
+        "O projeto priorizou fidelidade visual à direção de arte vibrante do jogo aliada a controles de acessibilidade no cabeçalho e suporte a internacionalização (i18n)."
+      ],
+      "destaques": [
+        "Desenvolvimento frontend em React com componentes reutilizáveis e carregamento otimizado.",
+        "Controles de acessibilidade visíveis na barra superior e suporte multilíngue (i18n).",
+        "Preservação da identidade visual de rua, hip-hop e beatbox em layout responsivo."
+      ],
+      "skills": ["React", "Acessibilidade", "i18n"],
+      "linkCodigo": "",
+      "linkProjeto": "https://suethereal.com.br/"
+    },
+    {
+      "id": "web-hit-it-back",
+      "categoria": "web",
+      "banner": "/images/projects/hit-it-back.webp",
+      "bannerAlt": "Miniatura da Landing Page do jogo Hit It Back - Sue The Real",
+      "titulo": "[ Landing Page ] Hit It Back - Sue The Real",
+      "subtitulo": "Landing page desenvolvida em React com foco em acessibilidade e SEO técnico para Hit It Back.",
+      "contexto": "Sue The Real · Lançamento Steam",
+      "ano": "2025",
+      "descricao": [
+        "Landing page em React criada para divulgar o afrogame docuficcional Hit It Back, inspirado no taco bets e na cultura das ruas periféricas brasileiras, lançado para PC via Steam.",
+        "A construção seguiu boas práticas de acessibilidade web (W3C/WCAG), performance e SEO técnico para impulsionar a descoberta orgânica do título."
+      ],
+      "destaques": [
+        "Implementação em React alinhada à identidade visual ilustrada do jogo.",
+        "Estrutura semântica preparada para SEO técnico e indexação de lançamento.",
+        "Navegação acessível e responsiva entre desktop e dispositivos móveis."
+      ],
+      "skills": ["React", "Acessibilidade", "SEO"],
+      "linkCodigo": "",
+      "linkProjeto": "https://suethereal.com.br/"
+    },
+    {
+      "id": "web-retro-portfolio",
+      "categoria": "web",
+      "banner": "",
+      "bannerAlt": "Portfólio web gamificado retrô com acessibilidade WCAG",
+      "titulo": "[ Portfólio Interativo ] Retrô OS & RPG - Google AI x DEV",
+      "subtitulo": "Portfólio vencedor do desafio Google AI x DEV combinando sistema retrô e RPG 2D acessível.",
+      "contexto": "Vencedor · New Year, New You Challenge",
+      "ano": "2026",
+      "descricao": [
+        "Projeto vencedor do desafio 'New Year, New You Portfolio Challenge' promovido pelo Google AI em parceria com a DEV Community.",
+        "A aplicação une uma área de trabalho inspirada em sistemas operacionais clássicos (com janelas arrastáveis, bloco de notas, paint e calculadora) a uma sala em pixel art 2D navegável, mantendo conformidade com WCAG."
+      ],
+      "destaques": [
+        "Arquitetura em React 19, Vite, TypeScript, Tailwind CSS e máquinas de estado com XState.",
+        "Acessibilidade de ponta a ponta: navegação por teclado, suporte a leitores de tela, alto contraste e redução de movimento.",
+        "Suporte completo a três idiomas: Português, Inglês e Espanhol."
+      ],
+      "skills": ["React 19", "TypeScript", "XState", "WCAG · 1º Lugar"],
+      "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
+      "linkProjeto": ""
+    },
+    {
+      "id": "web-baas-santander",
+      "categoria": "web",
+      "banner": "",
+      "bannerAlt": "Portal do Desenvolvedor BaaS do Santander",
+      "titulo": "[ Portal Corporativo ] Developer Portal BaaS - F1RST, Santander",
+      "subtitulo": "Evolução do Portal do Desenvolvedor BaaS com foco em arquitetura, performance, SEO/AEO e segurança.",
+      "contexto": "F1RST Digital Services · Santander",
+      "ano": "2025–2026",
+      "descricao": [
+        "Atuação como Engenheira de Software Frontend Pleno na evolução do Portal do Desenvolvedor Banking as a Service (BaaS) do Santander, viabilizando integrações escaláveis e seguras de serviços financeiros.",
+        "O trabalho envolve desenvolvimento de aplicações modulares em Angular e TypeScript alinhadas ao Design System corporativo, integrações com APIs REST e aplicação de IA no ciclo de engenharia."
+      ],
+      "destaques": [
+        "Arquitetura frontend em Angular, TypeScript, RxJS e Design System corporativo.",
+        "Otimização contínua de Core Web Vitals, SEO/AEO técnico, acessibilidade (WCAG / ABNT NBR 17225) e Secure by Design.",
+        "Colaboração com times multidisciplinares e internacionais em iniciativas de inovação e internacionalização."
+      ],
+      "skills": ["Angular", "TypeScript", "SEO/AEO", "WCAG"],
+      "linkCodigo": "",
+      "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
+    },
+    {
+      "id": "web-governanca-wcag",
+      "categoria": "web",
+      "banner": "",
+      "bannerAlt": "Microfrontends de governança e auditoria de acessibilidade",
+      "titulo": "[ Microfrontends ] Auditoria WCAG & Pixel Perfect - F1RST, Santander",
+      "subtitulo": "Microfrontends com Module Federation para auditoria automatizada de acessibilidade e validação visual.",
+      "contexto": "F1RST Digital Services · Governança Frontend",
+      "ano": "2025–2026",
+      "descricao": [
+        "Desenvolvimento de microfrontends baseados em Module Federation voltados à governança de qualidade frontend em escala corporativa.",
+        "A solução apoia times na verificação contínua de conformidade com WCAG e ABNT NBR 17225 e em validações visuais Pixel Perfect antes da entrega em produção."
+      ],
+      "destaques": [
+        "Arquitetura desacoplada com Module Federation, Angular e TypeScript.",
+        "Auditoria de critérios de acessibilidade digital (WCAG e ABNT NBR 17225).",
+        "Apoio de Inteligência Artificial em análises técnicas, automações e governança de código."
+      ],
+      "skills": ["Module Federation", "Angular", "ABNT NBR 17225"],
+      "linkCodigo": "",
+      "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
+    },
+    {
+      "id": "web-clarke-marketplace",
+      "categoria": "web",
+      "banner": "",
+      "bannerAlt": "Plataforma Marketplace e site institucional da Clarke Energia",
+      "titulo": "[ Marketplace & Site ] Plataforma Web - Clarke Energia",
+      "subtitulo": "Desenvolvimento de interfaces para o Marketplace, Design System FotonUI e site institucional 2024.",
+      "contexto": "Clarke Energia · Engenheira de Software",
+      "ano": "2024",
+      "descricao": [
+        "Participação em equipe remota e multidisciplinar no desenvolvimento full-stack e frontend de produtos-chave da Clarke Energia, incluindo o Marketplace da empresa e o novo site institucional (2024).",
+        "Implementação rigorosa do Design System definido no Figma com foco em acessibilidade, qualidade visual e cobertura de testes automatizados."
+      ],
+      "destaques": [
+        "Interfaces construídas com React, TypeScript, Radix UI, Tailwind CSS e integrações GraphQL.",
+        "Criação e manutenção de testes automatizados end-to-end (E2E) com Cypress.",
+        "Colaboração via pair programming, revisões de código (PRs) e boas práticas de acessibilidade."
+      ],
+      "skills": ["React", "TypeScript", "Radix UI", "Tailwind", "Cypress"],
+      "linkCodigo": "",
+      "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
+    }
+  ],
+  "design": [
+    {
+      "id": "design-fotonui",
+      "categoria": "design",
+      "banner": "",
+      "bannerAlt": "Biblioteca de componentes FotonUI no Figma e React",
+      "titulo": "[ Design System ] FotonUI - Clarke Energia",
+      "subtitulo": "Biblioteca de componentes reutilizáveis alinhada ao Figma para padronização visual de produtos.",
+      "contexto": "Clarke Energia · Design System",
+      "ano": "2024",
+      "descricao": [
+        "Desenvolvimento e evolução da biblioteca de componentes FotonUI, servindo como base visual e funcional para o Marketplace e o site institucional da Clarke Energia.",
+        "Cada componente foi construído em React, TypeScript, Radix UI e Tailwind CSS customizado seguindo com fidelidade as especificações e tokens definidos no Figma."
+      ],
+      "destaques": [
+        "Componentes acessíveis baseados em primitivos Radix UI e TypeScript.",
+        "Padronização de tokens e propriedades customizadas em Tailwind CSS.",
+        "Consistência visual entre protótipos do Figma e código em produção."
+      ],
+      "skills": ["Figma", "Design Tokens", "Componentes UI", "React"],
+      "linkCodigo": "",
+      "linkProjeto": "https://www.behance.net/mewmewdevart"
+    },
+    {
+      "id": "design-pixel-art",
+      "categoria": "design",
+      "banner": "",
+      "bannerAlt": "Assets criativos e pixel art para streamers e criadores",
+      "titulo": "[ Pixel Art ] Identidades Visuais - MewMew",
+      "subtitulo": "Identidades visuais em Pixel Art e peças digitais personalizadas para criadores globais.",
+      "contexto": "MewMew · Designer Digital",
+      "ano": "2021–2025",
+      "descricao": [
+        "Atuação como Designer Digital freelancer na criação de identidades visuais autorais e assets criativos para clientes internacionais.",
+        "Produção de pacotes em Pixel Art para streamers e criadores em plataformas como Twitch, Facebook e YouTube, além de peças gráficas para redes sociais."
+      ],
+      "destaques": [
+        "Identidades visuais personalizadas em Pixel Art para canais e transmissões ao vivo.",
+        "Criação de banners, posts, stories e materiais promocionais adaptados a cada plataforma.",
+        "Atendimento direto a clientes internacionais alinhando estética autoral e identidade de marca."
+      ],
+      "skills": ["Direção de Arte", "Pixel Art", "Branding"],
+      "linkCodigo": "",
+      "linkProjeto": "https://www.behance.net/mewmewdevart"
+    },
+    {
+      "id": "design-iemanja",
+      "categoria": "design",
+      "banner": "",
+      "bannerAlt": "Tela do jogo educativo Defenda a Festa de Iemanjá em pixel art",
+      "titulo": "[ Game Design ] Defenda a Festa de Iemanjá - Spin Academics",
+      "subtitulo": "Jogo educativo premiado em Melhor Tema, Diversidade e Crítica no 2º Spin Academics.",
+      "contexto": "Faculdade Impacta · Prêmio 2º Spin Academics",
+      "ano": "2020",
+      "descricao": [
+        "Jogo brasileiro educativo e independente desenvolvido em pixel art 2D top-down, misturando Tower Defense e gerenciamento de recursos para celebrar a tradicional Festa de Iemanjá.",
+        "O jogador organiza a festividade à beira-mar, gerencia recursos, atende devotos e visitantes e protege a celebração contra intolerância religiosa."
+      ],
+      "destaques": [
+        "Premiado na categoria Melhor Tema, Diversidade e Crítica no 2º Spin Academics (2020).",
+        "Design de jogo, direção de arte em pixel art 2D e narrativa voltada à valorização cultural.",
+        "Desenvolvido como projeto de conclusão do CST em Design de Games Digital na Impacta."
+      ],
+      "skills": ["Pixel Art", "Tower Defense", "Game Design"],
+      "linkCodigo": "https://github.com/mewmewdevart",
+      "linkProjeto": ""
+    },
+    {
+      "id": "design-mondness",
+      "categoria": "design",
+      "banner": "",
+      "bannerAlt": "Arte e interface do jogo Mondness na GAMERella Game Jam",
+      "titulo": "[ Game Design ] Mondness - GAMERella Game Jam",
+      "subtitulo": "Jogo desenvolvido e premiado durante a GAMERella Game Jam com foco em narrativa e UI.",
+      "contexto": "GAMERella Game Jam · Projeto Premiado",
+      "ano": "2020",
+      "descricao": [
+        "Mondness: I want to keep playing! foi criado durante a GAMERella Game Jam e reconhecido com premiação no evento.",
+        "O projeto explorou design de experiência lúdica, interface e prototipação rápida em equipe multidisciplinar dentro do prazo da jam."
+      ],
+      "destaques": [
+        "Reconhecimento com prêmio oficial na GAMERella Game Jam.",
+        "Prototipação ágil de mecânicas, arte e interface de usuário (UI).",
+        "Integração entre narrativa visual e fluidez de jogabilidade."
+      ],
+      "skills": ["Game Design", "UI", "Prêmio GAMERella"],
+      "linkCodigo": "https://github.com/mewmewdevart",
+      "linkProjeto": ""
+    },
+    {
+      "id": "design-reino-felino",
+      "categoria": "design",
+      "banner": "",
+      "bannerAlt": "Ilustração e gameplay do jogo Reino Felino",
+      "titulo": "[ Game Design ] Reino Felino - Brasil Game Show",
+      "subtitulo": "Projeto autoral de game design e arte 2D selecionado para exibição na Brasil Game Show 2019.",
+      "contexto": "Brasil Game Show · BGS 2019",
+      "ano": "2019",
+      "descricao": [
+        "Reino Felino é um jogo indie autoral que conquistou espaço de destaque e exibição na Brasil Game Show (BGS) 2019.",
+        "A experiência combina direção de arte carismática, construção de mundo e interface intuitiva pensada para jogadores casuais."
+      ],
+      "destaques": [
+        "Título selecionado e apresentado na Brasil Game Show 2019.",
+        "Desenvolvimento de identidade visual 2D, personagens e HUD do jogo.",
+        "Validação direta com o público presencial durante a maior feira de games da América Latina."
+      ],
+      "skills": ["Game Design", "Arte 2D", "BGS 2019"],
+      "linkCodigo": "https://github.com/mewmewdevart",
+      "linkProjeto": ""
+    },
+    {
+      "id": "design-csstober",
+      "categoria": "design",
+      "banner": "",
+      "bannerAlt": "Ilustrações e experimentos visuais feitos com CSS puro",
+      "titulo": "[ CSS Art ] 42CSSTober & Ilustrações - CodePen",
+      "subtitulo": "Série de ilustrações e microinterações criadas exclusivamente com HTML e CSS puro.",
+      "contexto": "CodePen · Creative Coding",
+      "ano": "2023",
+      "descricao": [
+        "Coleção de ilustrações e desafios diários inspirados no Inktober, traduzidos integralmente para HTML e CSS puro sem imagens externas.",
+        "Os experimentos exploram sombras, gradientes, clip-path, transformações geométricas e animações performáticas em GPU."
+      ],
+      "destaques": [
+        "Ilustrações criadas apenas com seletores CSS, pseudo-elementos e formas geométricas.",
+        "Exploração prática de animações, microinterações e criatividade no navegador.",
+        "Código aberto disponível para estudo e remixagem na comunidade."
+      ],
+      "skills": ["HTML", "CSS Puro", "Microinterações"],
+      "linkCodigo": "",
+      "linkProjeto": "https://codepen.io/mewmewdevart"
+    }
+  ],
+  "oss": [
+    {
+      "id": "repo-dev-challenge",
+      "categoria": "oss",
+      "banner": "",
+      "bannerAlt": "Repositório DevCommunityPortfolioChallenge2026 no GitHub",
+      "titulo": "[ Repositório ] DevCommunityPortfolioChallenge2026 - GitHub",
+      "subtitulo": "Código-fonte do portfólio retrô gamificado e acessível vencedor do Google AI x DEV.",
+      "contexto": "GitHub · Open Source",
+      "ano": "2026",
+      "descricao": [
+        "Repositório público da submissão vencedora do desafio 'New Year, New You Portfolio Challenge' (Google AI x DEV Community).",
+        "Documenta toda a estrutura de componentes, máquinas de estado em XState para janelas do sistema retrô, sala RPG 2D em pixel art e testes de acessibilidade WCAG."
+      ],
+      "destaques": [
+        "Stack moderna com React 19, TypeScript, Tailwind CSS, Vite e XState.",
+        "Controles completos de acessibilidade: teclado, alto contraste, leitura de tela e redução de movimento.",
+        "Internacionalização nativa em Português, Inglês e Espanhol."
+      ],
+      "skills": ["React 19", "TypeScript", "XState", "WCAG"],
+      "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
+      "linkProjeto": ""
+    },
+    {
+      "id": "repo-portfolio-v2",
+      "categoria": "oss",
+      "banner": "",
+      "bannerAlt": "Repositório portfolio_v2 no GitHub",
+      "titulo": "[ Repositório ] portfolio_v2 - GitHub",
+      "subtitulo": "Segunda geração do portfólio pessoal com arquitetura modular em React e TypeScript.",
+      "contexto": "GitHub · Open Source",
+      "ano": "2024",
+      "descricao": [
+        "Segunda edição oficial do portfólio pessoal desenvolvido em React e TypeScript, servindo como laboratório de evolução arquitetural e de interface.",
+        "Reúne componentes reutilizáveis, tipagem estrita e estruturação limpa de dados e seções."
+      ],
+      "destaques": [
+        "Estrutura modular em React e TypeScript voltada à manutenibilidade.",
+        "Organização clara entre camada de apresentação e dados de portfólio.",
+        "Código aberto publicado para referência da comunidade."
+      ],
+      "skills": ["React", "TypeScript", "Arquitetura Frontend"],
+      "linkCodigo": "https://github.com/mewmewdevart/portfolio_v2",
+      "linkProjeto": ""
+    },
+    {
+      "id": "repo-github-profile",
+      "categoria": "oss",
+      "banner": "",
+      "bannerAlt": "Perfil GitHub de Larissa Cristina Benedito",
+      "titulo": "[ Open Source ] Projetos 42 & Templates - GitHub",
+      "subtitulo": "Coleção de projetos da 42 São Paulo, templates Angular, CSS Art e experimentos web.",
+      "contexto": "GitHub · 42 São Paulo & Web",
+      "ano": "2022–2026",
+      "descricao": [
+        "Conjunto de repositórios abertos no GitHub que abrangem desde projetos de engenharia de software da escola 42 (como so_long em C/MiniLibX) até templates Angular e estudos de CSS Art.",
+        "Reflete a trajetória contínua entre fundamentos de baixo nível, desenvolvimento frontend moderno e experimentação visual."
+      ],
+      "destaques": [
+        "Projetos do currículo da 42 São Paulo em linguagem C e bibliotecas gráficas.",
+        "Templates e experimentos com Angular, React, TypeScript e animações web.",
+        "Repositórios públicos mantidos ao longo da jornada acadêmica e profissional."
+      ],
+      "skills": ["C", "Angular", "CSS Art", "Experimentos Web"],
+      "linkCodigo": "https://github.com/mewmewdevart",
+      "linkProjeto": ""
+    }
+  ],
+  "blog": [
+    {
+      "id": "article-retro-portfolio",
+      "categoria": "blog",
+      "banner": "",
+      "bannerAlt": "Artigo sobre portfólio gamificado retrô e acessível no DEV.to",
+      "titulo": "[ Artigo ] Accessible Retro Gamified Portfolio - DEV.to",
+      "subtitulo": "Estudo de caso detalhando arquitetura, acessibilidade WCAG e gamificação no desafio Google AI x DEV.",
+      "contexto": "DEV Community · Artigo Vencedor",
+      "ano": "2026",
+      "descricao": [
+        "Artigo publicado na DEV Community apresentando os bastidores de concepção e engenharia do portfólio gamificado retrô vencedor do desafio oficial do Google AI.",
+        "O texto aborda como conciliar estética nostálgica de sistema operacional e jogo 2D com rigor técnico de acessibilidade digital (WCAG 2.1 AA/AAA)."
+      ],
+      "destaques": [
+        "Detalhamento de decisões de UX para não sacrificar acessibilidade em experiências gamificadas.",
+        "Explicação da arquitetura com React 19, TypeScript, Vite e XState.",
+        "Submissão selecionada entre os vencedores oficiais do desafio Google AI x DEV."
+      ],
+      "skills": ["DEV.to", "Acessibilidade", "Google AI x DEV"],
+      "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
+      "linkProjeto": "https://dev.to/mewmewdevart"
+    },
+    {
+      "id": "article-seo-aeo",
+      "categoria": "blog",
+      "banner": "",
+      "bannerAlt": "Iniciativa técnica de SEO e AEO no Santander Global",
+      "titulo": "[ Documentação ] Diretriz Global de SEO/AEO - Santander",
+      "subtitulo": "Primeira documentação técnica oficial de SEO e AEO do Santander Global para indexação e performance.",
+      "contexto": "F1RST · Santander Global",
+      "ano": "2025–2026",
+      "descricao": [
+        "Iniciativa técnica conduzida na F1RST (Santander) que resultou na criação da primeira documentação técnica oficial de SEO e Answer Engine Optimization (AEO) do Santander Global.",
+        "O material estabelece padrões práticos para marcação semântica, metadados, dados estruturados, indexação e otimização de Core Web Vitals."
+      ],
+      "destaques": [
+        "Diretrizes oficiais adotadas como referência para indexação e semântica em portais.",
+        "Integração entre requisitos de SEO/AEO técnico, acessibilidade e performance web.",
+        "Disseminação de boas práticas entre equipes multidisciplinares e internacionais."
+      ],
+      "skills": ["SEO/AEO", "Semântica", "Core Web Vitals"],
+      "linkCodigo": "",
+      "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
+    },
+    {
+      "id": "article-codepen",
+      "categoria": "blog",
+      "banner": "",
+      "bannerAlt": "Experimentos interativos e CSS Art no CodePen",
+      "titulo": "[ Laboratório ] Creative Coding & CSS Art - CodePen",
+      "subtitulo": "Coleção contínua de protótipos de interface, animações e estudos visuais em código aberto.",
+      "contexto": "CodePen · Estudos & Protótipos",
+      "ano": "2022–2026",
+      "descricao": [
+        "Espaço dedicado a experimentos rápidos de frontend, ilustrações em CSS, transições e microinterações testadas diretamente no navegador.",
+        "Cada pen funciona como estudo prático para explorar novas propriedades CSS, curvas de animação e acessibilidade visual."
+      ],
+      "destaques": [
+        "Protótipos visuais leves sem dependência de bibliotecas pesadas.",
+        "Exploração de layout moderno, animações e expressividade tipográfica.",
+        "Referências públicas compartilhadas no CodePen."
+      ],
+      "skills": ["CodePen", "UI Labs", "CSS & Animação"],
+      "linkCodigo": "",
+      "linkProjeto": "https://codepen.io/mewmewdevart"
+    }
+  ]
+}
