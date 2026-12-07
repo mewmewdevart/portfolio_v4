@@ -7,11 +7,12 @@ import { AboutSection } from './components/sections/AboutSection'
 import { HeroSection } from './components/sections/HeroSection'
 import { ShowcaseSection } from './components/sections/ShowcaseSection'
 import { BackToTop } from './components/ui/BackToTop'
+import { ClickStamp } from './components/ui/ClickStamp'
 import { showcaseSections } from './data/content'
 
 export default function App() {
   return (
-    <>
+    <div className="relative overflow-x-clip">
       <IntroCurtain />
       <SkipLink />
       <Header />
@@ -26,6 +27,7 @@ export default function App() {
       </main>
       <Footer />
       <BackToTop />
-    </>
+      <ClickStamp />
+    </div>
   )
 }
