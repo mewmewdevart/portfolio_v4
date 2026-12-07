@@ -93,7 +93,7 @@ export function SectionTitle({ id, title, subtitle, effect }: SectionTitleProps)
   }
 
   return (
-    <div ref={scope} className="mb-6 flex flex-col items-center px-4 text-center">
+    <div ref={scope} className="mb-10 flex flex-col items-center px-4 text-center sm:mb-12">
       <h2 id={id} className="cursor-default" onMouseEnter={handleHover}>
         <span className="sr-only">{title}</span>
         {/* The extra trailing letter-spacing is balanced with a negative margin */}

@@ -43,7 +43,7 @@ export function HeroSection() {
 
   return (
     <section ref={scope} id="inicio" aria-labelledby="hero-title">
-      <div data-hero-card className="relative mx-auto grid h-[300px] max-w-[740px] place-items-center overflow-hidden rounded-card bg-page sm:h-[360px]">
+      <div data-hero-card className="relative mx-auto grid h-[280px] max-w-[740px] place-items-center overflow-hidden rounded-card bg-page sm:h-[340px] xl:h-[400px]">
         <h1 id="hero-title" className="-mt-6 font-script text-[44px] leading-none font-semibold text-ink min-[420px]:text-[54px] sm:-mt-8 sm:text-[80px] md:text-[92px]">
           <span data-hero-logo className="inline-block px-4">
             {siteConfig.shortName}
