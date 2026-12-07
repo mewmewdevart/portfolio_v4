@@ -5,28 +5,25 @@
       "categoria": "web",
       "banner": "/images/projects/mutirao.webp",
       "bannerAlt": "Miniatura da Landing Page e Dashboard do projeto Mutirão - Citizen Tech, FIAP",
-      "galeria": [
-        {
-          "src": "/images/projects/mutirao.webp",
-          "alt": "Landing Page e Dashboard do projeto Mutirão - Citizen Tech, FIAP"
-        }
-      ],
+      "bannerMobile": "/images/projects/mutirao-mobile.webp",
+      "bannerMobileAlt": "Tela mobile do painel Início do Mutirão com cuidados de hoje da Mari",
       "titulo": "[ Landing Page & Dashboard ] Mutirão - Citizen Tech, FIAP",
-      "subtitulo": "Plataforma Citizen Tech para organização de cuidados familiares com acessibilidade e chatbot.",
-      "contexto": "FIAP · Global Solution · Citizen Tech",
+      "subtitulo": "O cuidar fica mais leve quando formamos um mutirão — plataforma web colaborativa para organizar rotinas, dividir turnos e registrar o cuidado compartilhado.",
+      "contexto": "FIAP · Global Solution · Ctrl + People",
       "ano": "2026",
       "descricao": [
-        "O Mutirão nasceu no contexto do desafio Citizen Tech da FIAP para aliviar a sobrecarga de cuidadores e familiares que compartilham a rotina de cuidado de uma pessoa idosa ou dependente.",
-        "O projeto integra uma landing page explicativa com um painel interativo de demonstração para organizar turnos, medicações, recados da rede de apoio e orientações sobre direitos e serviços, apoiado por recursos de acessibilidade e chatbot."
+        "Desenvolvido para a Global Solution 2026 da FIAP (desafio Citizen Tech, equipe Ctrl + People), o Mutirão resolve uma dor real do cuidado compartilhado: evitar que horários, doses de remédios, receitas e recados fiquem dispersos entre mensagens e anotações soltas, alinhando-se aos ODS 5 (meta 5.4), ODS 3 e ODS 10 da ONU.",
+        "O protótipo reúne 14 páginas HTML5 semânticas em CSS3 e JavaScript nativo (ES Modules), conectando Início, Agenda (com exportação .ics), Porta-remédios com estoque, Ficha com sigilo de dados, Diário de turno e Direitos e serviços integrados às APIs do IBGE e ViaCEP — tudo sincronizado na sessão (sessionStorage) e validado por 33 testes automatizados em Node.js."
       ],
       "destaques": [
-        "Landing page estruturada em HTML, CSS e JavaScript com hierarquia semântica e foco em clareza.",
-        "Fluxo de demonstração reunindo agenda de cuidados, controle de medicamentos e recados compartilhados.",
-        "Recursos de acessibilidade integrados e assistente conversacional (chatbot) para orientar quem cuida."
+        "14 telas em HTML5, CSS3 e JavaScript nativo (ES Modules) com passagem de cuidado integrada entre Início, Agenda, Medicamentos e Diário de turno.",
+        "Acessibilidade WCAG 2.2 / ABNT NBR 17225:2025: temas Neutro, Acolhedor e Alto Contraste, painel de Ajustes de leitura (fonte 80%–140%), VLibras e navegação por teclado.",
+        "Assistente PontoBOT em Web Component (Shadow DOM) conectado a backend Express + Gemini com fallback local automático, além de busca territorial via IBGE e ViaCEP.",
+        "Qualidade garantida por 33 testes automatizados passando no executor nativo do Node.js (26 no Mutirão e 7 no repositório PontoBOT)."
       ],
-      "skills": ["HTML/CSS/JS", "Acessibilidade", "Chatbot"],
+      "skills": ["HTML/CSS/JS", "Acessibilidade (WCAG 2.2)", "Chatbot (PontoBOT)", "Node Test (33 testes)"],
       "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
-      "linkProjeto": ""
+      "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/"
     },
     {
       "id": "web-khipu-guaraci",

@@ -23,6 +23,8 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
     linkProjeto: entry.linkProjeto || undefined,
     image: entry.banner || undefined,
     imageLabel: entry.bannerAlt || entry.titulo,
+    mobileImage: entry.bannerMobile || undefined,
+    mobileImageLabel: entry.bannerMobileAlt || undefined,
     gallery,
   }
 }
