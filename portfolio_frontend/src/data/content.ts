@@ -171,7 +171,7 @@ const articles: ShowcaseItem[] = [
 
 export const showcaseSections: ShowcaseSectionConfig[] = [
   { id: 'web', title: 'Web Site', subtitle: 'Produtos digitais, portais e landing pages', effect: 'wipe', tone: 'muted', items: projects },
-  { id: 'design', title: 'Design', subtitle: 'Design Systems, interfaces e jogos', effect: 'roll', tone: 'white', items: designWorks },
-  { id: 'oss', title: 'OSS', subtitle: 'Projetos e código aberto no GitHub', effect: 'drop', tone: 'muted', items: openSourceRepos },
-  { id: 'blog', title: 'Blog', subtitle: 'Artigos, conquistas e experimentos', effect: 'drop', tone: 'white', items: articles },
+  { id: 'design', title: 'Design', subtitle: 'Design Systems, interfaces e jogos', effect: 'wipe', tone: 'white', items: designWorks },
+  { id: 'oss', title: 'OSS', subtitle: 'Projetos e código aberto no GitHub', effect: 'wipe', tone: 'muted', items: openSourceRepos },
+  { id: 'blog', title: 'Blog', subtitle: 'Artigos, conquistas e experimentos', effect: 'wipe', tone: 'white', items: articles },
 ]
