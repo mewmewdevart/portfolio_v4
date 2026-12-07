@@ -4,10 +4,7 @@ import { Container } from '../ui/Container'
 import { SocialLinks } from '../ui/SocialLinks'
 import { TileField } from '../ui/TileField'
 
-/**
- * Footer + contact: a 400px central column flanked by 3-column tile fields
- * inside the shared 1500px container.
- */
+/** Contact footer flanked by decorative tile fields. */
 export function Footer() {
   const currentYear = new Date().getFullYear()
 

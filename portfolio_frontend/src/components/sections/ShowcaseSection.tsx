@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useRef } from 'react'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import type { SectionTone, ShowcaseItem, TitleEffect } from '../../types'
 import { Container } from '../ui/Container'
@@ -10,18 +10,12 @@ interface ShowcaseSectionProps {
   title: string
   subtitle: string
   effect: TitleEffect
-  /** Background band: sections alternate between the two tones */
   tone: SectionTone
   items: ShowcaseItem[]
-  /** Optional custom item renderer; defaults to the standard ShowcaseCard. */
-  renderItem?: (item: ShowcaseItem) => ReactNode
 }
 
-/**
- * Shared layout for every grid section: full-width band, animated title and a
- * responsive grid (1 → 2 → 3 columns, max 1500px wide).
- */
-export function ShowcaseSection({ id, title, subtitle, effect, tone, items, renderItem }: ShowcaseSectionProps) {
+/** Shared grid section with animated header and 1→2→3 column card layout. */
+export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: ShowcaseSectionProps) {
   const scope = useRef<HTMLElement>(null)
   useScrollReveal(scope)
   const titleId = `${id}-title`
@@ -33,17 +27,13 @@ export function ShowcaseSection({ id, title, subtitle, effect, tone, items, rend
         <ul className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {items.map((item) => (
             <li key={item.id} data-reveal>
-              {renderItem ? (
-                renderItem(item)
-              ) : (
-                <ShowcaseCard
-                  title={item.title}
-                  url={item.url}
-                  image={item.image}
-                  imageLabel={item.imageLabel ?? item.title}
-                  meta={item.caption}
-                />
-              )}
+              <ShowcaseCard
+                title={item.title}
+                url={item.url}
+                image={item.image}
+                imageLabel={item.imageLabel ?? item.title}
+                meta={item.caption}
+              />
             </li>
           ))}
         </ul>

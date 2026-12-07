@@ -11,7 +11,6 @@ export function AboutSection() {
   return (
     <section ref={scope} id="sobre" aria-labelledby="about-title" className="px-2 sm:px-4">
       <div className="mx-auto grid max-w-[740px] gap-12 md:grid-cols-2 md:gap-10">
-        {/* Profile card */}
         <div data-reveal className="flex flex-col items-center text-center">
           <div className="flex items-center gap-4">
             <PlaceholderImage label={`Foto de ${siteConfig.name}`} className="size-[72px] rounded-full" />
@@ -35,7 +34,6 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Skills table */}
         <dl data-reveal className="self-start border-t border-line text-xs">
           {skillGroups.map((group) => (
             <div key={group.label} className="grid grid-cols-[80px_1fr] gap-4 border-b border-line py-5">

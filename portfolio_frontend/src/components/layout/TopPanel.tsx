@@ -2,10 +2,7 @@ import type { ReactNode } from 'react'
 import { Container } from '../ui/Container'
 import { TileField } from '../ui/TileField'
 
-/**
- * White panel that wraps the hero and profile. Shares the standard bottom
- * band spacing (pb-16 sm:pb-24) with every ShowcaseSection and Footer.
- */
+/** Top hero and profile band flanked by decorative tile fields. */
 export function TopPanel({ children }: { children: ReactNode }) {
   return (
     <div className="relative overflow-hidden bg-panel pt-[88px] pb-16 sm:pt-[96px] sm:pb-24">

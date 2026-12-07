@@ -14,27 +14,19 @@ export type SectionTone = 'muted' | 'white'
 
 /**
  * Entrance effect of a section title:
- * - roll:  each letter is doubled and rolls up to the copy (replays on hover)
- * - wipe:  a charcoal band sweeps across and reveals the text
- * - drop:  letters fall in one by one with a bounce
- * - draw:  letters fade in while a hand-drawn line is traced underneath
+ * - roll: each letter rolls vertically into place (replays on hover)
+ * - wipe: a dark band sweeps across to reveal the title
+ * - drop: letters bounce in one by one
  */
-export type TitleEffect = 'roll' | 'wipe' | 'drop' | 'draw'
+export type TitleEffect = 'roll' | 'wipe' | 'drop'
 
-/** Card shown in showcase grids (Design, Web Site, OSS, Blog). */
 export interface ShowcaseItem {
   id: string
   title: string
   caption: string
   url: string
-  /** Image path (e.g. /images/projeto-1.webp). Omit to use the placeholder. */
   image?: string
-  /** Accessible alt text for the card image. Defaults to the title when omitted. */
   imageLabel?: string
-}
-
-export interface Project extends ShowcaseItem {
-  roles: ProjectRole[]
 }
 
 export interface ShowcaseSectionConfig {
@@ -42,7 +34,6 @@ export interface ShowcaseSectionConfig {
   title: string
   subtitle: string
   effect: TitleEffect
-  /** Background band: sections alternate between the two tones */
   tone: SectionTone
   items: ShowcaseItem[]
 }
