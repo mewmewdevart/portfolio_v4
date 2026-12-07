@@ -41,9 +41,11 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="#contato" size="md" className="hidden sm:inline-flex">
-            Contato
-          </ButtonLink>
+          <span className="hidden md:inline-flex">
+            <ButtonLink href="#contato" size="md">
+              Contato
+            </ButtonLink>
+          </span>
           <button
             type="button"
             className="grid size-10 place-items-center rounded-full text-ink md:hidden"
