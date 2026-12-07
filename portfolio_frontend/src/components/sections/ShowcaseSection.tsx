@@ -28,8 +28,9 @@ export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: Sh
           {items.map((item) => (
             <li key={item.id} data-reveal>
               <ShowcaseCard
+                id={item.id}
                 title={item.title}
-                url={item.url}
+                externalUrl={item.linkProjeto || item.linkCodigo}
                 image={item.image}
                 imageLabel={item.imageLabel ?? item.title}
                 meta={item.caption}

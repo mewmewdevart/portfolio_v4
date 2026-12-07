@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { navItems } from '../../data/site'
 import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
@@ -17,6 +17,16 @@ export function Header() {
   }, [isMenuOpen])
 
   const closeMenu = () => setIsMenuOpen(false)
+
+  const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    closeMenu()
+    if (!window.location.hash.startsWith('#/projeto/')) return
+    const footer = document.getElementById('contato')
+    if (footer) {
+      event.preventDefault()
+      footer.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-panel/70 backdrop-blur-md">
@@ -42,7 +52,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <span className="hidden md:inline-flex">
-            <ButtonLink href="#contato" size="md">
+            <ButtonLink href="#contato" size="md" onClick={handleContactClick}>
               Contato
             </ButtonLink>
           </span>
@@ -65,7 +75,11 @@ export function Header() {
         <ul className="flex flex-col items-center gap-1 py-6">
           {[...navItems, { label: 'Contato', href: '#contato' as const }].map((item) => (
             <li key={item.href}>
-              <a href={item.href} onClick={closeMenu} className="block px-6 py-3 text-sm font-medium tracking-[0.25em] text-ink uppercase">
+              <a
+                href={item.href}
+                onClick={item.href === '#contato' ? handleContactClick : closeMenu}
+                className="block px-6 py-3 text-sm font-medium tracking-[0.25em] text-ink uppercase"
+              >
                 {item.label}
               </a>
             </li>
