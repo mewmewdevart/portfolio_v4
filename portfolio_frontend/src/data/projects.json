@@ -23,7 +23,12 @@
         "Assistente PontoBOT em Web Component (Shadow DOM) conectado a backend Express + Gemini com fallback local automático, além de busca territorial via IBGE e ViaCEP.",
         "Qualidade garantida por 33 testes automatizados passando no executor nativo do Node.js (26 no Mutirão e 7 no repositório PontoBOT)."
       ],
-      "skills": ["HTML/CSS/JS", "Acessibilidade (WCAG 2.2)", "Chatbot (PontoBOT)", "Node Test (33 testes)"],
+      "skills": [
+        "HTML/CSS/JS",
+        "Acessibilidade (WCAG 2.2)",
+        "Chatbot (PontoBOT)",
+        "Node Test (33 testes)"
+      ],
       "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
       "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/"
     },
@@ -45,7 +50,11 @@
         "Assistente conversacional ChasquiBot e player de áudio Rádio Comunal integrados à experiência.",
         "Construção em HTML, CSS e JavaScript com foco em identidade visual e navegação intuitiva."
       ],
-      "skills": ["HTML/CSS/JS", "Acessibilidade", "Chatbot"],
+      "skills": [
+        "HTML/CSS/JS",
+        "Acessibilidade",
+        "Chatbot"
+      ],
       "linkCodigo": "https://github.com/mewmewdevart",
       "linkProjeto": ""
     },
@@ -67,7 +76,11 @@
         "Integração com VLibras para tradução em Língua Brasileira de Sinais e boas práticas de acessibilidade.",
         "Interface responsiva com prévia visual do painel analítico da plataforma."
       ],
-      "skills": ["HTML/CSS/JS", "Acessibilidade", "VLibras"],
+      "skills": [
+        "HTML/CSS/JS",
+        "Acessibilidade",
+        "VLibras"
+      ],
       "linkCodigo": "https://github.com/mewmewdevart",
       "linkProjeto": ""
     },
@@ -89,7 +102,11 @@
         "Controles de acessibilidade visíveis na barra superior e suporte multilíngue (i18n).",
         "Preservação da identidade visual de rua, hip-hop e beatbox em layout responsivo."
       ],
-      "skills": ["React", "Acessibilidade", "i18n"],
+      "skills": [
+        "React",
+        "Acessibilidade",
+        "i18n"
+      ],
       "linkCodigo": "",
       "linkProjeto": "https://suethereal.com.br/"
     },
@@ -111,7 +128,11 @@
         "Estrutura semântica preparada para SEO técnico e indexação de lançamento.",
         "Navegação acessível e responsiva entre desktop e dispositivos móveis."
       ],
-      "skills": ["React", "Acessibilidade", "SEO"],
+      "skills": [
+        "React",
+        "Acessibilidade",
+        "SEO"
+      ],
       "linkCodigo": "",
       "linkProjeto": "https://suethereal.com.br/"
     },
@@ -133,210 +154,125 @@
         "Acessibilidade de ponta a ponta: navegação por teclado, suporte a leitores de tela, alto contraste e redução de movimento.",
         "Suporte completo a três idiomas: Português, Inglês e Espanhol."
       ],
-      "skills": ["React 19", "TypeScript", "XState", "WCAG · 1º Lugar"],
+      "skills": [
+        "React 19",
+        "TypeScript",
+        "XState",
+        "WCAG · 1º Lugar"
+      ],
       "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
       "linkProjeto": ""
+    },
+    {
+      "id": "web-css-drawings-4-fun",
+      "categoria": "web",
+      "banner": "/images/projects/css-drawing.png",
+      "bannerAlt": "Ilustração em CSS puro de uma casa rosa com árvores, flores e personagem na janela do projeto CSSDrawings4Fun",
+      "titulo": "[ Showcase Web ] CSSDrawings4Fun - CSS Art & Battles",
+      "subtitulo": "Galeria web interativa de ilustrações em CSS puro e desafios do CSSBattle desenvolvidos na prática.",
+      "contexto": "Projeto Autoral · CSS Art & Creative Coding",
+      "ano": "2024",
+      "descricao": [
+        "CSSDrawings4Fun é uma vitrine web interativa criada para praticar desenvolvimento frontend e explorar o potencial gráfico do CSS puro — reunindo ilustrações autorais (como Cute Home, Car Art, Toucan, Single DIV CSS e 42CSSTober) e soluções de desafios do CSSBattle.",
+        "Construída com HTML5, CSS3 e JavaScript nativo, a página oferece filtragem dinâmica por categoria (Abstract e Draws) e dá acesso direto a cada experimento e animação em código aberto."
+      ],
+      "destaques": [
+        "Galeria interativa com filtro em JavaScript puro separando ilustrações autorais (Draws) e desafios de CSSBattle (Abstract).",
+        "Experimentos visuais desenvolvidos sem imagens externas, explorando posicionamento, formas geométricas, sombras, filtros e animações com @keyframes.",
+        "Showcase publicado no GitHub Pages com todos os experimentos acessíveis em código aberto."
+      ],
+      "skills": [
+        "HTML5",
+        "CSS Art",
+        "JavaScript",
+        "CSSBattle"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/CSSDrawings4Fun",
+      "linkProjeto": "https://mewmewdevart.github.io/CSSDrawings4Fun/"
     }
   ],
   "design": [
     {
-      "id": "design-fotonui",
+      "id": "design-mutirao",
       "categoria": "design",
-      "banner": "",
-      "bannerAlt": "Biblioteca de componentes FotonUI no Figma e React",
-      "titulo": "[ Design System ] FotonUI - Clarke Energia",
-      "subtitulo": "Biblioteca de componentes reutilizáveis alinhada ao Figma para padronização visual de produtos.",
-      "contexto": "Clarke Energia · Design System",
-      "ano": "2024",
+      "banner": "/images/projects/mutirao-design-system.webp",
+      "bannerAlt": "Capa do Design System do Mutirão com mascote da comunidade, seleção em estilo Figma e pilares de Design System, Responsividade, Acessibilidade e Chatbot",
+      "titulo": "[ Design System ] Mutirão - Citizen Tech, FIAP",
+      "subtitulo": "Sistema de design acessível, multi-tema e responsivo criado para unificar as 14 interfaces do projeto Mutirão.",
+      "contexto": "FIAP · Global Solution · Ctrl + People",
+      "ano": "2026",
       "descricao": [
-        "Desenvolvimento e evolução da biblioteca de componentes FotonUI, servindo como base visual e funcional para o Marketplace e o site institucional da Clarke Energia.",
-        "Cada componente foi construído em React, TypeScript, Radix UI e Tailwind CSS customizado seguindo com fidelidade as especificações e tokens definidos no Figma."
+        "Sistema de design e identidade visual desenvolvido para o Mutirão (Global Solution 2026 da FIAP, desafio Citizen Tech), estruturado em tokens CSS semânticos (variaveis.css) para cores de marca, superfícies, estados de alerta, tipografia, espaçamentos, raios de borda e camadas de elevação.",
+        "A arquitetura visual suporta troca dinâmica entre três temas completos — Neutro (Inter), Acolhedor (Onest, Gloock e Gochi Hand com bordas e sombras marcadas) e Alto Contraste — mantendo consistência em componentes reutilizáveis (componentes.css), ilustrações em CSS puro e diretrizes WCAG 2.2 / ABNT NBR 17225:2025."
       ],
       "destaques": [
-        "Componentes acessíveis baseados em primitivos Radix UI e TypeScript.",
-        "Padronização de tokens e propriedades customizadas em Tailwind CSS.",
-        "Consistência visual entre protótipos do Figma e código em produção."
+        "Tokens semânticos em CSS Custom Properties com suporte simultâneo aos temas Neutro, Acolhedor e Alto Contraste.",
+        "Componentes padronizados (botões, cartões, modais, avisos semânticos, mural de post-its e porta-remédios) com alvo de toque mínimo de 44px.",
+        "Diretrizes integradas de responsividade, ajustes de leitura (80%–140%), foco visível e interface do assistente PontoBOT."
       ],
-      "skills": ["Figma", "Design Tokens", "Componentes UI", "React"],
-      "linkCodigo": "",
-      "linkProjeto": "https://www.behance.net/mewmewdevart"
-    },
-    {
-      "id": "design-pixel-art",
-      "categoria": "design",
-      "banner": "",
-      "bannerAlt": "Assets criativos e pixel art para streamers e criadores",
-      "titulo": "[ Pixel Art ] Identidades Visuais - MewMew",
-      "subtitulo": "Identidades visuais em Pixel Art e peças digitais personalizadas para criadores globais.",
-      "contexto": "MewMew · Designer Digital",
-      "ano": "2021–2025",
-      "descricao": [
-        "Atuação como Designer Digital freelancer na criação de identidades visuais autorais e assets criativos para clientes internacionais.",
-        "Produção de pacotes em Pixel Art para streamers e criadores em plataformas como Twitch, Facebook e YouTube, além de peças gráficas para redes sociais."
+      "skills": [
+        "Design System",
+        "Responsividade",
+        "Acessibilidade",
+        "Design Tokens"
       ],
-      "destaques": [
-        "Identidades visuais personalizadas em Pixel Art para canais e transmissões ao vivo.",
-        "Criação de banners, posts, stories e materiais promocionais adaptados a cada plataforma.",
-        "Atendimento direto a clientes internacionais alinhando estética autoral e identidade de marca."
-      ],
-      "skills": ["Direção de Arte", "Pixel Art", "Branding"],
-      "linkCodigo": "",
-      "linkProjeto": "https://www.behance.net/mewmewdevart"
-    },
-    {
-      "id": "design-iemanja",
-      "categoria": "design",
-      "banner": "",
-      "bannerAlt": "Tela do jogo educativo Defenda a Festa de Iemanjá em pixel art",
-      "titulo": "[ Game Design ] Defenda a Festa de Iemanjá - Spin Academics",
-      "subtitulo": "Jogo educativo premiado em Melhor Tema, Diversidade e Crítica no 2º Spin Academics.",
-      "contexto": "Faculdade Impacta · Prêmio 2º Spin Academics",
-      "ano": "2020",
-      "descricao": [
-        "Jogo brasileiro educativo e independente desenvolvido em pixel art 2D top-down, misturando Tower Defense e gerenciamento de recursos para celebrar a tradicional Festa de Iemanjá.",
-        "O jogador organiza a festividade à beira-mar, gerencia recursos, atende devotos e visitantes e protege a celebração contra intolerância religiosa."
-      ],
-      "destaques": [
-        "Premiado na categoria Melhor Tema, Diversidade e Crítica no 2º Spin Academics (2020).",
-        "Design de jogo, direção de arte em pixel art 2D e narrativa voltada à valorização cultural.",
-        "Desenvolvido como projeto de conclusão do CST em Design de Games Digital na Impacta."
-      ],
-      "skills": ["Pixel Art", "Tower Defense", "Game Design"],
-      "linkCodigo": "https://github.com/mewmewdevart",
-      "linkProjeto": ""
-    },
-    {
-      "id": "design-mondness",
-      "categoria": "design",
-      "banner": "",
-      "bannerAlt": "Arte e interface do jogo Mondness na GAMERella Game Jam",
-      "titulo": "[ Game Design ] Mondness - GAMERella Game Jam",
-      "subtitulo": "Jogo desenvolvido e premiado durante a GAMERella Game Jam com foco em narrativa e UI.",
-      "contexto": "GAMERella Game Jam · Projeto Premiado",
-      "ano": "2020",
-      "descricao": [
-        "Mondness: I want to keep playing! foi criado durante a GAMERella Game Jam e reconhecido com premiação no evento.",
-        "O projeto explorou design de experiência lúdica, interface e prototipação rápida em equipe multidisciplinar dentro do prazo da jam."
-      ],
-      "destaques": [
-        "Reconhecimento com prêmio oficial na GAMERella Game Jam.",
-        "Prototipação ágil de mecânicas, arte e interface de usuário (UI).",
-        "Integração entre narrativa visual e fluidez de jogabilidade."
-      ],
-      "skills": ["Game Design", "UI", "Prêmio GAMERella"],
-      "linkCodigo": "https://github.com/mewmewdevart",
-      "linkProjeto": ""
-    },
-    {
-      "id": "design-reino-felino",
-      "categoria": "design",
-      "banner": "",
-      "bannerAlt": "Ilustração e gameplay do jogo Reino Felino",
-      "titulo": "[ Game Design ] Reino Felino - Brasil Game Show",
-      "subtitulo": "Projeto autoral de game design e arte 2D selecionado para exibição na Brasil Game Show 2019.",
-      "contexto": "Brasil Game Show · BGS 2019",
-      "ano": "2019",
-      "descricao": [
-        "Reino Felino é um jogo indie autoral que conquistou espaço de destaque e exibição na Brasil Game Show (BGS) 2019.",
-        "A experiência combina direção de arte carismática, construção de mundo e interface intuitiva pensada para jogadores casuais."
-      ],
-      "destaques": [
-        "Título selecionado e apresentado na Brasil Game Show 2019.",
-        "Desenvolvimento de identidade visual 2D, personagens e HUD do jogo.",
-        "Validação direta com o público presencial durante a maior feira de games da América Latina."
-      ],
-      "skills": ["Game Design", "Arte 2D", "BGS 2019"],
-      "linkCodigo": "https://github.com/mewmewdevart",
-      "linkProjeto": ""
-    },
-    {
-      "id": "design-csstober",
-      "categoria": "design",
-      "banner": "",
-      "bannerAlt": "Ilustrações e experimentos visuais feitos com CSS puro",
-      "titulo": "[ CSS Art ] 42CSSTober & Ilustrações - CodePen",
-      "subtitulo": "Série de ilustrações e microinterações criadas exclusivamente com HTML e CSS puro.",
-      "contexto": "CodePen · Creative Coding",
-      "ano": "2023",
-      "descricao": [
-        "Coleção de ilustrações e desafios diários inspirados no Inktober, traduzidos integralmente para HTML e CSS puro sem imagens externas.",
-        "Os experimentos exploram sombras, gradientes, clip-path, transformações geométricas e animações performáticas em GPU."
-      ],
-      "destaques": [
-        "Ilustrações criadas apenas com seletores CSS, pseudo-elementos e formas geométricas.",
-        "Exploração prática de animações, microinterações e criatividade no navegador.",
-        "Código aberto disponível para estudo e remixagem na comunidade."
-      ],
-      "skills": ["HTML", "CSS Puro", "Microinterações"],
-      "linkCodigo": "",
-      "linkProjeto": "https://codepen.io/mewmewdevart"
+      "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
+      "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/"
     }
   ],
   "oss": [
     {
-      "id": "repo-dev-challenge",
+      "id": "oss-42csstober",
       "categoria": "oss",
-      "banner": "",
-      "bannerAlt": "Repositório DevCommunityPortfolioChallenge2026 no GitHub",
-      "titulo": "[ Repositório ] DevCommunityPortfolioChallenge2026 - GitHub",
-      "subtitulo": "Código-fonte do portfólio retrô gamificado e acessível vencedor do Google AI x DEV.",
-      "contexto": "GitHub · Open Source",
-      "ano": "2026",
+      "banner": "/images/projects/42csstober-github.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/42CSSTober com 34 estrelas, 7 forks e 8 contribuidores",
+      "titulo": "[ Open Source ] 42CSSTober - GitHub",
+      "subtitulo": "Desafio anual de 42 ilustrações em CSS puro criado para a comunidade da 42 e desenvolvedores front-end.",
+      "contexto": "GitHub · 42CSSTober · 34 Stars",
+      "ano": "2023",
       "descricao": [
-        "Repositório público da submissão vencedora do desafio 'New Year, New You Portfolio Challenge' (Google AI x DEV Community).",
-        "Documenta toda a estrutura de componentes, máquinas de estado em XState para janelas do sistema retrô, sala RPG 2D em pixel art e testes de acessibilidade WCAG."
+        "Iniciativa open source inspirada no Inktober e criada por Larissa Cristina (mewmewdevart) para a comunidade da 42 e desenvolvedores praticarem HTML5 e CSS3 criando uma mini-ilustração por dia em outubro.",
+        "O desafio reúne 31 temas diários mais 11 desafios bônus inspirados no universo da 42 — desenvolvidos com uma única <div> e pseudo-elementos ::before, ::after e clip-path — sem depender de imagens externas."
       ],
       "destaques": [
-        "Stack moderna com React 19, TypeScript, Tailwind CSS, Vite e XState.",
-        "Controles completos de acessibilidade: teclado, alto contraste, leitura de tela e redução de movimento.",
-        "Internacionalização nativa em Português, Inglês e Espanhol."
+        "42 desafios documentados em português e inglês com vitrine comunitária publicada no GitHub Pages.",
+        "Regras focadas em CSS puro, responsividade e construção manual sem SVG, PNG ou JPG.",
+        "Projeto comunitário sob licença MIT com 34 estrelas, 7 forks e 8 contribuidores no GitHub."
       ],
-      "skills": ["React 19", "TypeScript", "XState", "WCAG"],
-      "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
-      "linkProjeto": ""
+      "skills": [
+        "HTML5",
+        "CSS Art",
+        "Open Source",
+        "42 São Paulo"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/42CSSTober",
+      "linkProjeto": "https://mewmewdevart.github.io/42CSSTober/"
     },
     {
-      "id": "repo-portfolio-v2",
+      "id": "oss-42sp-dojos-gatinho",
       "categoria": "oss",
-      "banner": "",
-      "bannerAlt": "Repositório portfolio_v2 no GitHub",
-      "titulo": "[ Repositório ] portfolio_v2 - GitHub",
-      "subtitulo": "Segunda geração do portfólio pessoal com arquitetura modular em React e TypeScript.",
-      "contexto": "GitHub · Open Source",
-      "ano": "2024",
+      "banner": "/images/projects/42sp-dojos-gatinho.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub de 42sp/dojos para o desafio CSSDesafios/00_Gatinho com 39 estrelas, 12 forks e 14 contribuidores",
+      "titulo": "[ Dojo 42sp ] CSSDesafios: 00_Gatinho - GitHub",
+      "subtitulo": "Dojo oficial elaborado para a 42 São Paulo ensinando a desenhar um gatinho flat geométrico apenas com HTML e CSS.",
+      "contexto": "GitHub · 42 São Paulo Dojos · Autora do Dojo",
+      "ano": "2023",
       "descricao": [
-        "Segunda edição oficial do portfólio pessoal desenvolvido em React e TypeScript, servindo como laboratório de evolução arquitetural e de interface.",
-        "Reúne componentes reutilizáveis, tipagem estrita e estruturação limpa de dados e seções."
+        "Contribuição autoral ao repositório público de Dojos da 42 São Paulo (42sp/dojos), propondo um desafio prático para criar um gatinho em estilo flat geométrico usando exclusivamente HTML5 e CSS3.",
+        "O material fornece estrutura inicial organizada (HTML base, paleta de variáveis em variables.css e guia visual no Figma), orientando estudantes a construir formas orgânicas com border-radius, posicionamentos e sobreposições sem depender de SVG, PNG ou JPG."
       ],
       "destaques": [
-        "Estrutura modular em React e TypeScript voltada à manutenibilidade.",
-        "Organização clara entre camada de apresentação e dados de portfólio.",
-        "Código aberto publicado para referência da comunidade."
+        "Dojo publicado no repositório oficial 42sp/dojos com documentação completa, guia no Figma e arquivos iniciais para prática.",
+        "Foco em fundamentos puros de CSS (arredondamento de bordas, posicionamento, responsividade e interações em :hover/:focus).",
+        "Repositório comunitário da 42 São Paulo com 39 estrelas, 12 forks e 14 contribuidores no GitHub."
       ],
-      "skills": ["React", "TypeScript", "Arquitetura Frontend"],
-      "linkCodigo": "https://github.com/mewmewdevart/portfolio_v2",
-      "linkProjeto": ""
-    },
-    {
-      "id": "repo-github-profile",
-      "categoria": "oss",
-      "banner": "",
-      "bannerAlt": "Perfil GitHub de Larissa Cristina Benedito",
-      "titulo": "[ Open Source ] Projetos 42 & Templates - GitHub",
-      "subtitulo": "Coleção de projetos da 42 São Paulo, templates Angular, CSS Art e experimentos web.",
-      "contexto": "GitHub · 42 São Paulo & Web",
-      "ano": "2022–2026",
-      "descricao": [
-        "Conjunto de repositórios abertos no GitHub que abrangem desde projetos de engenharia de software da escola 42 (como so_long em C/MiniLibX) até templates Angular e estudos de CSS Art.",
-        "Reflete a trajetória contínua entre fundamentos de baixo nível, desenvolvimento frontend moderno e experimentação visual."
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "42 São Paulo",
+        "Coding Dojo"
       ],
-      "destaques": [
-        "Projetos do currículo da 42 São Paulo em linguagem C e bibliotecas gráficas.",
-        "Templates e experimentos com Angular, React, TypeScript e animações web.",
-        "Repositórios públicos mantidos ao longo da jornada acadêmica e profissional."
-      ],
-      "skills": ["C", "Angular", "CSS Art", "Experimentos Web"],
-      "linkCodigo": "https://github.com/mewmewdevart",
+      "linkCodigo": "https://github.com/42sp/dojos/tree/main/CSSDesafios/00_Gatinho",
       "linkProjeto": ""
     }
   ],
@@ -359,7 +295,11 @@
         "Explicação da arquitetura com React 19, TypeScript, Vite e XState.",
         "Submissão selecionada entre os vencedores oficiais do desafio Google AI x DEV."
       ],
-      "skills": ["DEV.to", "Acessibilidade", "Google AI x DEV"],
+      "skills": [
+        "DEV.to",
+        "Acessibilidade",
+        "Google AI x DEV"
+      ],
       "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
       "linkProjeto": "https://dev.to/mewmewdevart"
     },
@@ -381,7 +321,11 @@
         "Integração entre requisitos de SEO/AEO técnico, acessibilidade e performance web.",
         "Disseminação de boas práticas entre equipes multidisciplinares e internacionais."
       ],
-      "skills": ["SEO/AEO", "Semântica", "Core Web Vitals"],
+      "skills": [
+        "SEO/AEO",
+        "Semântica",
+        "Core Web Vitals"
+      ],
       "linkCodigo": "",
       "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
     },
@@ -403,7 +347,11 @@
         "Exploração de layout moderno, animações e expressividade tipográfica.",
         "Referências públicas compartilhadas no CodePen."
       ],
-      "skills": ["CodePen", "UI Labs", "CSS & Animação"],
+      "skills": [
+        "CodePen",
+        "UI Labs",
+        "CSS & Animação"
+      ],
       "linkCodigo": "",
       "linkProjeto": "https://codepen.io/mewmewdevart"
     }
