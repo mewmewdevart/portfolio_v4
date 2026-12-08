@@ -1,8 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { getAdjacentProjects, getProjectById, sectionBreadcrumbLabels, sectionLabels } from '../../data/content'
 import { siteConfig } from '../../data/site'
 import { getProjectHref, getSectionHref } from '../../hooks/useProjectRoute'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { Container } from '../ui/Container'
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
 import { PlaceholderImage } from '../ui/PlaceholderImage'
@@ -13,11 +12,9 @@ interface ProjectDetailPageProps {
 
 const DEFAULT_DOCUMENT_TITLE = `${siteConfig.name} · ${siteConfig.role} & Web Designer`
 
-/** Minimalist, focused project detail page inspired by editorial case-study layouts. */
+/** Minimalist, focused project detail page with full-width hero image, 2-column editorial layout, and pager. */
 export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
-  const scope = useRef<HTMLDivElement>(null)
   const project = getProjectById(projectId)
-  useScrollReveal(scope)
 
   useEffect(() => {
     document.title = project ? `${project.title} · ${siteConfig.shortName}` : `Projeto não encontrado · ${siteConfig.shortName}`
@@ -29,7 +26,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   if (!project) {
     return (
       <section className="bg-page pt-[120px] pb-24">
-        <Container width="narrow" className="max-w-[740px] text-center">
+        <Container className="max-w-[740px] text-center">
           <p className="text-xs font-medium tracking-[0.2em] text-ink-muted uppercase">404 · Projeto</p>
           <h1 className="mt-3 text-2xl font-bold text-ink sm:text-3xl">Projeto não encontrado</h1>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
@@ -53,10 +50,11 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const { prev, next } = getAdjacentProjects(project.id)
   const heroImageSrc = project.image || project.tabletImage
   const heroImageAlt = project.imageLabel || project.tabletImageLabel || project.title
+  const eyebrow = project.format ? `${categoryLabel} · ${project.format}` : categoryLabel
 
   return (
-    <div ref={scope} className="bg-page pt-[90px] pb-20 sm:pt-[104px] sm:pb-24">
-      <Container width="narrow" className="grid gap-y-8 sm:gap-y-10">
+    <div className="bg-page pt-[90px] pb-20 sm:pt-[104px] sm:pb-24">
+      <Container className="grid gap-y-8 sm:gap-y-10">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-soft">
@@ -83,30 +81,33 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
         </nav>
 
         <article aria-labelledby="project-detail-title" className="space-y-8 sm:space-y-10">
-          {/* Imagem única em destaque */}
+          {/* Imagem única em proporção natural para evitar cortes */}
           <figure className="overflow-hidden rounded-tile bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.06)]">
-            <div className="aspect-[1200/630] w-full overflow-hidden bg-placeholder">
-              <PlaceholderImage
+            {heroImageSrc ? (
+              <img
                 src={heroImageSrc}
-                label={heroImageAlt}
+                alt={heroImageAlt}
                 loading="eager"
                 fetchPriority="high"
-                className="size-full object-cover"
+                decoding="async"
+                className="block h-auto w-full bg-panel"
               />
-            </div>
+            ) : (
+              <div className="aspect-[1200/630] w-full overflow-hidden bg-placeholder">
+                <PlaceholderImage label={heroImageAlt} loading="eager" fetchPriority="high" className="size-full" />
+              </div>
+            )}
           </figure>
 
-          {/* Cabeçalho, badges, metadados e CTAs */}
-          <header className="space-y-5">
-            <div>
-              <p className="text-xs font-bold tracking-[0.08em] text-ink-muted uppercase">{categoryLabel}</p>
-              <h1 id="project-detail-title" className="mt-1.5 text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
-                {project.title}
-              </h1>
-              <p className="mt-2.5 max-w-[780px] text-sm leading-relaxed text-ink-soft sm:text-base">{project.subtitle}</p>
-            </div>
+          {/* Cabeçalho e badges */}
+          <header className="space-y-4">
+            <p className="text-xs font-bold tracking-[0.08em] text-ink-muted uppercase">{eyebrow}</p>
+            <h1 id="project-detail-title" className="text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
+              {project.title}
+            </h1>
+            <p className="max-w-[780px] text-sm leading-relaxed text-ink-soft sm:text-base">{project.subtitle}</p>
 
-            <ul aria-label="Categoria e tecnologias do projeto" className="flex flex-wrap items-center gap-1.5">
+            <ul aria-label="Categoria e tecnologias do projeto" className="flex flex-wrap items-center gap-1.5 pt-1">
               <li className="rounded-[6px] bg-bubble px-2.5 py-1 text-xs font-bold text-ink">{project.tipo}</li>
               {project.skills.map((skill) => (
                 <li key={skill} className="rounded-[6px] bg-panel px-2.5 py-1 text-xs font-medium text-ink-soft">
@@ -114,9 +115,46 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 </li>
               ))}
             </ul>
+          </header>
 
-            <div className="flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <dl className="flex flex-wrap gap-x-8 gap-y-3">
+          {/* Corpo editorial em 2 colunas (texto à esquerda + metadados e CTAs à direita) */}
+          <div className="grid grid-cols-1 gap-8 border-t border-line pt-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12">
+            <div className="space-y-8">
+              {project.description.length > 0 && (
+                <section aria-labelledby="project-overview-heading">
+                  <h2 id="project-overview-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    Sobre o projeto
+                  </h2>
+                  <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
+                    {project.description.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {project.highlights.length > 0 && (
+                <section
+                  aria-labelledby="project-highlights-heading"
+                  className={project.description.length > 0 ? 'border-t border-line pt-8' : undefined}
+                >
+                  <h2 id="project-highlights-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    Principais entregas & decisões técnicas
+                  </h2>
+                  <ul className="mt-3.5 space-y-3 text-sm leading-relaxed text-ink sm:text-[15px]">
+                    {project.highlights.map((highlight) => (
+                      <li key={highlight} className="flex items-start gap-3">
+                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+
+            <aside aria-label="Informações e links do projeto" className="space-y-6 rounded-tile bg-panel p-6 shadow-[0_1px_4px_rgb(0_0_0/0.06)] lg:sticky lg:top-24">
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
                 {project.context && (
                   <div>
                     <dt className="text-[10px] font-bold tracking-[0.06em] text-ink-muted uppercase">Contexto</dt>
@@ -138,11 +176,11 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               </dl>
 
               {(project.linkProjeto || project.linkCodigo) && (
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-col gap-2.5 border-t border-line pt-5">
                   {project.linkProjeto && (
                     <ExternalLink
                       href={project.linkProjeto}
-                      className="inline-flex h-10.5 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wide text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
+                      className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-bold tracking-wide text-white shadow-soft transition-all duration-300 hover:scale-[1.02] hover:bg-ink/90"
                     >
                       Ver projeto
                       <ExternalIcon className="size-3.5" />
@@ -151,9 +189,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   {project.linkCodigo && (
                     <ExternalLink
                       href={project.linkCodigo}
-                      className={`inline-flex h-10.5 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-wide transition-all duration-300 hover:scale-105 ${
+                      className={`inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-bold tracking-wide transition-all duration-300 hover:scale-[1.02] ${
                         project.linkProjeto
-                          ? 'bg-panel text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] hover:bg-bubble/70'
+                          ? 'bg-page text-ink hover:bg-bubble/70'
                           : 'bg-ink text-white shadow-soft hover:bg-ink/90'
                       }`}
                     >
@@ -163,42 +201,8 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   )}
                 </div>
               )}
-            </div>
-          </header>
-
-          {/* Descrição e decisões técnicas mantidas de forma focada */}
-          {(project.description.length > 0 || project.highlights.length > 0) && (
-            <div className="max-w-[780px] space-y-8 border-t border-line pt-8">
-              {project.description.length > 0 && (
-                <section data-reveal aria-labelledby="project-overview-heading">
-                  <h2 id="project-overview-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-                    Sobre o projeto
-                  </h2>
-                  <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
-                    {project.description.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {project.highlights.length > 0 && (
-                <section data-reveal aria-labelledby="project-highlights-heading" className="border-t border-line pt-8">
-                  <h2 id="project-highlights-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-                    Principais entregas & decisões técnicas
-                  </h2>
-                  <ul className="mt-3.5 space-y-3 text-sm leading-relaxed text-ink sm:text-[15px]">
-                    {project.highlights.map((highlight) => (
-                      <li key={highlight} className="flex items-start gap-3">
-                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-            </div>
-          )}
+            </aside>
+          </div>
         </article>
 
         {/* Navegação inferior: anterior / voltar à lista / próximo */}

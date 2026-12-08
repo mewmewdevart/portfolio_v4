@@ -225,9 +225,9 @@ export function HeroSection() {
             <span
               data-mascot-hint
               aria-hidden="true"
-              className="mb-1 mr-1 rounded-full bg-panel/85 px-2 py-0.5 text-[10px] font-medium tracking-wide text-ink-soft shadow-sm"
+              className="mb-1 mr-1 rounded-full bg-panel/85 px-2 py-0.5 text-[10px] font-medium tracking-wide text-ink-soft"
             >
-              {isTouch ? 'Toque em mim' : 'Clique em mim'}
+              {isTouch ? 'Toque em mim' : '~ Clique em mim'}
             </span>
             <button
               type="button"

@@ -8,14 +8,14 @@ interface PlaceholderImageProps {
   className?: string
 }
 
-/** Lazy-loaded image with fixed intrinsic dimensions to prevent layout shift. */
-export function PlaceholderImage({ label, src = PLACEHOLDER_SRC, loading = 'lazy', fetchPriority = 'auto', className = '' }: PlaceholderImageProps) {
+/** Image with fixed intrinsic dimensions to prevent layout shift. */
+export function PlaceholderImage({ label, src = PLACEHOLDER_SRC, loading = 'eager', fetchPriority = 'auto', className = '' }: PlaceholderImageProps) {
   return (
     <img
       src={src}
       alt={label}
       width={1200}
-      height={800}
+      height={630}
       loading={loading}
       fetchPriority={fetchPriority}
       decoding="async"

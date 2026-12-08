@@ -20,7 +20,13 @@ export function SectionTitle({ id, title, subtitle, effect }: SectionTitleProps)
       const mm = gsap.matchMedia()
 
       mm.add(motionQueries.allowMotion, () => {
-        const scrollTrigger = { trigger: scope.current, start: 'top 85%', once: true }
+        const scrollTrigger = { trigger: scope.current, start: 'top 82%', once: true }
+
+        if (effect === 'wipe') {
+          gsap.set('[data-wipe-text]', { autoAlpha: 0 })
+        }
+        gsap.set('[data-subtitle-char]', { autoAlpha: 0, y: 6 })
+
         const timeline = gsap.timeline({ scrollTrigger })
 
         if (effect === 'roll') {
@@ -28,7 +34,6 @@ export function SectionTitle({ id, title, subtitle, effect }: SectionTitleProps)
         }
         if (effect === 'wipe') {
           timeline
-            .set('[data-wipe-text]', { autoAlpha: 0 })
             .fromTo('[data-wipe-band]', { scaleX: 0, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.5, ease: 'power3.in' })
             .set('[data-wipe-text]', { autoAlpha: 1 })
             .set('[data-wipe-band]', { transformOrigin: 'right center' })
@@ -38,7 +43,7 @@ export function SectionTitle({ id, title, subtitle, effect }: SectionTitleProps)
           timeline.from('[data-letter]', { yPercent: -120, autoAlpha: 0, duration: 0.8, ease: 'bounce.out', stagger: 0.1 })
         }
 
-        timeline.from('[data-subtitle] span', { autoAlpha: 0, y: 6, duration: 0.4, stagger: 0.03 }, '-=0.3')
+        timeline.to('[data-subtitle-char]', { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.025 }, '-=0.3')
       })
 
       return () => mm.revert()
@@ -88,16 +93,19 @@ export function SectionTitle({ id, title, subtitle, effect }: SectionTitleProps)
           {renderVisualTitle()}
         </span>
       </h2>
-      <p data-subtitle className="mt-1.5 flex max-w-[34rem] flex-wrap justify-center gap-x-[0.35em] gap-y-0.5 text-xs font-normal tracking-[0.26em] text-ink-soft sm:tracking-[0.3em]">
-        {subtitle.split(' ').map((word, wordIndex) => (
-          <span key={`${word}-${wordIndex}`} className="inline-flex whitespace-nowrap">
-            {Array.from(word).map((char, charIndex) => (
-              <span key={charIndex} className="inline-block">
-                {char}
-              </span>
-            ))}
-          </span>
-        ))}
+      <p className="mt-1.5 max-w-[34rem] text-xs font-normal tracking-[0.26em] text-ink-soft sm:tracking-[0.3em]">
+        <span className="sr-only">{subtitle}</span>
+        <span data-subtitle aria-hidden="true" className="flex flex-wrap justify-center gap-x-[0.35em] gap-y-0.5">
+          {subtitle.split(' ').map((word, wordIndex) => (
+            <span key={`${word}-${wordIndex}`} className="inline-flex whitespace-nowrap">
+              {Array.from(word).map((char, charIndex) => (
+                <span key={charIndex} data-subtitle-char className="inline-block">
+                  {char}
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
       </p>
     </div>
   )

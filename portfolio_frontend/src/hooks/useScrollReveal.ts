@@ -9,23 +9,26 @@ import { gsap, motionQueries, ScrollTrigger, useGSAP } from '../lib/gsap'
 export function useScrollReveal(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
+      if (!scope.current) return
+      const targets = gsap.utils.toArray<HTMLElement>('[data-reveal]', scope.current)
+      if (targets.length === 0) return
+
       const mm = gsap.matchMedia()
 
       mm.add(motionQueries.allowMotion, () => {
-        const targets = gsap.utils.toArray<HTMLElement>('[data-reveal]')
-        gsap.set(targets, { autoAlpha: 0, y: 96, rotation: 3, transformOrigin: 'left bottom' })
+        gsap.set(targets, { opacity: 0, y: 24 })
 
         ScrollTrigger.batch(targets, {
-          start: 'top 92%',
+          start: 'top 90%',
           once: true,
           onEnter: (batch) =>
             gsap.to(batch, {
-              autoAlpha: 1,
+              opacity: 1,
               y: 0,
-              rotation: 0,
-              duration: 0.7,
-              ease: 'expo.out',
-              stagger: 0.08,
+              duration: 0.55,
+              ease: 'power3.out',
+              stagger: 0.06,
+              clearProps: 'transform,opacity',
             }),
         })
       })

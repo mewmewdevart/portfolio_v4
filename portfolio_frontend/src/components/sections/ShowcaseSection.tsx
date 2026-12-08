@@ -26,23 +26,17 @@ export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: Sh
   const visibleItems = items.slice(0, MAX_HOME_CARDS)
   const hasMore = items.length > MAX_HOME_CARDS
 
-  const gridClass =
-    visibleItems.length === 1
-      ? 'mx-auto grid max-w-[443px] grid-cols-1 gap-4 sm:gap-6'
-      : visibleItems.length === 2
-        ? 'mx-auto grid max-w-[910px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6'
-        : 'grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3'
-
   return (
     <section ref={scope} id={id} aria-labelledby={titleId} className={`py-16 sm:py-24 ${tone === 'muted' ? 'bg-page' : 'bg-panel'}`}>
       <SectionTitle id={titleId} title={title} subtitle={subtitle} effect={effect} />
       <Container>
-        <ul className={gridClass}>
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {visibleItems.map((item) => (
             <li key={item.id} data-reveal className="min-w-0">
               <ShowcaseCard
                 id={item.id}
                 title={item.title}
+                format={item.format}
                 externalUrl={item.linkProjeto || item.linkCodigo}
                 image={item.image}
                 imageLabel={item.imageLabel ?? item.title}

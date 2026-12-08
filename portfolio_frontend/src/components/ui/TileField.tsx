@@ -56,16 +56,25 @@ function useMinWidth(minWidth?: number) {
  * Tiles reveal with a scroll-triggered stagger and loop lightweight CSS/SVG animations.
  */
 export function TileField({ side, rows = 6, minWidth, variantOffset = 0, className = '' }: TileFieldProps) {
-  const scope = useRef<HTMLDivElement>(null)
   const isVisible = useMinWidth(minWidth)
+  if (!isVisible) return null
+
+  return <TileFieldGrid side={side} rows={rows} variantOffset={variantOffset} className={className} />
+}
+
+function TileFieldGrid({ side, rows, variantOffset, className }: Required<Pick<TileFieldProps, 'side' | 'rows' | 'variantOffset' | 'className'>>) {
+  const scope = useRef<HTMLDivElement>(null)
 
   useGSAP(
     () => {
-      if (!isVisible) return
+      if (!scope.current) return
+      const tiles = gsap.utils.toArray<HTMLElement>('[data-tile]', scope.current)
+      if (tiles.length === 0) return
+
       const mm = gsap.matchMedia()
 
       mm.add(motionQueries.allowMotion, () => {
-        gsap.from('[data-tile]', {
+        gsap.from(tiles, {
           scale: 0.6,
           autoAlpha: 0,
           duration: 0.6,
@@ -77,10 +86,8 @@ export function TileField({ side, rows = 6, minWidth, variantOffset = 0, classNa
 
       return () => mm.revert()
     },
-    { scope, dependencies: [isVisible] },
+    { scope },
   )
-
-  if (!isVisible) return null
 
   const pattern = ROW_PATTERNS[side]
   const tiles = Array.from({ length: rows }, (_, rowIndex) => pattern[rowIndex % pattern.length])
@@ -94,7 +101,7 @@ export function TileField({ side, rows = 6, minWidth, variantOffset = 0, classNa
 
   return (
     <div ref={scope} aria-hidden="true" className={className}>
-      <div className="grid auto-rows-[72px] grid-cols-3 gap-2.5 min-[1400px]:auto-rows-[94px] min-[1400px]:gap-3.5 2xl:auto-rows-[100px]">
+      <div className="grid auto-rows-[68px] grid-cols-3 gap-2.5 lg:auto-rows-[72px]">
         {tiles.map((tile) => (
           <div key={tile.key} data-tile className={tile.span === 2 ? 'col-span-2' : ''}>
             <MiniTile variant={variantOffset + tile.index} className="size-full" />

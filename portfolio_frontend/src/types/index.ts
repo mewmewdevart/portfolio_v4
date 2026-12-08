@@ -46,6 +46,7 @@ export interface ProjectJsonEntry {
   id: string
   categoria: ProjectCategory
   tipo: ProjectKind
+  formato?: string
   banner: string
   bannerAlt: string
   bannerTablet?: string
@@ -70,6 +71,7 @@ export interface ShowcaseItem {
   id: string
   categoria: ProjectCategory
   tipo: ProjectKind
+  format?: string
   title: string
   subtitle: string
   context?: string

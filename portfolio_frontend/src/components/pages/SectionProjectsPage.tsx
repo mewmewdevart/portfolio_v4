@@ -88,7 +88,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
 
   return (
     <div>
-      <header className="border-b border-line/70 bg-panel pt-[96px] pb-10 sm:pt-[116px] sm:pb-12">
+      <header className=" bg-panel pt-[96px] pb-6 sm:pt-[116px] sm:pb-6">
         <Container>
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-soft">
@@ -122,16 +122,20 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
             <div role="group" aria-label="Filtrar projetos por categoria" className="flex flex-wrap items-center gap-2">
               {filterOptions.map((option) => {
                 const isActive = activeFilter === option
+                const isDisabled = option !== 'Todos' && counts[option] === 0
                 return (
                   <button
                     key={option}
                     type="button"
+                    disabled={isDisabled}
                     aria-pressed={isActive}
                     onClick={() => setActiveFilter(option)}
-                    className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-bold tracking-wide transition-all duration-200 ${
+                    className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-bold tracking-wide transition-all duration-200 ${
                       isActive
-                        ? 'bg-ink text-white shadow-soft'
-                        : 'bg-page text-ink hover:bg-bubble/80'
+                        ? 'cursor-pointer bg-ink text-white shadow-soft'
+                        : isDisabled
+                          ? 'cursor-not-allowed bg-page/60 text-ink-muted opacity-55'
+                          : 'cursor-pointer bg-page text-ink hover:bg-bubble/80'
                     }`}
                   >
                     <span>{option}</span>
@@ -186,7 +190,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
               {section.items.length === 1 ? 'projeto' : 'projetos'}
               {activeFilter !== 'Todos' ? ` em ${activeFilter}` : ''}
             </p>
-            {hasActiveFilters && (
+            {hasActiveFilters && filteredItems.length > 0 && (
               <button
                 type="button"
                 onClick={resetFilters}
@@ -204,6 +208,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
                   <ShowcaseCard
                     id={item.id}
                     title={item.title}
+                    format={item.format}
                     externalUrl={item.linkProjeto || item.linkCodigo}
                     image={item.image}
                     imageLabel={item.imageLabel ?? item.title}

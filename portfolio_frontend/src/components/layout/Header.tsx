@@ -1,12 +1,15 @@
 import { useEffect, useState, type MouseEvent } from 'react'
+import { getProjectById } from '../../data/content'
 import { navItems } from '../../data/site'
+import { useAppRoute } from '../../hooks/useProjectRoute'
 import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
 import { Logo } from './Logo'
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState<string>('')
+  const [scrollSection, setScrollSection] = useState<string>('')
+  const activeRoute = useAppRoute()
 
   useEffect(() => {
     if (!isMenuOpen) return
@@ -27,35 +30,64 @@ export function Header() {
   }, [isMenuOpen])
 
   useEffect(() => {
-    const sectionIds = navItems.map((item) => item.href.replace('#', ''))
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
+    if (activeRoute) return
 
-    if (sections.length === 0) return
+    let observer: IntersectionObserver | null = null
+    let timerId: number | undefined
+    let attempts = 0
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting)
-        if (visible) {
-          setActiveSection(`#${visible.target.id}`)
-        }
-      },
-      { rootMargin: '-40% 0px -50% 0px', threshold: 0 },
-    )
+    const bindObserver = () => {
+      const sectionIds = navItems.map((item) => item.href.replace('#', ''))
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null)
 
-    sections.forEach((section) => observer.observe(section))
+      if (sections.length < sectionIds.length && attempts < 15) {
+        attempts += 1
+        timerId = window.setTimeout(bindObserver, 80)
+        return
+      }
+
+      if (sections.length === 0) return
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((entry) => entry.isIntersecting)
+          if (visible) {
+            setScrollSection(`#${visible.target.id}`)
+          }
+        },
+        { rootMargin: '-40% 0px -50% 0px', threshold: 0 },
+      )
+
+      sections.forEach((section) => observer!.observe(section))
+    }
+
+    bindObserver()
 
     const clearOnTop = () => {
-      if (window.scrollY < 260) setActiveSection('')
+      if (window.scrollY < 260) setScrollSection('')
     }
     window.addEventListener('scroll', clearOnTop, { passive: true })
 
     return () => {
-      observer.disconnect()
+      if (timerId) window.clearTimeout(timerId)
+      observer?.disconnect()
       window.removeEventListener('scroll', clearOnTop)
     }
-  }, [])
+  }, [activeRoute])
+
+  const routeSection =
+    activeRoute?.type === 'section'
+      ? `#${activeRoute.id}`
+      : activeRoute?.type === 'project'
+        ? (() => {
+            const project = getProjectById(activeRoute.id)
+            return project ? `#${project.categoria}` : ''
+          })()
+        : ''
+
+  const activeSection = routeSection || scrollSection
 
   const closeMenu = () => setIsMenuOpen(false)
 

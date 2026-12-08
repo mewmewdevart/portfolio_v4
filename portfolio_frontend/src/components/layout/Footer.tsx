@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-panel py-16 sm:py-24">
-      <Container className="relative lg:grid lg:grid-cols-[minmax(0,324px)_1fr_minmax(0,324px)] lg:items-center lg:gap-8">
+      <Container className="relative lg:grid lg:grid-cols-[minmax(0,300px)_1fr_minmax(0,300px)] lg:items-center lg:gap-8">
         <TileField side="left" rows={3} minWidth={1024} variantOffset={2} className="hidden lg:block" />
 
         <div className="mx-auto flex max-w-[400px] flex-col items-center gap-6 px-6 text-center">

@@ -174,7 +174,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
       )}
 
       {motif === 11 && (
-        <div className="w-full overflow-hidden">
+        <div className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)]">
           <div className="flex w-max gap-3 whitespace-nowrap text-[10px] font-bold tracking-[0.2em] text-ink/40 uppercase animate-[tile-marquee_7s_linear_infinite]">
             <span>UI · A11Y · CODE ·</span>
             <span>UI · A11Y · CODE ·</span>
