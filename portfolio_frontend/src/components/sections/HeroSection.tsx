@@ -234,53 +234,70 @@ export function HeroSection() {
               data-mascot
               onClick={handleMascotClick}
               aria-label="Mascote gato: clique para trocar a mensagem"
-              className="relative -mb-1.5 h-[68px] w-[76px] shrink-0 cursor-pointer sm:-mb-2 sm:h-[88px] sm:w-[98px]"
+              className="relative mb-0.5 h-[66px] w-[96px] shrink-0 cursor-pointer sm:mb-1 sm:h-[82px] sm:w-[120px]"
             >
               <svg
                 data-mascot-body
-                viewBox="0 0 280 248"
+                viewBox="18 20 120 82"
                 fill="none"
                 aria-hidden="true"
                 className="block size-full overflow-visible"
               >
-                {/* Corpinho arredondado saindo abaixo da cabeça */}
-                <path
-                  d="M68 176C54 196 46 222 46 248H234C234 222 226 196 212 176Z"
-                  className="fill-mascot"
-                />
                 {/* Bigodes */}
-                <g className="stroke-mascot" strokeWidth="13" strokeLinecap="round">
-                  <path d="M54 114 L16 110" />
-                  <path d="M54 134 L18 144" />
-                  <path d="M226 114 L264 110" />
-                  <path d="M226 134 L262 144" />
-                </g>
-                {/* Cabeça + orelhas */}
                 <path
-                  d="M140 38C118 38 96 10 78 10C62 10 58 38 58 72C43 92 40 120 44 142C50 176 90 194 140 194C190 194 230 176 236 142C240 120 237 92 222 72C222 38 218 10 202 10C184 10 162 38 140 38Z"
+                  d="M35.1004 66.3L23.4004 63.7M35.1004 74.1L24.7004 75.4M120.9 66.3L132.6 63.7M120.9 74.1L131.3 75.4"
+                  className="stroke-mascot"
+                  strokeWidth="3.64"
+                  strokeLinecap="round"
+                />
+                {/* Cabeça + orelhas no shape do logo */}
+                <path
+                  d="M37.6996 83.2C32.4996 65 37.6996 49.4 45.4996 41.6C44.1996 31.2 45.4996 23.4 50.6996 23.4C55.8996 23.4 61.0996 29.9 66.2996 33.8C74.0996 31.85 81.8996 31.85 89.6996 33.8C94.8996 29.9 100.1 23.4 105.3 23.4C110.5 23.4 111.8 31.2 110.5 41.6C118.3 49.4 123.5 65 118.3 83.2C109.2 94.9 46.7996 94.9 37.6996 83.2Z"
                   className="fill-mascot"
                 />
+                {/* Patinhas inferiores */}
+                <path
+                  d="M50.7002 92.3C50.7002 94.3687 51.7959 96.3526 53.7463 97.8154C55.6967 99.2782 58.3419 100.1 61.1002 100.1C63.8584 100.1 66.5037 99.2782 68.4541 97.8154C70.4045 96.3526 71.5002 94.3687 71.5002 92.3C71.5002 90.2313 70.4045 88.2474 68.4541 86.7846C66.5037 85.3218 63.8584 84.5 61.1002 84.5C58.3419 84.5 55.6967 85.3218 53.7463 86.7846C51.7959 88.2474 50.7002 90.2313 50.7002 92.3ZM84.5002 92.3C84.5002 94.3687 85.5959 96.3526 87.5463 97.8154C89.4967 99.2782 92.1419 100.1 94.9002 100.1C97.6584 100.1 100.304 99.2782 102.254 97.8154C104.204 96.3526 105.3 94.3687 105.3 92.3C105.3 90.2313 104.204 88.2474 102.254 86.7846C100.304 85.3218 97.6584 84.5 94.9002 84.5C92.1419 84.5 89.4967 85.3218 87.5463 86.7846C85.5959 88.2474 84.5002 90.2313 84.5002 92.3Z"
+                  className="fill-mascot stroke-page"
+                  strokeWidth="1.4"
+                />
+                {/* Focinho e boquinha */}
+                <path
+                  d="M75.4004 69.55H80.6004L78.0004 72.41L75.4004 69.55Z"
+                  className="fill-white stroke-white"
+                  strokeWidth="1.56"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M72.1504 74.36C74.1437 76.6133 76.0937 76.5266 78.0004 74.1C79.9071 76.5266 81.8571 76.6133 83.8504 74.36"
+                  className="stroke-white"
+                  strokeWidth="2.08"
+                  strokeLinecap="round"
+                />
+                {/* Olhos abertos */}
                 <g data-cat-eyes="open">
                   <path
-                    d="M69 106Q69 104 72 104L86 104C90 104 92 124 98 124C104 124 106 104 110 104L122 104Q125 104 125 107C126 134 114 147 97 147C80 147 68 134 69 106Z"
+                    d="M63.6996 67.21C66.3561 67.21 68.5096 64.4745 68.5096 61.1C68.5096 57.7255 66.3561 54.99 63.6996 54.99C61.0432 54.99 58.8896 57.7255 58.8896 61.1C58.8896 64.4745 61.0432 67.21 63.6996 67.21Z"
                     className="fill-white"
                   />
                   <path
-                    d="M155 106Q155 104 158 104L170 104C174 104 176 124 182 124C188 124 190 104 194 104L208 104Q211 104 211 107C212 134 200 147 183 147C166 147 154 134 155 106Z"
+                    d="M92.3002 67.21C94.9567 67.21 97.1102 64.4745 97.1102 61.1C97.1102 57.7255 94.9567 54.99 92.3002 54.99C89.6437 54.99 87.4902 57.7255 87.4902 61.1C87.4902 64.4745 89.6437 67.21 92.3002 67.21Z"
                     className="fill-white"
                   />
                 </g>
+                {/* Piscada */}
                 <g data-cat-eyes="blink" className="opacity-0">
-                  <rect x="73" y="118" width="48" height="9" rx="4.5" className="fill-white" />
-                  <rect x="159" y="118" width="48" height="9" rx="4.5" className="fill-white" />
+                  <rect x="57.7" y="59.8" width="12" height="2.8" rx="1.4" className="fill-white" />
+                  <rect x="86.3" y="59.8" width="12" height="2.8" rx="1.4" className="fill-white" />
                 </g>
+                {/* Brilho ao clicar */}
                 <g data-cat-eyes="sparkle" className="opacity-0">
                   <path
-                    d="M97 100C97 112 87 122 75 122C87 122 97 132 97 144C97 132 107 122 119 122C107 122 97 112 97 100Z"
+                    d="M63.7 54C63.7 57.9 60.5 61.1 56.6 61.1C60.5 61.1 63.7 64.3 63.7 68.2C63.7 64.3 66.9 61.1 70.8 61.1C66.9 61.1 63.7 57.9 63.7 54Z"
                     className="fill-white"
                   />
                   <path
-                    d="M183 100C183 112 173 122 161 122C173 122 183 132 183 144C183 132 193 122 205 122C193 122 183 112 183 100Z"
+                    d="M92.3 54C92.3 57.9 89.1 61.1 85.2 61.1C89.1 61.1 92.3 64.3 92.3 68.2C92.3 64.3 95.5 61.1 99.4 61.1C95.5 61.1 92.3 57.9 92.3 54Z"
                     className="fill-white"
                   />
                 </g>
