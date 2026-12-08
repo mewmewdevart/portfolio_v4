@@ -3,6 +3,7 @@
     {
       "id": "web-mutirao-gs-2026",
       "categoria": "web",
+      "tipo": "Estudo",
       "banner": "/images/projects/mutirao.webp",
       "bannerAlt": "Miniatura da Landing Page e Dashboard do projeto Mutirão - Citizen Tech, FIAP",
       "bannerTablet": "/images/projects/mutirao-tablet.webp",
@@ -24,10 +25,10 @@
         "Qualidade garantida por 33 testes automatizados passando no executor nativo do Node.js (26 no Mutirão e 7 no repositório PontoBOT)."
       ],
       "skills": [
-        "HTML/CSS/JS",
-        "Acessibilidade (WCAG 2.2)",
-        "Chatbot (PontoBOT)",
-        "Node Test (33 testes)"
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Node.js"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
       "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/"
@@ -35,6 +36,7 @@
     {
       "id": "web-khipu-guaraci",
       "categoria": "web",
+      "tipo": "Estudo",
       "banner": "/images/projects/khipu.webp",
       "bannerAlt": "Miniatura do Portal Institucional Khipu - Guaraci, VR Code Arena",
       "titulo": "[ Portal Institucional ] Khipu - VR Code Arena, FIAP",
@@ -51,9 +53,10 @@
         "Construção em HTML, CSS e JavaScript com foco em identidade visual e navegação intuitiva."
       ],
       "skills": [
-        "HTML/CSS/JS",
-        "Acessibilidade",
-        "Chatbot"
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "WCAG"
       ],
       "linkCodigo": "https://github.com/mewmewdevart",
       "linkProjeto": ""
@@ -61,6 +64,7 @@
     {
       "id": "web-aurora-fiap",
       "categoria": "web",
+      "tipo": "Estudo",
       "banner": "/images/projects/aurora.webp",
       "bannerAlt": "Miniatura da Landing Page do projeto Aurora - People Analytics, FIAP",
       "titulo": "[ Landing Page ] Aurora - Enterprise Challenge, FIAP",
@@ -77,8 +81,9 @@
         "Interface responsiva com prévia visual do painel analítico da plataforma."
       ],
       "skills": [
-        "HTML/CSS/JS",
-        "Acessibilidade",
+        "HTML",
+        "CSS",
+        "JavaScript",
         "VLibras"
       ],
       "linkCodigo": "https://github.com/mewmewdevart",
@@ -87,6 +92,7 @@
     {
       "id": "web-one-beat-min",
       "categoria": "web",
+      "tipo": "Trabalho",
       "banner": "/images/projects/one-beat-min.webp",
       "bannerAlt": "Miniatura da Landing Page do jogo One Beat Min - Sue The Real",
       "titulo": "[ Landing Page ] One Beat Min - Sue The Real",
@@ -104,8 +110,8 @@
       ],
       "skills": [
         "React",
-        "Acessibilidade",
-        "i18n"
+        "i18n",
+        "Acessibilidade"
       ],
       "linkCodigo": "",
       "linkProjeto": "https://suethereal.com.br/"
@@ -113,6 +119,7 @@
     {
       "id": "web-hit-it-back",
       "categoria": "web",
+      "tipo": "Trabalho",
       "banner": "/images/projects/hit-it-back.webp",
       "bannerAlt": "Miniatura da Landing Page do jogo Hit It Back - Sue The Real",
       "titulo": "[ Landing Page ] Hit It Back - Sue The Real",
@@ -130,7 +137,7 @@
       ],
       "skills": [
         "React",
-        "Acessibilidade",
+        "WCAG",
         "SEO"
       ],
       "linkCodigo": "",
@@ -139,6 +146,7 @@
     {
       "id": "web-retro-portfolio",
       "categoria": "web",
+      "tipo": "Estudo",
       "banner": "/images/projects/gamefield.webp",
       "bannerAlt": "Portfólio WebXP gamificado retrô com sala RPG em pixel art e acessibilidade WCAG",
       "titulo": "[ Portfólio Interativo ] Retrô OS & RPG - Google AI x DEV",
@@ -155,10 +163,10 @@
         "Suporte completo a três idiomas: Português, Inglês e Espanhol."
       ],
       "skills": [
-        "React 19",
+        "React",
         "TypeScript",
-        "XState",
-        "WCAG · 1º Lugar"
+        "Tailwind",
+        "XState"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
       "linkProjeto": ""
@@ -166,6 +174,7 @@
     {
       "id": "web-css-drawings-4-fun",
       "categoria": "web",
+      "tipo": "Estudo",
       "banner": "/images/projects/css-drawing.png",
       "bannerAlt": "Ilustração geométrica minimalista em CSS puro de um tucano estilizado sobre fundo amarelo claro",
       "titulo": "[ Showcase Web ] CSSDrawings4Fun - CSS Art & Battles",
@@ -183,9 +192,8 @@
       ],
       "skills": [
         "HTML5",
-        "CSS Art",
-        "JavaScript",
-        "CSSBattle"
+        "CSS3",
+        "JavaScript"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CSSDrawings4Fun",
       "linkProjeto": "https://mewmewdevart.github.io/CSSDrawings4Fun/"
@@ -195,6 +203,7 @@
     {
       "id": "design-mutirao",
       "categoria": "design",
+      "tipo": "Estudo",
       "banner": "/images/projects/mutirao-design-system.webp",
       "bannerAlt": "Capa do Design System do Mutirão com mascote da comunidade, seleção em estilo Figma e pilares de Design System, Responsividade, Acessibilidade e Chatbot",
       "titulo": "[ Design System ] Mutirão - Citizen Tech, FIAP",
@@ -212,9 +221,8 @@
       ],
       "skills": [
         "Design System",
-        "Responsividade",
-        "Acessibilidade",
-        "Design Tokens"
+        "CSS Tokens",
+        "WCAG"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
       "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/"
@@ -224,6 +232,7 @@
     {
       "id": "oss-42csstober",
       "categoria": "oss",
+      "tipo": "Estudo",
       "banner": "/images/projects/42csstober-github.webp",
       "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/42CSSTober com 34 estrelas, 7 forks e 8 contribuidores",
       "titulo": "[ Open Source ] 42CSSTober - GitHub",
@@ -241,9 +250,8 @@
       ],
       "skills": [
         "HTML5",
-        "CSS Art",
-        "Open Source",
-        "42 São Paulo"
+        "CSS3",
+        "CSS Art"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/42CSSTober",
       "linkProjeto": "https://mewmewdevart.github.io/42CSSTober/"
@@ -251,6 +259,7 @@
     {
       "id": "oss-42sp-dojos-gatinho",
       "categoria": "oss",
+      "tipo": "Estudo",
       "banner": "/images/projects/42sp-dojos-gatinho.webp",
       "bannerAlt": "Banner de compartilhamento do GitHub de 42sp/dojos para o desafio CSSDesafios/00_Gatinho com 39 estrelas, 12 forks e 14 contribuidores",
       "titulo": "[ Dojo 42sp ] CSSDesafios: 00_Gatinho - GitHub",
@@ -269,8 +278,7 @@
       "skills": [
         "HTML5",
         "CSS3",
-        "42 São Paulo",
-        "Coding Dojo"
+        "Figma"
       ],
       "linkCodigo": "https://github.com/42sp/dojos/tree/main/CSSDesafios/00_Gatinho",
       "linkProjeto": ""
@@ -280,6 +288,7 @@
     {
       "id": "article-retro-portfolio",
       "categoria": "blog",
+      "tipo": "Estudo",
       "banner": "/images/projects/blog-retro-portfolio.webp",
       "bannerAlt": "Capa do estudo de caso Accessible Retro Gamified Portfolio na DEV Community",
       "titulo": "[ Artigo ] Accessible Retro Gamified Portfolio - DEV.to",
@@ -296,9 +305,10 @@
         "Submissão selecionada entre os vencedores oficiais do desafio Google AI x DEV."
       ],
       "skills": [
-        "DEV.to",
-        "Acessibilidade",
-        "Google AI x DEV"
+        "React",
+        "TypeScript",
+        "XState",
+        "WCAG"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
       "linkProjeto": "https://dev.to/mewmewdevart"
@@ -306,6 +316,7 @@
     {
       "id": "article-seo-aeo",
       "categoria": "blog",
+      "tipo": "Trabalho",
       "banner": "/images/projects/blog-seo-aeo.webp",
       "bannerAlt": "Capa da Diretriz Global de SEO e AEO para o Santander na F1RST",
       "titulo": "[ Documentação ] Diretriz Global de SEO/AEO - Santander",
@@ -324,7 +335,7 @@
       "skills": [
         "SEO/AEO",
         "Semântica",
-        "Core Web Vitals"
+        "Web Vitals"
       ],
       "linkCodigo": "",
       "linkProjeto": "https://www.linkedin.com/in/mewmewdevart/"
@@ -332,6 +343,7 @@
     {
       "id": "article-codepen",
       "categoria": "blog",
+      "tipo": "Estudo",
       "banner": "/images/projects/blog-codepen.webp",
       "bannerAlt": "Capa da coleção Creative Coding e CSS Art no CodePen",
       "titulo": "[ Laboratório ] Creative Coding & CSS Art - CodePen",
@@ -348,9 +360,9 @@
         "Referências públicas compartilhadas no CodePen."
       ],
       "skills": [
-        "CodePen",
-        "UI Labs",
-        "CSS & Animação"
+        "HTML",
+        "CSS",
+        "Animações"
       ],
       "linkCodigo": "",
       "linkProjeto": "https://codepen.io/mewmewdevart"

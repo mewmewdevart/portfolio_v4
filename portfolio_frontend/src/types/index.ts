@@ -32,6 +32,8 @@ export type TitleEffect = 'roll' | 'wipe' | 'drop'
 
 export type ProjectCategory = 'web' | 'design' | 'oss' | 'blog'
 
+export type ProjectKind = 'Trabalho' | 'Estudo'
+
 export type MoodboardSpan = 'full' | 'large' | 'wide' | 'medium' | 'compact'
 
 export interface ProjectGalleryItem {
@@ -43,6 +45,7 @@ export interface ProjectGalleryItem {
 export interface ProjectJsonEntry {
   id: string
   categoria: ProjectCategory
+  tipo: ProjectKind
   banner: string
   bannerAlt: string
   bannerTablet?: string
@@ -66,6 +69,7 @@ export type ProjectsJson = Record<ProjectCategory, ProjectJsonEntry[]>
 export interface ShowcaseItem {
   id: string
   categoria: ProjectCategory
+  tipo: ProjectKind
   title: string
   subtitle: string
   context?: string

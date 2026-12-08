@@ -1,7 +1,9 @@
-import type { ProjectCategory, ProjectJsonEntry, ProjectsJson, ShowcaseItem, ShowcaseSectionConfig } from '../types'
+import type { ProjectCategory, ProjectJsonEntry, ProjectKind, ProjectsJson, ShowcaseItem, ShowcaseSectionConfig } from '../types'
 import rawProjects from './projects.json'
 
 const projectsData = rawProjects as ProjectsJson
+
+export const PROJECT_KINDS: readonly ProjectKind[] = ['Trabalho', 'Estudo']
 
 const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
   const fallbackGallery = entry.banner ? [{ src: entry.banner, alt: entry.bannerAlt || entry.titulo }] : []
@@ -10,6 +12,7 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
   return {
     id: entry.id,
     categoria: entry.categoria,
+    tipo: entry.tipo,
     title: entry.titulo,
     subtitle: entry.subtitulo,
     context: entry.contexto,
@@ -42,12 +45,32 @@ export const sectionLabels: Record<ProjectCategory, string> = {
   blog: 'Blog',
 }
 
+export const sectionBreadcrumbLabels: Record<ProjectCategory, string> = {
+  web: 'Projetos Web',
+  design: 'Projetos de Design',
+  oss: 'Projetos OSS',
+  blog: 'Blog',
+}
+
 export function getProjectById(id: string): ShowcaseItem | undefined {
   return allProjects.find((project) => project.id === id)
 }
 
+export function getSectionById(id: string): ShowcaseSectionConfig | undefined {
+  return showcaseSections.find((section) => section.id === id)
+}
+
 export function getRelatedProjects(project: ShowcaseItem, limit = 3): ShowcaseItem[] {
   return allProjects.filter((item) => item.categoria === project.categoria && item.id !== project.id).slice(0, limit)
+}
+
+export function getAdjacentProjects(id: string): { prev: ShowcaseItem | null; next: ShowcaseItem | null } {
+  const index = allProjects.findIndex((project) => project.id === id)
+  if (index === -1) return { prev: null, next: null }
+  return {
+    prev: index > 0 ? allProjects[index - 1] : null,
+    next: index < allProjects.length - 1 ? allProjects[index + 1] : null,
+  }
 }
 
 export const showcaseSections: ShowcaseSectionConfig[] = [

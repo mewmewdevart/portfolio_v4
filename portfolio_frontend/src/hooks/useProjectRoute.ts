@@ -2,25 +2,53 @@ import { useEffect, useSyncExternalStore } from 'react'
 
 const HASH_PREFIX = '#/projeto/'
 const PATH_PREFIX = '/projeto/'
+const SECTION_HASH_PREFIX = '#/secao/'
+const SECTION_PATH_PREFIX = '/secao/'
+
+export type AppRoute =
+  | { type: 'project'; id: string }
+  | { type: 'section'; id: string }
+  | null
 
 /** Returns the canonical URL hash used to open a project detail page. */
 export function getProjectHref(id: string): string {
   return `${HASH_PREFIX}${encodeURIComponent(id)}`
 }
 
+/** Returns the canonical URL hash used to open a section's full listing page. */
+export function getSectionHref(id: string): string {
+  return `${SECTION_HASH_PREFIX}${encodeURIComponent(id)}`
+}
+
+function extractId(value: string, prefix: string): string | null {
+  if (!value.startsWith(prefix)) return null
+  const id = decodeURIComponent(value.slice(prefix.length)).replace(/\/+$/, '')
+  return id || null
+}
+
 export function parseProjectId(): string | null {
   const { hash, pathname } = window.location
+  return extractId(hash, HASH_PREFIX) ?? extractId(pathname, PATH_PREFIX)
+}
 
-  if (hash.startsWith(HASH_PREFIX)) {
-    const id = decodeURIComponent(hash.slice(HASH_PREFIX.length)).replace(/\/+$/, '')
-    return id || null
-  }
+export function parseSectionId(): string | null {
+  const { hash, pathname } = window.location
+  return extractId(hash, SECTION_HASH_PREFIX) ?? extractId(pathname, SECTION_PATH_PREFIX)
+}
 
-  if (pathname.startsWith(PATH_PREFIX)) {
-    const id = decodeURIComponent(pathname.slice(PATH_PREFIX.length)).replace(/\/+$/, '')
-    return id || null
-  }
+function getRouteSnapshotKey(): string {
+  const projectId = parseProjectId()
+  if (projectId) return `project:${projectId}`
+  const sectionId = parseSectionId()
+  if (sectionId) return `section:${sectionId}`
+  return ''
+}
 
+export function parseAppRoute(): AppRoute {
+  const projectId = parseProjectId()
+  if (projectId) return { type: 'project', id: projectId }
+  const sectionId = parseSectionId()
+  if (sectionId) return { type: 'section', id: sectionId }
   return null
 }
 
@@ -34,14 +62,15 @@ function subscribe(onStoreChange: () => void) {
 }
 
 /**
- * Lightweight client-side route state backed by `#/projeto/<id>` (with `/projeto/<id>` fallback).
+ * Lightweight client-side route state backed by `#/projeto/<id>` and `#/secao/<id>`
+ * (with `/projeto/<id>` and `/secao/<id>` fallbacks).
  * Works across static hosts without server rewrite rules and preserves native browser history.
  */
-export function useProjectRoute() {
-  const projectId = useSyncExternalStore(subscribe, parseProjectId, () => null)
+export function useAppRoute(): AppRoute {
+  const routeKey = useSyncExternalStore(subscribe, getRouteSnapshotKey, () => '')
 
   useEffect(() => {
-    if (projectId) {
+    if (routeKey) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       return
     }
@@ -64,7 +93,14 @@ export function useProjectRoute() {
 
     const frame = window.requestAnimationFrame(tryScroll)
     return () => window.cancelAnimationFrame(frame)
-  }, [projectId])
+  }, [routeKey])
 
-  return projectId
+  if (routeKey.startsWith('project:')) return { type: 'project', id: routeKey.slice('project:'.length) }
+  if (routeKey.startsWith('section:')) return { type: 'section', id: routeKey.slice('section:'.length) }
+  return null
+}
+
+export function useProjectRoute() {
+  const route = useAppRoute()
+  return route?.type === 'project' ? route.id : null
 }

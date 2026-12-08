@@ -61,7 +61,7 @@ export function Header() {
 
   const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMenu()
-    if (!window.location.hash.startsWith('#/projeto/')) return
+    if (!window.location.hash.startsWith('#/')) return
     const footer = document.getElementById('contato')
     if (footer) {
       event.preventDefault()

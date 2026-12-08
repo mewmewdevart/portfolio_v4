@@ -1,19 +1,19 @@
 import { useEffect, useRef } from 'react'
-import { getProjectById, getRelatedProjects, sectionLabels } from '../../data/content'
+import { getAdjacentProjects, getProjectById, sectionBreadcrumbLabels, sectionLabels } from '../../data/content'
 import { siteConfig } from '../../data/site'
+import { getProjectHref, getSectionHref } from '../../hooks/useProjectRoute'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { Container } from '../ui/Container'
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
-import { ShowcaseCard } from '../ui/ShowcaseCard'
+import { PlaceholderImage } from '../ui/PlaceholderImage'
 
 interface ProjectDetailPageProps {
   projectId: string
 }
 
 const DEFAULT_DOCUMENT_TITLE = `${siteConfig.name} · ${siteConfig.role} & Web Designer`
-const PLACEHOLDER_SRC = '/images/placeholder.svg'
 
-/** Blog-style project detail page sharing the portfolio's Header, Footer, and visual tokens. */
+/** Minimalist, focused project detail page inspired by editorial case-study layouts. */
 export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const scope = useRef<HTMLDivElement>(null)
   const project = getProjectById(projectId)
@@ -28,7 +28,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
 
   if (!project) {
     return (
-      <section className="bg-panel pt-[120px] pb-24">
+      <section className="bg-page pt-[120px] pb-24">
         <Container width="narrow" className="max-w-[740px] text-center">
           <p className="text-xs font-medium tracking-[0.2em] text-ink-muted uppercase">404 · Projeto</p>
           <h1 className="mt-3 text-2xl font-bold text-ink sm:text-3xl">Projeto não encontrado</h1>
@@ -47,163 +47,134 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
     )
   }
 
-  const relatedProjects = getRelatedProjects(project)
   const categoryLabel = sectionLabels[project.categoria]
-  const backHref = `#${project.categoria}`
-  const desktopScreen = project.tabletImage
-    ? { src: project.tabletImage, alt: project.tabletImageLabel ?? project.title }
-    : project.image
-      ? { src: project.image, alt: project.imageLabel ?? project.title }
-      : null
-  const mobileScreen = project.mobileImage
-    ? { src: project.mobileImage, alt: project.mobileImageLabel ?? project.title, isPlaceholder: false }
-    : { src: PLACEHOLDER_SRC, alt: '', isPlaceholder: true }
+  const breadcrumbSectionLabel = sectionBreadcrumbLabels[project.categoria]
+  const sectionHref = getSectionHref(project.categoria)
+  const { prev, next } = getAdjacentProjects(project.id)
+  const heroImageSrc = project.image || project.tabletImage
+  const heroImageAlt = project.imageLabel || project.tabletImageLabel || project.title
 
   return (
-    <div ref={scope}>
-      {/* Cabeçalho editorial do projeto */}
-      <article aria-labelledby="project-detail-title">
-        <header className="bg-panel pt-[96px] pb-12 sm:pt-[116px] sm:pb-16">
-          <Container width="narrow" className="max-w-[760px]">
-            <a
-              href={backHref}
-              className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-ink-soft uppercase transition-colors hover:text-ink"
-            >
-              <span aria-hidden="true">←</span>
-              Voltar para {categoryLabel}
-            </a>
+    <div ref={scope} className="bg-page pt-[90px] pb-20 sm:pt-[104px] sm:pb-24">
+      <Container width="narrow" className="grid gap-y-8 sm:gap-y-10">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb">
+          <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-soft">
+            <li>
+              <a href="#inicio" className="transition-colors hover:text-ink">
+                Início
+              </a>
+            </li>
+            <li aria-hidden="true" className="text-ink-muted">
+              /
+            </li>
+            <li>
+              <a href={sectionHref} className="transition-colors hover:text-ink">
+                {breadcrumbSectionLabel}
+              </a>
+            </li>
+            <li aria-hidden="true" className="text-ink-muted">
+              /
+            </li>
+            <li aria-current="page" className="min-w-0 truncate text-ink-muted">
+              {project.title}
+            </li>
+          </ol>
+        </nav>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="rounded-full bg-accent-soft px-3 py-1 font-bold tracking-[0.08em] text-ink uppercase">
-                {categoryLabel}
-              </span>
-              {project.context && <span className="font-medium text-ink-soft">{project.context}</span>}
-              {project.year && (
-                <>
-                  <span aria-hidden="true" className="text-ink-muted">
-                    ·
-                  </span>
-                  <span className="text-ink-muted">{project.year}</span>
-                </>
-              )}
+        <article aria-labelledby="project-detail-title" className="space-y-8 sm:space-y-10">
+          {/* Imagem única em destaque */}
+          <figure className="overflow-hidden rounded-tile bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.06)]">
+            <div className="aspect-[1200/630] w-full overflow-hidden bg-placeholder">
+              <PlaceholderImage
+                src={heroImageSrc}
+                label={heroImageAlt}
+                loading="eager"
+                fetchPriority="high"
+                className="size-full object-cover"
+              />
+            </div>
+          </figure>
+
+          {/* Cabeçalho, badges, metadados e CTAs */}
+          <header className="space-y-5">
+            <div>
+              <p className="text-xs font-bold tracking-[0.08em] text-ink-muted uppercase">{categoryLabel}</p>
+              <h1 id="project-detail-title" className="mt-1.5 text-2xl leading-tight font-bold tracking-tight text-ink sm:text-3xl">
+                {project.title}
+              </h1>
+              <p className="mt-2.5 max-w-[780px] text-sm leading-relaxed text-ink-soft sm:text-base">{project.subtitle}</p>
             </div>
 
-            <h1 id="project-detail-title" className="mt-4 text-2xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
-              {project.title}
-            </h1>
+            <ul aria-label="Categoria e tecnologias do projeto" className="flex flex-wrap items-center gap-1.5">
+              <li className="rounded-[6px] bg-bubble px-2.5 py-1 text-xs font-bold text-ink">{project.tipo}</li>
+              {project.skills.map((skill) => (
+                <li key={skill} className="rounded-[6px] bg-panel px-2.5 py-1 text-xs font-medium text-ink-soft">
+                  {skill}
+                </li>
+              ))}
+            </ul>
 
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft sm:text-base">{project.subtitle}</p>
-
-            {(project.linkProjeto || project.linkCodigo) && (
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                {project.linkProjeto && (
-                  <ExternalLink
-                    href={project.linkProjeto}
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
-                  >
-                    Ver projeto rodando
-                    <ExternalIcon className="size-3.5" />
-                  </ExternalLink>
+            <div className="flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <dl className="flex flex-wrap gap-x-8 gap-y-3">
+                {project.context && (
+                  <div>
+                    <dt className="text-[10px] font-bold tracking-[0.06em] text-ink-muted uppercase">Contexto</dt>
+                    <dd className="mt-0.5 text-sm font-medium text-ink">{project.context}</dd>
+                  </div>
                 )}
-                {project.linkCodigo && (
-                  <ExternalLink
-                    href={project.linkCodigo}
-                    className={`inline-flex h-11 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-wider transition-all duration-300 hover:scale-105 ${
-                      project.linkProjeto
-                        ? 'bg-page text-ink hover:border-ink/40'
-                        : 'bg-ink text-white shadow-soft hover:bg-ink/90'
-                    }`}
-                  >
-                    Ver código
-                    <ExternalIcon className="size-3.5" />
-                  </ExternalLink>
+                <div>
+                  <dt className="text-[10px] font-bold tracking-[0.06em] text-ink-muted uppercase">Categoria</dt>
+                  <dd className="mt-0.5 text-sm font-medium text-ink">
+                    {categoryLabel} · {project.tipo}
+                  </dd>
+                </div>
+                {project.year && (
+                  <div>
+                    <dt className="text-[10px] font-bold tracking-[0.06em] text-ink-muted uppercase">Ano</dt>
+                    <dd className="mt-0.5 text-sm font-medium text-ink">{project.year}</dd>
+                  </div>
                 )}
-              </div>
-            )}
-          </Container>
-        </header>
+              </dl>
 
-        {/* Vitrine em máscaras de dispositivos móveis (Tablet atrás + Smartphone à frente) */}
-        <div className="bg-bubble py-8 sm:py-12">
-          <Container width="wide">
-            <div className="relative mx-auto max-w-[960px] sm:pr-14 md:pr-24">
-              {/* Tablet (imagem atrás da máscara) */}
-              <figure className="relative z-0 mx-auto w-full max-w-[780px]">
-                <div className="absolute inset-x-[3.3%] inset-y-[4.1%] z-0 overflow-hidden rounded-[12px] bg-white">
-                  {desktopScreen ? (
-                    <img
-                      src={desktopScreen.src}
-                      alt={desktopScreen.alt}
-                      loading="eager"
-                      fetchPriority="high"
-                      decoding="async"
-                      className="block size-full object-contain object-center"
-                    />
-                  ) : (
-                    <div className="flex size-full flex-col justify-between bg-gradient-to-br from-page via-panel to-accent-soft/45 p-5 sm:p-10">
-                      <div className="flex items-center justify-between gap-4">
-                        <span className="rounded-full bg-panel px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-ink-soft uppercase sm:text-[11px]">
-                          {project.context ?? categoryLabel}
-                        </span>
-                        <span className="font-script text-xl font-semibold text-ink sm:text-3xl">
-                          {siteConfig.shortName}
-                          <span className="text-accent">.</span>
-                        </span>
-                      </div>
-                      <div className="max-w-[540px]">
-                        <p className="text-base leading-snug font-bold text-ink sm:text-2xl">{project.title}</p>
-                        <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-ink-soft sm:text-sm">{project.subtitle}</p>
-                      </div>
-                    </div>
+              {(project.linkProjeto || project.linkCodigo) && (
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.linkProjeto && (
+                    <ExternalLink
+                      href={project.linkProjeto}
+                      className="inline-flex h-10.5 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wide text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
+                    >
+                      Ver projeto
+                      <ExternalIcon className="size-3.5" />
+                    </ExternalLink>
+                  )}
+                  {project.linkCodigo && (
+                    <ExternalLink
+                      href={project.linkCodigo}
+                      className={`inline-flex h-10.5 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-wide transition-all duration-300 hover:scale-105 ${
+                        project.linkProjeto
+                          ? 'bg-panel text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] hover:bg-bubble/70'
+                          : 'bg-ink text-white shadow-soft hover:bg-ink/90'
+                      }`}
+                    >
+                      Ver código
+                      <ExternalIcon className="size-3.5" />
+                    </ExternalLink>
                   )}
                 </div>
-                <img
-                  src="/images/devices/tablet-frame.webp"
-                  alt=""
-                  aria-hidden="true"
-                  width={1024}
-                  height={784}
-                  className="pointer-events-none relative z-10 block h-auto w-full select-none"
-                />
-              </figure>
-
-              {/* Smartphone (imagem atrás da máscara, sobreposto à frente no canto direito) */}
-              <figure
-                aria-hidden={mobileScreen.isPlaceholder || undefined}
-                className="relative z-20 mx-auto mt-6 w-[180px] sm:absolute sm:right-2 sm:-bottom-3 sm:mt-0 sm:w-[205px] md:right-4 md:w-[230px]"
-              >
-                <div className="absolute inset-x-[6.9%] top-[4.3%] bottom-[5.3%] z-0 overflow-hidden rounded-[14px] bg-white">
-                  <img
-                    src={mobileScreen.src}
-                    alt={mobileScreen.alt}
-                    loading="eager"
-                    decoding="async"
-                    className="block size-full object-cover object-top"
-                  />
-                </div>
-                <img
-                  src="/images/devices/phone-frame.webp"
-                  alt=""
-                  aria-hidden="true"
-                  width={290}
-                  height={605}
-                  className="pointer-events-none relative z-10 block h-auto w-full drop-shadow-lg select-none"
-                />
-              </figure>
+              )}
             </div>
-          </Container>
-        </div>
+          </header>
 
-        {/* Corpo editorial com detalhes e stack */}
-        <div className="bg-panel py-12 sm:py-16">
-          <Container width="narrow" className="max-w-[760px]">
-            <div className="space-y-10">
+          {/* Descrição e decisões técnicas mantidas de forma focada */}
+          {(project.description.length > 0 || project.highlights.length > 0) && (
+            <div className="max-w-[780px] space-y-8 border-t border-line pt-8">
               {project.description.length > 0 && (
                 <section data-reveal aria-labelledby="project-overview-heading">
-                  <h2 id="project-overview-heading" className="text-xs font-bold tracking-[0.2em] text-ink-muted uppercase">
+                  <h2 id="project-overview-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
                     Sobre o projeto
                   </h2>
-                  <div className="mt-4 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
+                  <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.description.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -213,10 +184,10 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
 
               {project.highlights.length > 0 && (
                 <section data-reveal aria-labelledby="project-highlights-heading" className="border-t border-line pt-8">
-                  <h2 id="project-highlights-heading" className="text-xs font-bold tracking-[0.2em] text-ink-muted uppercase">
+                  <h2 id="project-highlights-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
                     Principais entregas & decisões técnicas
                   </h2>
-                  <ul className="mt-4 space-y-3 text-sm leading-relaxed text-ink sm:text-[15px]">
+                  <ul className="mt-3.5 space-y-3 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.highlights.map((highlight) => (
                       <li key={highlight} className="flex items-start gap-3">
                         <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
@@ -226,62 +197,59 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   </ul>
                 </section>
               )}
-
-              {project.skills.length > 0 && (
-                <section data-reveal aria-labelledby="project-skills-heading" className="border-t border-line pt-8">
-                  <h2 id="project-skills-heading" className="text-xs font-bold tracking-[0.2em] text-ink-muted uppercase">
-                    Tecnologias & competências
-                  </h2>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {project.skills.map((skill) => (
-                      <li key={skill} className="rounded-full bg-page px-3.5 py-1.5 text-xs font-medium text-ink">
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
             </div>
-          </Container>
-        </div>
-      </article>
+          )}
+        </article>
 
-      {/* Mais projetos da mesma categoria */}
-      {relatedProjects.length > 0 && (
-        <section aria-labelledby="related-projects-heading" className="bg-page py-14 sm:py-20">
-          <Container>
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-medium tracking-[0.22em] text-ink-muted uppercase">Continue explorando</p>
-                <h2 id="related-projects-heading" className="mt-1 text-xl font-bold text-ink sm:text-2xl">
-                  Mais em {categoryLabel}
-                </h2>
-              </div>
+        {/* Navegação inferior: anterior / voltar à lista / próximo */}
+        <nav
+          aria-label="Navegação entre projetos"
+          className="grid grid-cols-1 items-center gap-4 border-t border-line pt-8 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+        >
+          <div className="min-w-0">
+            {prev && (
               <a
-                href={backHref}
-                className="text-xs font-bold tracking-[0.14em] text-ink uppercase transition-colors hover:text-accent"
+                href={getProjectHref(prev.id)}
+                className="group inline-flex max-w-full items-center gap-3 text-xs font-medium text-ink-soft transition-colors hover:text-ink"
               >
-                Ver todos →
+                <span
+                  aria-hidden="true"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-panel text-ink shadow-[0_1px_4px_rgb(0_0_0/0.08)] transition-transform duration-200 group-hover:-translate-x-0.5"
+                >
+                  ←
+                </span>
+                <span className="truncate">{prev.title}</span>
               </a>
-            </div>
+            )}
+          </div>
 
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-              {relatedProjects.map((item) => (
-                <li key={item.id} data-reveal className="min-w-0">
-                  <ShowcaseCard
-                    id={item.id}
-                    title={item.title}
-                    externalUrl={item.linkProjeto || item.linkCodigo}
-                    image={item.image}
-                    imageLabel={item.imageLabel ?? item.title}
-                    meta={item.caption}
-                  />
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
-      )}
+          <div className="flex justify-center">
+            <a
+              href={sectionHref}
+              className="inline-flex h-9 items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-all duration-200 hover:scale-105 hover:bg-bubble/70"
+            >
+              Voltar à lista
+            </a>
+          </div>
+
+          <div className="flex min-w-0 justify-end">
+            {next && (
+              <a
+                href={getProjectHref(next.id)}
+                className="group inline-flex max-w-full items-center justify-end gap-3 text-right text-xs font-medium text-ink-soft transition-colors hover:text-ink"
+              >
+                <span className="truncate">{next.title}</span>
+                <span
+                  aria-hidden="true"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-panel text-ink shadow-[0_1px_4px_rgb(0_0_0/0.08)] transition-transform duration-200 group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
+              </a>
+            )}
+          </div>
+        </nav>
+      </Container>
     </div>
   )
 }
