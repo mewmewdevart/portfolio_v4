@@ -31,7 +31,7 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
   }
 }
 
-const allProjects: ShowcaseItem[] = (['web', 'design', 'oss', 'blog'] as const).flatMap((category) =>
+const allProjects: ShowcaseItem[] = (['web', 'design', 'oss' /* , 'blog' */] as const).flatMap((category) =>
   projectsData[category].map(mapProjectToShowcaseItem),
 )
 
@@ -75,12 +75,13 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
     tone: 'muted',
     items: projectsData.oss.map(mapProjectToShowcaseItem),
   },
-  {
-    id: 'blog',
-    title: 'Blog',
-    subtitle: 'Artigos, conquistas e experimentos',
-    effect: 'wipe',
-    tone: 'white',
-    items: projectsData.blog.map(mapProjectToShowcaseItem),
-  },
+  // Pausado temporariamente: manutenção da seção de Blog suspensa
+  // {
+  //   id: 'blog',
+  //   title: 'Blog',
+  //   subtitle: 'Artigos, conquistas e experimentos',
+  //   effect: 'wipe',
+  //   tone: 'white',
+  //   items: projectsData.blog.map(mapProjectToShowcaseItem),
+  // },
 ]

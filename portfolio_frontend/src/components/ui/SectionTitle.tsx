@@ -88,10 +88,14 @@ export function SectionTitle({ id, title, subtitle, effect }: SectionTitleProps)
           {renderVisualTitle()}
         </span>
       </h2>
-      <p data-subtitle className="mt-1 text-xs font-normal tracking-[0.3em] text-ink-soft">
-        {Array.from(subtitle).map((char, index) => (
-          <span key={index} className="inline-block">
-            {char === ' ' ? '\u00A0' : char}
+      <p data-subtitle className="mt-1.5 flex max-w-[34rem] flex-wrap justify-center gap-x-[0.35em] gap-y-0.5 text-xs font-normal tracking-[0.26em] text-ink-soft sm:tracking-[0.3em]">
+        {subtitle.split(' ').map((word, wordIndex) => (
+          <span key={`${word}-${wordIndex}`} className="inline-flex whitespace-nowrap">
+            {Array.from(word).map((char, charIndex) => (
+              <span key={charIndex} className="inline-block">
+                {char}
+              </span>
+            ))}
           </span>
         ))}
       </p>

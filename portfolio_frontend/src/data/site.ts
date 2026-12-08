@@ -14,7 +14,7 @@ export const navItems: NavItem[] = [
   { label: 'Web', href: '#web' },
   { label: 'Design', href: '#design' },
   { label: 'OSS', href: '#oss' },
-  { label: 'Blog', href: '#blog' },
+  // { label: 'Blog', href: '#blog' }, // Pausado temporariamente
 ]
 
 export const mascotMessages = [

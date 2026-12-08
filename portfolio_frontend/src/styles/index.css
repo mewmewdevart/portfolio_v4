@@ -52,6 +52,117 @@
   }
 }
 
+@keyframes tile-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tile-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tile-ripple {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes tile-hourglass {
+  0%,
+  35% {
+    transform: rotate(0deg);
+  }
+  50%,
+  85% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tile-wipe {
+  0%,
+  15% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  45%,
+  55% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  85%,
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+@keyframes tile-float {
+  0%,
+  100% {
+    transform: translateY(3px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes tile-blink {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  55%,
+  90% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes tile-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tile-trace {
+  0% {
+    stroke-dashoffset: 112;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tile-morph {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(0.92);
+    border-radius: 36% 64% 60% 40% / 44% 38% 62% 56%;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+    border-radius: 62% 38% 42% 58% / 56% 62% 38% 44%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

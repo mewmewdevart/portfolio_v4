@@ -13,17 +13,18 @@ export function useScrollReveal(scope: RefObject<HTMLElement | null>) {
 
       mm.add(motionQueries.allowMotion, () => {
         const targets = gsap.utils.toArray<HTMLElement>('[data-reveal]')
-        gsap.set(targets, { autoAlpha: 0, y: 40 })
+        gsap.set(targets, { autoAlpha: 0, y: 96, rotation: 3, transformOrigin: 'left bottom' })
 
         ScrollTrigger.batch(targets, {
-          start: 'top 88%',
+          start: 'top 92%',
           once: true,
           onEnter: (batch) =>
             gsap.to(batch, {
               autoAlpha: 1,
               y: 0,
-              duration: 0.8,
-              ease: 'power3.out',
+              rotation: 0,
+              duration: 0.7,
+              ease: 'expo.out',
               stagger: 0.08,
             }),
         })

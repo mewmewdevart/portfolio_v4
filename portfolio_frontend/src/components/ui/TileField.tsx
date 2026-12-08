@@ -32,8 +32,8 @@ interface TileFieldProps {
   rows?: number
   /** Minimum viewport width (px) at which this decorative field is shown; skips DOM/GSAP below it */
   minWidth?: number
-  /** Optional list of image paths mapped across tiles */
-  images?: readonly string[]
+  /** Starting variant offset so left, right, and footer fields show different animations */
+  variantOffset?: number
   className?: string
 }
 
@@ -52,10 +52,10 @@ function useMinWidth(minWidth?: number) {
 }
 
 /**
- * 3-column grid of decorative placeholder tiles flanking a central column.
- * Tiles reveal with a subtle scroll-triggered stagger, using static placeholder images.
+ * 3-column grid of decorative motion tiles flanking a central column.
+ * Tiles reveal with a scroll-triggered stagger and loop lightweight CSS/SVG animations.
  */
-export function TileField({ side, rows = 6, minWidth, images, className = '' }: TileFieldProps) {
+export function TileField({ side, rows = 6, minWidth, variantOffset = 0, className = '' }: TileFieldProps) {
   const scope = useRef<HTMLDivElement>(null)
   const isVisible = useMinWidth(minWidth)
 
@@ -97,7 +97,7 @@ export function TileField({ side, rows = 6, minWidth, images, className = '' }: 
       <div className="grid auto-rows-[72px] grid-cols-3 gap-2.5 min-[1400px]:auto-rows-[94px] min-[1400px]:gap-3.5 2xl:auto-rows-[100px]">
         {tiles.map((tile) => (
           <div key={tile.key} data-tile className={tile.span === 2 ? 'col-span-2' : ''}>
-            <MiniTile src={images ? images[tile.index % images.length] : undefined} className="size-full" />
+            <MiniTile variant={variantOffset + tile.index} className="size-full" />
           </div>
         ))}
       </div>

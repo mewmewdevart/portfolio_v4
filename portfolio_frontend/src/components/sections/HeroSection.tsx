@@ -5,9 +5,21 @@ import { faLayerGroup } from '@fortawesome/free-solid-svg-icons/faLayerGroup'
 import { faPalette } from '@fortawesome/free-solid-svg-icons/faPalette'
 import { faPenNib } from '@fortawesome/free-solid-svg-icons/faPenNib'
 import { faTerminal } from '@fortawesome/free-solid-svg-icons/faTerminal'
-import { useRef, useState } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { mascotMessages, siteConfig } from '../../data/site'
 import { gsap, motionQueries, ScrollTrigger, useGSAP } from '../../lib/gsap'
+
+function useIsTouchDevice() {
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      const mq = window.matchMedia('(pointer: coarse)')
+      mq.addEventListener('change', onStoreChange)
+      return () => mq.removeEventListener('change', onStoreChange)
+    },
+    () => window.matchMedia('(pointer: coarse)').matches,
+    () => false,
+  )
+}
 
 interface BurstIconSpec {
   id: string
@@ -32,6 +44,7 @@ const BURST_ICONS: readonly BurstIconSpec[] = [
 export function HeroSection() {
   const scope = useRef<HTMLElement>(null)
   const [messageIndex, setMessageIndex] = useState(0)
+  const isTouch = useIsTouchDevice()
 
   const { contextSafe } = useGSAP(
     () => {
@@ -57,8 +70,8 @@ export function HeroSection() {
         })
 
         const timeline = gsap
-          .timeline({ delay: 1.0 })
-          .from('[data-hero-card]', { scale: 0.96, autoAlpha: 0, duration: 0.5, ease: 'power2.out' })
+          .timeline({ delay: 0.45 })
+          .from('[data-hero-card]', { scale: 0.96, autoAlpha: 0, duration: 0.4, ease: 'power2.out' })
 
         if (burstEls.length > 0) {
           timeline
@@ -68,15 +81,15 @@ export function HeroSection() {
               scale: 1,
               rotation: 0,
               autoAlpha: 1,
-              duration: 0.7,
+              duration: 0.5,
               ease: 'back.out(1.7)',
-              stagger: 0.045,
+              stagger: 0.035,
             })
             .fromTo(
               floatEls,
               { y: -5, rotation: -3 },
-              { y: 5, rotation: 3, duration: 0.45, ease: 'sine.inOut', repeat: 1, yoyo: true, stagger: { each: 0.04, from: 'random' } },
-              '-=0.2',
+              { y: 5, rotation: 3, duration: 0.35, ease: 'sine.inOut', repeat: 1, yoyo: true, stagger: { each: 0.03, from: 'random' } },
+              '-=0.15',
             )
             .to(
               burstEls,
@@ -86,19 +99,20 @@ export function HeroSection() {
                 scale: 0,
                 rotation: (index: number) => origins[index].spin,
                 autoAlpha: 0,
-                duration: 0.42,
+                duration: 0.35,
                 ease: 'power3.in',
-                stagger: 0.035,
+                stagger: 0.025,
               },
-              '+=0.15',
+              '+=0.08',
             )
         }
 
         timeline
-          .from('[data-hero-logo]', { clipPath: 'inset(0 100% 0 0)', duration: 1.4, ease: 'power2.inOut' }, '-=0.1')
-          .from('[data-hero-dot]', { scale: 0, duration: 0.4, ease: 'back.out(3)' })
-          .from('[data-mascot]', { yPercent: 130, autoAlpha: 0, scaleX: 1.2, scaleY: 0.9, duration: 0.7, ease: 'back.out(2)' }, '-=0.6')
-          .from('[data-bubble]', { scale: 0.4, x: 18, y: 10, autoAlpha: 0, transformOrigin: 'right bottom', duration: 0.45, ease: 'back.out(2.2)' })
+          .from('[data-hero-logo]', { clipPath: 'inset(0 100% 0 0)', duration: 0.95, ease: 'power2.inOut' }, '-=0.1')
+          .from('[data-hero-dot]', { scale: 0, duration: 0.35, ease: 'back.out(3)' })
+          .from('[data-mascot]', { yPercent: 130, autoAlpha: 0, scaleX: 1.2, scaleY: 0.9, duration: 0.55, ease: 'back.out(2)' }, '-=0.45')
+          .from('[data-bubble]', { scale: 0.4, x: 18, y: 10, autoAlpha: 0, transformOrigin: 'right bottom', duration: 0.4, ease: 'back.out(2.2)' })
+          .from('[data-mascot-hint]', { autoAlpha: 0, y: 4, duration: 0.3 }, '-=0.2')
 
         const breathing = gsap.to('[data-mascot-body]', {
           scaleX: 1.05,
@@ -164,7 +178,7 @@ export function HeroSection() {
 
   return (
     <section ref={scope} id="inicio" aria-labelledby="hero-title">
-      <div data-hero-card className="relative mx-auto grid h-[280px] max-w-[740px] place-items-center overflow-hidden rounded-card bg-page sm:h-[340px] xl:h-[400px]">
+      <div data-hero-card className="relative mx-auto grid h-[250px] max-w-[740px] place-items-center overflow-hidden rounded-card bg-page sm:h-[300px] xl:h-[325px]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {BURST_ICONS.map(({ id, icon, left, top, tilt }) => {
             const [width, height, , , pathData] = icon.icon
@@ -208,6 +222,13 @@ export function HeroSection() {
             </svg>
           </p>
           <div className="relative flex shrink-0 flex-col items-end">
+            <span
+              data-mascot-hint
+              aria-hidden="true"
+              className="mb-1 mr-1 rounded-full bg-panel/85 px-2 py-0.5 text-[10px] font-medium tracking-wide text-ink-soft shadow-sm"
+            >
+              {isTouch ? 'Toque em mim' : 'Clique em mim'}
+            </span>
             <button
               type="button"
               data-mascot

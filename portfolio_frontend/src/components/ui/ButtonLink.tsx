@@ -7,8 +7,8 @@ interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 }
 
 const sizeClasses = {
-  sm: 'px-5 py-2.5 text-xs',
-  md: 'px-8 py-3 text-sm',
+  sm: 'h-10 px-5 text-xs',
+  md: 'h-11 min-w-[160px] px-7 text-sm',
 } as const
 
 /** Standardized pill CTA link used across header, skip link, and footer. */

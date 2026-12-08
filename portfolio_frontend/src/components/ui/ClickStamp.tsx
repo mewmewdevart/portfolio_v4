@@ -22,7 +22,7 @@ interface ParticleSpec {
 }
 
 const INTERACTIVE_SELECTOR = 'a, button, input, textarea, select, label, [role="button"], [role="link"]'
-const MAX_ACTIVE_STAMPS = 20
+const MAX_ACTIVE_STAMPS = 15
 const STAMP_VARIANTS: readonly StampVariant[] = ['stars', 'dots']
 
 const PARTICLE_PRESETS: Record<StampVariant, readonly ParticleSpec[]> = {
@@ -184,7 +184,10 @@ export function ClickStamp() {
       const id = ++nextId.current
       const variant = STAMP_VARIANTS[(id - 1) % STAMP_VARIANTS.length]
       const rotation = Math.round(Math.random() * 24 - 12)
-      setStamps((current) => [...current.slice(-(MAX_ACTIVE_STAMPS - 1)), { id, x: event.pageX, y: event.pageY, rotation, variant }])
+      setStamps((current) => {
+        if (current.length >= MAX_ACTIVE_STAMPS) return current
+        return [...current, { id, x: event.pageX, y: event.pageY, rotation, variant }]
+      })
     }
 
     document.addEventListener('click', handleClick)

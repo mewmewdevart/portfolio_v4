@@ -37,7 +37,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           </p>
           <a
             href="#web"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3 text-sm font-bold text-white shadow-soft transition-transform duration-300 hover:scale-105 hover:bg-ink/90"
+            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
           >
             <span aria-hidden="true">←</span>
             Voltar para os projetos
@@ -99,7 +99,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 {project.linkProjeto && (
                   <ExternalLink
                     href={project.linkProjeto}
-                    className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-2.5 text-xs font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90 sm:text-sm"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
                   >
                     Ver projeto rodando
                     <ExternalIcon className="size-3.5" />
@@ -108,9 +108,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 {project.linkCodigo && (
                   <ExternalLink
                     href={project.linkCodigo}
-                    className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold tracking-wider transition-all duration-300 hover:scale-105 sm:text-sm ${
+                    className={`inline-flex h-11 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-wider transition-all duration-300 hover:scale-105 ${
                       project.linkProjeto
-                        ? 'border border-line bg-page text-ink hover:border-ink/40'
+                        ? 'bg-page text-ink hover:border-ink/40'
                         : 'bg-ink text-white shadow-soft hover:bg-ink/90'
                     }`}
                   >
@@ -142,7 +142,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   ) : (
                     <div className="flex size-full flex-col justify-between bg-gradient-to-br from-page via-panel to-accent-soft/45 p-5 sm:p-10">
                       <div className="flex items-center justify-between gap-4">
-                        <span className="rounded-full border border-line bg-panel px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-ink-soft uppercase sm:text-[11px]">
+                        <span className="rounded-full bg-panel px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-ink-soft uppercase sm:text-[11px]">
                           {project.context ?? categoryLabel}
                         </span>
                         <span className="font-script text-xl font-semibold text-ink sm:text-3xl">
@@ -234,7 +234,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   </h2>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {project.skills.map((skill) => (
-                      <li key={skill} className="rounded-full border border-line bg-page px-3.5 py-1.5 text-xs font-medium text-ink">
+                      <li key={skill} className="rounded-full bg-page px-3.5 py-1.5 text-xs font-medium text-ink">
                         {skill}
                       </li>
                     ))}
@@ -265,9 +265,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               </a>
             </div>
 
-            <ul className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {relatedProjects.map((item) => (
-                <li key={item.id} data-reveal>
+                <li key={item.id} data-reveal className="min-w-0">
                   <ShowcaseCard
                     id={item.id}
                     title={item.title}
