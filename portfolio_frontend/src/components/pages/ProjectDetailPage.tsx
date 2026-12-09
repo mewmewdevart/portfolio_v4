@@ -46,6 +46,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const breadcrumbSectionLabel = sectionBreadcrumbLabels[project.categoria]
   const sectionHref = getSectionHref(project.categoria)
   const { prev, next } = getAdjacentProjects(project.id)
+  const relatedVersions = project.relatedIds
+    .map((id) => getProjectById(id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
   const heroImageSrc = project.image || project.tabletImage
   const heroImageAlt = project.imageLabel || project.tabletImageLabel || project.title
   const eyebrow = project.format ? `${categoryLabel} · ${project.format}` : categoryLabel
@@ -168,6 +171,12 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                     <dd className="mt-0.5 text-sm font-medium text-ink">{project.context}</dd>
                   </div>
                 )}
+                {project.role && (
+                  <div>
+                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Meu papel</dt>
+                    <dd className="mt-0.5 text-sm font-medium text-ink">{project.role}</dd>
+                  </div>
+                )}
                 <div>
                   <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Categoria</dt>
                   <dd className="mt-0.5 text-sm font-medium text-ink">
@@ -207,6 +216,38 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                     </ExternalLink>
                   )}
                 </div>
+              )}
+
+              {relatedVersions.length > 0 && (
+                <nav aria-labelledby="project-related-heading" className="border-t border-line pt-5">
+                  <h2 id="project-related-heading" className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">
+                    Veja também
+                  </h2>
+                  <ul className="mt-2.5 space-y-2">
+                    {relatedVersions.map((item) => (
+                      <li key={item.id}>
+                        <a
+                          href={getProjectHref(item.id)}
+                          onClick={handleSpaLinkClick}
+                          className="group flex items-center justify-between gap-3 rounded-[10px] bg-page px-4 py-3 transition-colors hover:bg-bubble/70"
+                        >
+                          <span className="min-w-0">
+                            <span className="block text-xs font-medium text-ink-muted">
+                              {item.format ? `${sectionLabels[item.categoria]} · ${item.format}` : sectionLabels[item.categoria]}
+                            </span>
+                            <span className="block text-sm font-bold text-ink">{item.title}</span>
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="shrink-0 text-ink transition-transform duration-200 group-hover:translate-x-0.5"
+                          >
+                            →
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               )}
             </aside>
           </div>

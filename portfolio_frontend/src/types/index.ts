@@ -60,6 +60,10 @@ export interface ProjectJsonEntry {
   titulo: string
   subtitulo: string
   contexto?: string
+  /** Papel da autora no projeto (ex.: "Design autoral no Figma"). */
+  papel?: string
+  /** IDs de projetos relacionados (ex.: outra versão do mesmo projeto). */
+  relacionados?: string[]
   ano?: string
   descricao?: string[]
   destaques?: string[]
@@ -81,6 +85,8 @@ export interface ShowcaseItem {
   title: string
   subtitle: string
   context?: string
+  role?: string
+  relatedIds: string[]
   year?: string
   description: string[]
   highlights: string[]
