@@ -13,7 +13,7 @@ export function Footer() {
       <Container className="relative lg:grid lg:grid-cols-[minmax(0,300px)_1fr_minmax(0,300px)] lg:items-center lg:gap-8">
         <TileField side="left" rows={3} minWidth={1024} variantOffset={2} className="hidden lg:block" />
 
-        <div className="mx-auto flex max-w-[400px] flex-col items-centerhttps://portfolio-mewmew-v4.vercel.app/ gap-6 px-6 text-center">
+        <div className="mx-auto flex max-w-[400px] flex-col items-center gap-6 px-6 text-center">
           <h2 id="contact-title" className="sr-only">
             Contato
           </h2>
