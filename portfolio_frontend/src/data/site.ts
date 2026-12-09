@@ -3,7 +3,7 @@ import type { NavItem, SkillGroup, SocialLink } from '../types'
 /** Global site configuration. */
 export const siteConfig = {
   name: 'Larissa Cristina Benedito',
-  shortName: 'MewMewDevArt',
+  shortName: '@MewMewDevArt',
   role: 'Frontend Software Developer',
   location: 'São Paulo, Brasil',
   email: 'mewmewdevart@gmail.com',
@@ -13,6 +13,7 @@ export const siteConfig = {
 export const navItems: NavItem[] = [
   { label: 'Web', href: '#web' },
   { label: 'Design', href: '#design' },
+  { label: 'Sistemas', href: '#sistemas' },
   { label: 'OSS', href: '#oss' },
   // { label: 'Blog', href: '#blog' }, // Pausado temporariamente
 ]
@@ -35,20 +36,20 @@ export const profile = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    label: 'Frontend',
-    items: ['React', 'Angular', 'TypeScript', 'JavaScript (ES6+)', 'RxJS', 'Module Federation', 'HTML5', 'CSS3 / SCSS', 'Tailwind CSS'],
+    label: 'Tecnologias',
+    items: ['React', 'Angular', 'TypeScript', 'JavaScript', 'RxJS', 'Module Federation', 'HTML5', 'CSS3/SCSS', 'Tailwind CSS', 'Linguagem C'],
   },
   {
     label: 'Qualidade',
-    items: ['WCAG & NBR 17225', 'Core Web Vitals', 'SEO & AEO Técnico', 'Secure by Design', 'Cypress', 'Pixel Perfect'],
+    items: ['WCAG', 'NBR 17225', 'Core Web Vitals', 'SEO/AEO', 'Secure by Design', 'Testes E2E', 'IA Aplicada a engenharia'],
   },
   {
     label: 'Design',
-    items: ['Design Systems', 'Figma', 'UX / UI', 'Pixel Art', 'Design de Jogos', 'Web Design'],
+    items: ['Design Systems', 'Figma', 'UX/UI', 'Web Design', 'Pixel Art', 'Game Design', 'Motion Design'],
   },
   {
     label: 'Atuação',
-    items: ['APIs REST', 'GraphQL', 'IA Aplicada à Engenharia', 'Microfrontends', 'Marketplaces', 'Portais BaaS'],
+    items: ['Engenharia Frontend', 'Arquitetura Web', 'Microfrontends', 'BaaS', 'Marketplaces', 'APIs REST/GraphQL', 'Modernização de Sistemas Legados (Gravity/Mainframe)'],
   },
 ]
 

@@ -9,6 +9,11 @@ import { ShowcaseCard } from '../ui/ShowcaseCard'
 
 const MAX_HOME_CARDS = 6
 
+const prioritizeWork = (items: ShowcaseItem[]): ShowcaseItem[] => [
+  ...items.filter((item) => item.tipo === 'Trabalho'),
+  ...items.filter((item) => item.tipo !== 'Trabalho'),
+]
+
 interface ShowcaseSectionProps {
   id: string
   title: string
@@ -18,12 +23,12 @@ interface ShowcaseSectionProps {
   items: ShowcaseItem[]
 }
 
-/** Shared grid section with animated header, up to 6 cards, and a "Ver mais" button when more exist. */
+/** Shared grid section with animated header, up to 6 cards (work prioritized first), and a "Ver mais" button when more exist. */
 export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: ShowcaseSectionProps) {
   const scope = useRef<HTMLElement>(null)
   useScrollReveal(scope)
   const titleId = `${id}-title`
-  const visibleItems = items.slice(0, MAX_HOME_CARDS)
+  const visibleItems = prioritizeWork(items).slice(0, MAX_HOME_CARDS)
   const hasMore = items.length > MAX_HOME_CARDS
 
   return (

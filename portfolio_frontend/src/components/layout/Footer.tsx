@@ -9,7 +9,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-panel py-16 sm:py-24">
+    <footer id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-page py-16 sm:py-24">
       <Container className="relative lg:grid lg:grid-cols-[minmax(0,300px)_1fr_minmax(0,300px)] lg:items-center lg:gap-8">
         <TileField side="left" rows={3} minWidth={1024} variantOffset={2} className="hidden lg:block" />
 

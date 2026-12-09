@@ -35,13 +35,14 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
   }
 }
 
-const allProjects: ShowcaseItem[] = (['web', 'design', 'oss' /* , 'blog' */] as const).flatMap((category) =>
+const allProjects: ShowcaseItem[] = (['web', 'design', 'sistemas', 'oss' /* , 'blog' */] as const).flatMap((category) =>
   projectsData[category].map(mapProjectToShowcaseItem),
 )
 
 export const sectionLabels: Record<ProjectCategory, string> = {
   web: 'Web Site',
   design: 'Design',
+  sistemas: 'Sistemas',
   oss: 'OSS',
   blog: 'Blog',
 }
@@ -49,6 +50,7 @@ export const sectionLabels: Record<ProjectCategory, string> = {
 export const sectionBreadcrumbLabels: Record<ProjectCategory, string> = {
   web: 'Projetos Web',
   design: 'Projetos de Design',
+  sistemas: 'Projetos de Sistemas',
   oss: 'Projetos OSS',
   blog: 'Blog',
 }
@@ -92,11 +94,19 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
     items: projectsData.design.map(mapProjectToShowcaseItem),
   },
   {
-    id: 'oss',
-    title: 'OSS',
-    subtitle: 'Projetos e código aberto no GitHub',
+    id: 'sistemas',
+    title: 'Sistemas',
+    subtitle: 'Linguagem C, Unix, CLI e engenharia de software',
     effect: 'wipe',
     tone: 'muted',
+    items: projectsData.sistemas.map(mapProjectToShowcaseItem),
+  },
+  {
+    id: 'oss',
+    title: 'OSS',
+    subtitle: 'Projetos de código aberto',
+    effect: 'wipe',
+    tone: 'white',
     items: projectsData.oss.map(mapProjectToShowcaseItem),
   },
   // Pausado temporariamente: manutenção da seção de Blog suspensa

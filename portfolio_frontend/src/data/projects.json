@@ -149,6 +149,35 @@
       "linkProjeto": "https://suethereal.com.br/"
     },
     {
+      "id": "web-tirar-visto",
+      "categoria": "web",
+      "tipo": "Trabalho",
+      "banner": "/images/projects/desafio-TiraVisto.png",
+      "bannerAlt": "Miniatura da Landing Page Tirar Visto com hero em destaque, contadores de clientes e botão Tirar meu visto agora!",
+      "titulo": "Tirar Visto - NoWeb Challenge",
+      "formato": "Landing Page",
+      "subtitulo": "Landing page para consultoria de vistos desenvolvida em React 19, TypeScript e Tailwind CSS com arquitetura Atomic Design.",
+      "contexto": "NoWeb Publicidade · Caso Real de Agência",
+      "ano": "2025",
+      "descricao": [
+        "Aplicação SPA desenvolvida como entrega prática de front-end em 48 horas para reproduzir com fidelidade de layout no Figma a landing page institucional de consultoria para obtenção de vistos e passaportes (Tirar Visto).",
+        "Além da conversão responsiva do design — contemplando hero com indicadores de atendimento, prévia em vídeo, acordeões e carrosséis de destinos e pacotes — o projeto foi estruturado em Atomic Design com foco adicional em acessibilidade (skip links, semântica HTML5, ARIA) e SEO técnico com dados estruturados JSON-LD."
+      ],
+      "destaques": [
+        "Reprodução fiel ao layout do Figma em React 19, TypeScript, Vite e Tailwind CSS 4.1 com componentes MUI.",
+        "Arquitetura escalável organizada em Atomic Design (atoms, molecules, organisms e pages) e entrega em 2 dias.",
+        "Boas práticas de acessibilidade (navegação por teclado, skip links, ARIA) e SEO técnico com JSON-LD, lazy loading e assets otimizados."
+      ],
+      "skills": [
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Atomic Design"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/NoWebChallenge",
+      "linkProjeto": "https://tirar-visto-noweb-challenge.vercel.app/"
+    },
+    {
       "id": "web-retro-portfolio",
       "categoria": "web",
       "tipo": "Estudo",
@@ -204,6 +233,35 @@
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CSSDrawings4Fun",
       "linkProjeto": "https://mewmewdevart.github.io/CSSDrawings4Fun/"
+    },
+    {
+      "id": "web-double-vision-game",
+      "categoria": "web",
+      "tipo": "Estudo",
+      "banner": "/images/projects/game-DoubleVisionGame.png",
+      "bannerAlt": "Tela inicial do minigame DoubleVision com dois olhos ilustrados sobre fundo azul e instrução Tap any part of the screen to begin",
+      "titulo": "DoubleVision - Web Minigame",
+      "formato": "Minigame Web",
+      "subtitulo": "Jogo web de reflexo e memória visual em HTML5, CSS3 e JavaScript puro para encontrar o par correspondente entre dois olhos.",
+      "contexto": "Projeto de Estudo · Game Web & JavaScript",
+      "ano": "2023",
+      "descricao": [
+        "DoubleVision é um minigame de ritmo rápido desenvolvido com HTML5, CSS3, Bootstrap 5 e JavaScript puro para desafiar atenção, foco e memória visual diretamente no navegador.",
+        "A mecânica central exige identificar rapidamente qual ícone aparece repetido dentro dos dois olhos na tela antes que o cronômetro de 60 segundos termine — somando +10 pontos a cada acerto, penalizando -10 nos erros e encerrando a partida se a pontuação cair abaixo de -30."
+      ],
+      "destaques": [
+        "Dois níveis de dificuldade: Fácil (3 imagens por olho) e Difícil (5 imagens por olho) com geração dinâmica de combinações.",
+        "Trilha sonora ambiente (puzzles.ogg), efeitos sonoros retrô para acertos e erros e botão de controle de mudo.",
+        "Movimentação animada das pupilas em CSS3 e responsividade construída com Bootstrap 5."
+      ],
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Bootstrap 5"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/DoubleVisionGame",
+      "linkProjeto": "https://mewmewdevart.github.io/DoubleVisionGame/"
     }
   ],
   "design": [
@@ -234,6 +292,182 @@
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
       "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/"
+    }
+  ],
+  "sistemas": [
+    {
+      "id": "sys-libft",
+      "categoria": "sistemas",
+      "tipo": "Estudo",
+      "banner": "/images/projects/sys-libft.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/libft em C com 1 estrela e 1 fork",
+      "titulo": "Libft - Biblioteca Padrão em C",
+      "formato": "Biblioteca C",
+      "subtitulo": "Biblioteca estática autoral em C recriando funções clássicas da libc, manipulação de strings e memória com Makefile.",
+      "contexto": "42 São Paulo · Common Core (Projeto 01)",
+      "ano": "2022–2023",
+      "descricao": [
+        "Primeiro projeto do Common Core da 42 São Paulo, dedicado à construção de uma biblioteca estática pessoal em C (libft.a) recriando funções tradicionais da libc usando apenas chamadas restritas como write() e malloc().",
+        "O repositório reúne implementações de manipulação de strings, conversão de tipos, alocação dinâmica segura, listas encadeadas e uma versão estendida (premium_libft) evoluída com utilitários de projetos posteriores do curso."
+      ],
+      "destaques": [
+        "Implementação manual de funções como ft_strlen, ft_split, ft_substr, ft_memcpy e estruturas de listas encadeadas.",
+        "Compilação automatizada com Makefile gerando biblioteca estática sob as regras estritas da Norminette.",
+        "Zero vazamentos de memória e base reutilizada em todo o restante do currículo em C da 42."
+      ],
+      "skills": [
+        "Linguagem C",
+        "Makefile",
+        "Alocação Dinâmica",
+        "Estruturas de Dados"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/libft",
+      "linkProjeto": ""
+    },
+    {
+      "id": "sys-get-next-line",
+      "categoria": "sistemas",
+      "tipo": "Estudo",
+      "banner": "/images/projects/sys-get-next-line.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/get_next_line em C",
+      "titulo": "Get Next Line (GNL) - Leitura em C",
+      "formato": "I/O em C",
+      "subtitulo": "Função em C para leitura incremental linha a linha a partir de descritores de arquivo (file descriptors) com variável estática.",
+      "contexto": "42 São Paulo · Common Core (Projeto 02)",
+      "ano": "2022",
+      "descricao": [
+        "Projeto da 42 São Paulo focado em operações de entrada e saída em baixo nível usando a chamada de sistema read() para ler e retornar uma linha por vez a partir de qualquer file descriptor (arquivos ou entrada padrão).",
+        "A solução gerencia um buffer persistente entre chamadas via variáveis estáticas e alocação dinâmica sob demanda, lidando com diferentes tamanhos de BUFFER_SIZE sem vazar memória."
+      ],
+      "destaques": [
+        "Controle de estado entre chamadas sucessivas com variáveis estáticas e parsing até a quebra de linha (\\n).",
+        "Manipulação segura de buffers parciais e alocação dinâmica eficiente para qualquer BUFFER_SIZE.",
+        "Código modularizado entre get_next_line.c e utilitários auxiliares sem dependências externas."
+      ],
+      "skills": [
+        "Linguagem C",
+        "File Descriptors",
+        "Variáveis Estáticas",
+        "Sistemas I/O"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/get_next_line",
+      "linkProjeto": ""
+    },
+    {
+      "id": "sys-ft-printf",
+      "categoria": "sistemas",
+      "tipo": "Estudo",
+      "banner": "/images/projects/sys-ft-printf.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/ft_printf em C",
+      "titulo": "ft_printf - Formatação Variádica em C",
+      "formato": "Biblioteca C",
+      "subtitulo": "Reimplementação modular da função printf() da biblioteca padrão C com suporte a argumentos variádicos.",
+      "contexto": "42 São Paulo · Common Core (Projeto 03)",
+      "ano": "2022",
+      "descricao": [
+        "Desenvolvimento de uma versão própria de printf() em C capaz de interpretar strings de formato e imprimir diferentes tipos de dados na saída padrão com retorno exato de caracteres escritos.",
+        "O projeto explora argumentos variádicos (stdarg.h / va_list) e conversões para caracteres (%c), strings (%s), ponteiros (%p), inteiros (%d, %i, %u), hexadecimais (%x, %X) e símbolo literal (%%)."
+      ],
+      "destaques": [
+        "Uso de argumentos variádicos com va_start, va_arg e va_end integrados à libft.",
+        "Conversão e formatação manual de bases decimal e hexadecimal (minúscula, maiúscula e ponteiros void *).",
+        "Arquitetura extensível dividida entre controlador ft_printf e tradutor de especificadores ft_translate."
+      ],
+      "skills": [
+        "Linguagem C",
+        "Argumentos Variádicos",
+        "Formatação",
+        "Makefile"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/ft_printf",
+      "linkProjeto": ""
+    },
+    {
+      "id": "sys-born2beroot",
+      "categoria": "sistemas",
+      "tipo": "Estudo",
+      "banner": "/images/projects/sys-born2beroot.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/born2beroot em Shell e Linux",
+      "titulo": "Born2beRoot - Administração Linux & VM",
+      "formato": "SysAdmin & VM",
+      "subtitulo": "Provisionamento, particionamento criptografado com LVM e hardening de servidor Debian em máquina virtual.",
+      "contexto": "42 São Paulo · Common Core (Projeto 04)",
+      "ano": "2022–2023",
+      "descricao": [
+        "Projeto de administração de sistemas da 42 São Paulo focado na criação e configuração completa de um ambiente Linux Debian (11.5) em VirtualBox sem interface gráfica.",
+        "Contempla particionamento criptografado com LUKS/LVM, políticas rigorosas de senha e sudo, firewall UFW, acesso SSH endurecido na porta customizada e script de monitoramento periódico do sistema."
+      ],
+      "destaques": [
+        "Particionamento avançado com volumes lógicos criptografados (sda5_crypt e LVMGroup para root, swap e home).",
+        "Configuração de segurança com SSH restrito, firewall UFW e políticas rígidas de autenticação e sudo.",
+        "Automação de diagnóstico do sistema em Shell e verificação de integridade via hash SHA1 (signature.txt)."
+      ],
+      "skills": [
+        "Linux Debian",
+        "Shell Script",
+        "LVM & Criptografia",
+        "SSH & Segurança"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/born2beroot",
+      "linkProjeto": ""
+    },
+    {
+      "id": "sys-so-long",
+      "categoria": "sistemas",
+      "tipo": "Estudo",
+      "banner": "/images/projects/sys-so-long.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/so_long com 24 estrelas",
+      "titulo": "so_long - Jogo 2D em C (MiniLibX)",
+      "formato": "Jogo 2D em C",
+      "subtitulo": "Jogo 2D top-down desenvolvido em C puro com renderização de sprites via MiniLibX, validação de mapas e inimigos.",
+      "contexto": "42 São Paulo · Common Core (Projeto 05 · 24 Stars)",
+      "ano": "2023",
+      "descricao": [
+        "Jogo 2D em linguagem C criado no Common Core da 42 São Paulo utilizando a biblioteca gráfica MiniLibX para gerenciamento de janelas, eventos de teclado (WASD/ESC/R) e renderização de texturas e sprites.",
+        "Além das regras obrigatórias de validação estrutural de mapas (.ber), o projeto implementa bônus completos com animações de sprites, patrulha de inimigos e contagem de movimentos exibida diretamente na tela."
+      ],
+      "destaques": [
+        "Parser e validador completo de mapas retangulares com checagem de paredes, coletáveis e caminho válido até a saída.",
+        "Implementação de recursos bônus: animação contínua de sprites, inimigos móveis com condição de derrota e HUD de passos.",
+        "24 estrelas no GitHub com código estruturado entre módulo obrigatório e bônus e vídeo demonstrativo de gameplay."
+      ],
+      "skills": [
+        "Linguagem C",
+        "MiniLibX",
+        "Game Loop 2D",
+        "Parsing de Mapas"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/so_long",
+      "linkProjeto": "https://youtu.be/tNngHctUoaY"
+    },
+    {
+      "id": "sys-pipex",
+      "categoria": "sistemas",
+      "tipo": "Estudo",
+      "banner": "/images/projects/sys-pipex.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/pipex em C",
+      "titulo": "Pipex - Pipes Unix & Processos em C",
+      "formato": "Unix & IPC",
+      "subtitulo": "Simulação de pipelines do shell Unix em C utilizando chamadas de sistema fork(), pipe(), dup2() e execve().",
+      "contexto": "42 São Paulo · Common Core (Projeto 06)",
+      "ano": "2023",
+      "descricao": [
+        "Implementação em C do comportamento de pipelines Unix (< file1 cmd1 | cmd2 > file2), gerenciando criação de processos filhos e comunicação entre processos (IPC).",
+        "O programa resolve os caminhos dos binários no PATH, redireciona entrada e saída padrão com dup2(), encadeia dados via descritores de pipe() e executa múltiplos comandos em sequência com tratamento de erros."
+      ],
+      "destaques": [
+        "Orquestração de processos paralelos com fork() e comunicação interprocessos através de pipe() e dup2().",
+        "Resolução de variáveis de ambiente PATH e execução dinâmica de comandos shell com argumentos.",
+        "Prevenção de deadlocks e vazamentos fechando descritores de arquivo não utilizados em cada processo."
+      ],
+      "skills": [
+        "Linguagem C",
+        "Unix & IPC",
+        "Processos (fork)",
+        "Shell Pipelines"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/pipex",
+      "linkProjeto": ""
     }
   ],
   "oss": [

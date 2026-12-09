@@ -30,7 +30,7 @@ export type SectionTone = 'muted' | 'white'
  */
 export type TitleEffect = 'roll' | 'wipe' | 'drop'
 
-export type ProjectCategory = 'web' | 'design' | 'oss' | 'blog'
+export type ProjectCategory = 'web' | 'design' | 'sistemas' | 'oss' | 'blog'
 
 export type ProjectKind = 'Trabalho' | 'Estudo'
 
