@@ -35,6 +35,8 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
     title: entry.titulo,
     subtitle: entry.subtitulo,
     context: entry.contexto,
+    role: entry.papel || undefined,
+    relatedIds: entry.relacionados ?? [],
     year: entry.ano,
     description: entry.descricao ?? [],
     highlights: entry.destaques ?? [],
