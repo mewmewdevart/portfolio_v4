@@ -1,76 +1,214 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore, type MouseEvent } from 'react'
+import { getProjectBySlugOrId } from '../data/content'
+import { applyDocumentSeo, resolveSeoForRoute } from '../data/seo'
 
-const HASH_PREFIX = '#/projeto/'
-const PATH_PREFIX = '/projeto/'
-const SECTION_HASH_PREFIX = '#/secao/'
-const SECTION_PATH_PREFIX = '/secao/'
+const CANONICAL_PROJECT_PREFIX = '/projetos/'
+const CANONICAL_SECTION_PREFIX = '/secoes/'
+const LEGACY_HASH_PROJECT_PREFIX = '#/projeto/'
+const LEGACY_PATH_PROJECT_PREFIX = '/projeto/'
+const LEGACY_HASH_SECTION_PREFIX = '#/secao/'
+const LEGACY_PATH_SECTION_PREFIX = '/secao/'
+
+const NAVIGATE_EVENT = 'app:navigate'
 
 export type AppRoute =
-  | { type: 'project'; id: string }
-  | { type: 'section'; id: string }
+  | { type: 'project'; id: string; slug: string; canonicalPath: string }
+  | { type: 'section'; id: string; canonicalPath: string }
   | null
 
-/** Returns the canonical URL hash used to open a project detail page. */
-export function getProjectHref(id: string): string {
-  return `${HASH_PREFIX}${encodeURIComponent(id)}`
+/** Returns the canonical pathname used to open a project detail page. */
+export function getProjectHref(slugOrId: string): string {
+  const project = getProjectBySlugOrId(slugOrId)
+  const slug = project?.slug ?? slugOrId
+  return `${CANONICAL_PROJECT_PREFIX}${encodeURIComponent(slug)}`
 }
 
-/** Returns the canonical URL hash used to open a section's full listing page. */
+/** Returns the canonical pathname used to open a section's full listing page. */
 export function getSectionHref(id: string): string {
-  return `${SECTION_HASH_PREFIX}${encodeURIComponent(id)}`
+  return `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(id)}`
 }
 
-function extractId(value: string, prefix: string): string | null {
+function extractSegment(value: string, prefix: string): string | null {
   if (!value.startsWith(prefix)) return null
-  const id = decodeURIComponent(value.slice(prefix.length)).replace(/\/+$/, '')
-  return id || null
+  const raw = decodeURIComponent(value.slice(prefix.length)).replace(/\/+$/, '')
+  return raw || null
 }
 
-export function parseProjectId(): string | null {
-  const { hash, pathname } = window.location
-  return extractId(hash, HASH_PREFIX) ?? extractId(pathname, PATH_PREFIX)
+function resolveProjectRoute(slugOrId: string): AppRoute {
+  const project = getProjectBySlugOrId(slugOrId)
+  const id = project?.id ?? slugOrId
+  const slug = project?.slug ?? slugOrId
+  return {
+    type: 'project',
+    id,
+    slug,
+    canonicalPath: `${CANONICAL_PROJECT_PREFIX}${encodeURIComponent(slug)}`,
+  }
 }
 
-export function parseSectionId(): string | null {
-  const { hash, pathname } = window.location
-  return extractId(hash, SECTION_HASH_PREFIX) ?? extractId(pathname, SECTION_PATH_PREFIX)
+function resolveSectionRoute(id: string): AppRoute {
+  return {
+    type: 'section',
+    id,
+    canonicalPath: `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(id)}`,
+  }
 }
 
-function getRouteSnapshotKey(): string {
-  const projectId = parseProjectId()
-  if (projectId) return `project:${projectId}`
-  const sectionId = parseSectionId()
-  if (sectionId) return `section:${sectionId}`
-  return ''
+export function parseAppRoute(pathname?: string, hash?: string): AppRoute {
+  const currentPath = pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
+  const currentHash = hash ?? (typeof window !== 'undefined' ? window.location.hash : '')
+
+  const projectSlugOrId =
+    extractSegment(currentPath, CANONICAL_PROJECT_PREFIX) ??
+    extractSegment(currentPath, LEGACY_PATH_PROJECT_PREFIX) ??
+    extractSegment(currentHash, LEGACY_HASH_PROJECT_PREFIX)
+
+  if (projectSlugOrId) {
+    return resolveProjectRoute(projectSlugOrId)
+  }
+
+  const sectionId =
+    extractSegment(currentPath, CANONICAL_SECTION_PREFIX) ??
+    extractSegment(currentPath, LEGACY_PATH_SECTION_PREFIX) ??
+    extractSegment(currentHash, LEGACY_HASH_SECTION_PREFIX)
+
+  if (sectionId) {
+    return resolveSectionRoute(sectionId)
+  }
+
+  return null
 }
 
-export function parseAppRoute(): AppRoute {
-  const projectId = parseProjectId()
-  if (projectId) return { type: 'project', id: projectId }
-  const sectionId = parseSectionId()
-  if (sectionId) return { type: 'section', id: sectionId }
+function getRouteSnapshotKey(pathname?: string, hash?: string): string {
+  const route = parseAppRoute(pathname, hash)
+  if (!route) return ''
+  return route.type === 'project' ? `project|${route.id}|${route.slug}` : `section|${route.id}`
+}
+
+function parseSnapshotKey(key: string): AppRoute {
+  if (!key) return null
+  if (key.startsWith('project|')) {
+    const [, id, slug] = key.split('|')
+    return {
+      type: 'project',
+      id,
+      slug,
+      canonicalPath: `${CANONICAL_PROJECT_PREFIX}${encodeURIComponent(slug)}`,
+    }
+  }
+  if (key.startsWith('section|')) {
+    const id = key.slice('section|'.length)
+    return {
+      type: 'section',
+      id,
+      canonicalPath: `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(id)}`,
+    }
+  }
   return null
 }
 
 function subscribe(onStoreChange: () => void) {
   window.addEventListener('hashchange', onStoreChange)
   window.addEventListener('popstate', onStoreChange)
+  window.addEventListener(NAVIGATE_EVENT, onStoreChange)
   return () => {
     window.removeEventListener('hashchange', onStoreChange)
     window.removeEventListener('popstate', onStoreChange)
+    window.removeEventListener(NAVIGATE_EVENT, onStoreChange)
   }
 }
 
+function scrollToAnchor(anchorId: string) {
+  let attempts = 0
+  const tryScroll = () => {
+    const target = document.getElementById(anchorId)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+    if (attempts < 12) {
+      attempts += 1
+      window.setTimeout(tryScroll, 60)
+    }
+  }
+  return window.requestAnimationFrame(tryScroll)
+}
+
+/** Navigates within the SPA using the History API while keeping real pathnames. */
+export function navigate(href: string) {
+  if (typeof window === 'undefined') return
+
+  if (href.startsWith('#')) {
+    const anchorId = href.slice(1)
+    if (anchorId) scrollToAnchor(anchorId)
+    return
+  }
+
+  const targetUrl = new URL(href, window.location.origin)
+  const isSamePath = targetUrl.pathname === window.location.pathname
+
+  if (isSamePath && !targetUrl.hash && targetUrl.pathname === '/') {
+    if (window.location.hash) {
+      window.history.replaceState(null, '', '/')
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+    return
+  }
+
+  if (isSamePath && targetUrl.hash) {
+    const anchorId = targetUrl.hash.slice(1)
+    if (window.location.hash !== targetUrl.hash) {
+      window.history.pushState(null, '', `${targetUrl.pathname}${targetUrl.hash}`)
+    }
+    if (anchorId) scrollToAnchor(anchorId)
+    return
+  }
+
+  window.history.pushState(null, '', `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`)
+  window.dispatchEvent(new Event(NAVIGATE_EVENT))
+}
+
+/** Intercepts plain left-clicks on internal links for SPA navigation while preserving middle/meta clicks. */
+export function handleSpaLinkClick(event: MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+
+  const href = event.currentTarget.getAttribute('href')
+  if (!href || (!href.startsWith('/') && !href.startsWith('#'))) return
+
+  event.preventDefault()
+  navigate(href)
+}
+
 /**
- * Lightweight client-side route state backed by `#/projeto/<id>` and `#/secao/<id>`
- * (with `/projeto/<id>` and `/secao/<id>` fallbacks).
- * Works across static hosts without server rewrite rules and preserves native browser history.
+ * Client-side route state backed by real URLs (`/projetos/<slug>` and `/secoes/<id>`),
+ * with legacy `/projeto/<id>`, `#/projeto/<id>`, `/secao/<id>`, and `#/secao/<id>` support.
  */
-export function useAppRoute(): AppRoute {
-  const routeKey = useSyncExternalStore(subscribe, getRouteSnapshotKey, () => '')
+export function useAppRoute(initialPath?: string): AppRoute {
+  const routeKey = useSyncExternalStore(
+    subscribe,
+    () => getRouteSnapshotKey(),
+    () => getRouteSnapshotKey(initialPath ?? '/', ''),
+  )
+  const activeRoute = parseSnapshotKey(routeKey)
 
   useEffect(() => {
-    if (routeKey) {
+    const currentRoute = parseAppRoute()
+    if (currentRoute && (window.location.pathname !== currentRoute.canonicalPath || window.location.hash.startsWith('#/'))) {
+      window.history.replaceState(null, '', currentRoute.canonicalPath)
+    }
+
+    applyDocumentSeo(resolveSeoForRoute(currentRoute, window.location.pathname))
+
+    if (currentRoute) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       return
     }
@@ -78,29 +216,9 @@ export function useAppRoute(): AppRoute {
     const anchorId = window.location.hash.replace(/^#/, '')
     if (!anchorId || anchorId.startsWith('/')) return
 
-    let attempts = 0
-    const tryScroll = () => {
-      const target = document.getElementById(anchorId)
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' })
-        return
-      }
-      if (attempts < 12) {
-        attempts += 1
-        window.setTimeout(tryScroll, 60)
-      }
-    }
-
-    const frame = window.requestAnimationFrame(tryScroll)
+    const frame = scrollToAnchor(anchorId)
     return () => window.cancelAnimationFrame(frame)
   }, [routeKey])
 
-  if (routeKey.startsWith('project:')) return { type: 'project', id: routeKey.slice('project:'.length) }
-  if (routeKey.startsWith('section:')) return { type: 'section', id: routeKey.slice('section:'.length) }
-  return null
-}
-
-export function useProjectRoute() {
-  const route = useAppRoute()
-  return route?.type === 'project' ? route.id : null
+  return activeRoute
 }

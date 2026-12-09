@@ -1,14 +1,8 @@
-import { useEffect } from 'react'
 import { showcaseSections } from '../../data/content'
-import { ScrollTrigger } from '../../lib/gsap'
 import { ShowcaseSection } from './ShowcaseSection'
 
-/** Lazy-loaded wrapper for below-the-fold showcase sections. */
+/** Wrapper for showcase sections below the profile band. */
 export function ShowcaseGrid() {
-  useEffect(() => {
-    ScrollTrigger.refresh()
-  }, [])
-
   return (
     <>
       {showcaseSections.map((section) => (

@@ -1,0 +1,52 @@
+# Larissa Cristina Benedito (MewMewDevArt)
+
+> Portfólio oficial de Larissa Cristina Benedito, Frontend Software Developer na F1RST (Santander), baseada em São Paulo, Brasil. Especialista em React, Angular, TypeScript, Design Systems, acessibilidade digital (WCAG / ABNT NBR 17225), Core Web Vitals e SEO/AEO técnico.
+
+## Sobre
+
+Frontend Software Developer na F1RST (Santander), construindo interfaces web acessíveis (WCAG), rápidas e escaláveis para o Portal do Desenvolvedor (BaaS) com foco em Design Systems e SEO/AEO técnico.
+
+## Seções
+
+- [Página inicial](https://portfolio-mewmew-v4.vercel.app/): Visão geral, destaques, resumo profissional e vitrine de projetos.
+- [Projetos Web](https://portfolio-mewmew-v4.vercel.app/secoes/web): Produtos digitais, portais e landing pages (9 itens).
+- [Design](https://portfolio-mewmew-v4.vercel.app/secoes/design): Design Systems, interfaces e jogos (1 item).
+- [Sistemas](https://portfolio-mewmew-v4.vercel.app/secoes/sistemas): Linguagem C, Unix, CLI e engenharia de software (1 item).
+- [OSS](https://portfolio-mewmew-v4.vercel.app/secoes/oss): Projetos de código aberto (2 itens).
+
+## Cases e Projetos
+
+### Projetos Web
+
+- [One Beat Min - Sue The Real](https://portfolio-mewmew-v4.vercel.app/projetos/one-beat-min) (Trabalho · Landing Page): Landing page acessível e multilíngue desenvolvida em React para o jogo One Beat Min. — [Live](https://suethereal.com.br/)
+- [Hit It Back - Sue The Real](https://portfolio-mewmew-v4.vercel.app/projetos/hit-it-back) (Trabalho · Landing Page): Landing page desenvolvida em React com foco em acessibilidade e SEO técnico para Hit It Back. — [Live](https://suethereal.com.br/)
+- [Tirar Visto - NoWeb Challenge](https://portfolio-mewmew-v4.vercel.app/projetos/tirar-visto) (Trabalho · Landing Page): Landing page para consultoria de vistos desenvolvida em React 19, TypeScript e Tailwind CSS com arquitetura Atomic Design. — [Live](https://tirar-visto-noweb-challenge.vercel.app/) | [Código](https://github.com/mewmewdevart/NoWebChallenge)
+- [Retrô OS & RPG - Google AI x DEV](https://portfolio-mewmew-v4.vercel.app/projetos/retro-os) (Desafio · 1º Lugar · Portfólio Interativo): Portfólio vencedor do desafio Google AI x DEV combinando sistema retrô e RPG 2D acessível. — [Código](https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026)
+- [Mutirão - Citizen Tech, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/mutirao-citizen-tech) (Desafio · 1º Lugar · Landing Page & Dashboard): O cuidar fica mais leve quando formamos um mutirão — plataforma web colaborativa para organizar rotinas, dividir turnos e registrar o cuidado compartilhado. — [Live](https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/) | [Código](https://github.com/mewmewdevart/CitizenTechFIAPChallenge)
+- [Khipu - VR Code Arena, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/khipu-guaraci) (Desafio · 1º Lugar · Portal Institucional): Portal narrativo e acessível para a cidade submarina de Guaraci com assistente conversacional. — [Código](https://github.com/mewmewdevart)
+- [Aurora - Enterprise Challenge, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/aurora-people-analytics) (Desafio · 1º Lugar · Landing Page): Landing page institucional de People Analytics com recursos de acessibilidade e VLibras. — [Código](https://github.com/mewmewdevart)
+- [CSSDrawings4Fun - CSS Art & Battles](https://portfolio-mewmew-v4.vercel.app/projetos/css-drawings-4-fun) (Estudo · Showcase Web): Galeria web interativa de ilustrações em CSS puro e desafios do CSSBattle desenvolvidos na prática. — [Live](https://mewmewdevart.github.io/CSSDrawings4Fun/) | [Código](https://github.com/mewmewdevart/CSSDrawings4Fun)
+- [DoubleVision - Web Minigame](https://portfolio-mewmew-v4.vercel.app/projetos/double-vision-game) (Estudo · Minigame Web): Jogo web de reflexo e memória visual em HTML5, CSS3 e JavaScript puro para encontrar o par correspondente entre dois olhos. — [Live](https://mewmewdevart.github.io/DoubleVisionGame/) | [Código](https://github.com/mewmewdevart/DoubleVisionGame)
+
+### Design
+
+- [Mutirão - Citizen Tech, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/mutirao-design-system) (Desafio · Design System): Sistema de design acessível, multi-tema e responsivo criado para unificar as 14 interfaces do projeto Mutirão. — [Live](https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/) | [Código](https://github.com/mewmewdevart/CitizenTechFIAPChallenge)
+
+### Sistemas
+
+- [42Projects - Common Core (42 São Paulo)](https://portfolio-mewmew-v4.vercel.app/projetos/42-projects) (Estudo · C & Sistemas Unix): Repositório consolidado reunindo os projetos de Engenharia de Software e sistemas em C, Unix e Shell desenvolvidos no Common Core da 42 São Paulo. — [Código](https://github.com/mewmewdevart/42Projects)
+
+### OSS
+
+- [42CSSTober - GitHub](https://portfolio-mewmew-v4.vercel.app/projetos/42csstober) (Estudo · Open Source): Desafio anual de 42 ilustrações em CSS puro criado para a comunidade da 42 e desenvolvedores front-end. — [Live](https://mewmewdevart.github.io/42CSSTober/) | [Código](https://github.com/mewmewdevart/42CSSTober)
+- [CSSDesafios: 00_Gatinho - GitHub](https://portfolio-mewmew-v4.vercel.app/projetos/dojo-css-gatinho) (Estudo · Dojo 42sp): Dojo oficial elaborado para a 42 São Paulo ensinando a desenhar um gatinho flat geométrico apenas com HTML e CSS. — [Código](https://github.com/42sp/dojos/tree/main/CSSDesafios/00_Gatinho)
+
+## Contato e Perfis
+
+- E-mail: mewmewdevart@gmail.com
+- Site: https://portfolio-mewmew-v4.vercel.app/
+- Sitemap: https://portfolio-mewmew-v4.vercel.app/sitemap.xml
+- GitHub: https://github.com/mewmewdevart
+- LinkedIn: https://www.linkedin.com/in/mewmewdevart/
+- CodePen: https://codepen.io/mewmewdevart
+- Behance: https://www.behance.net/mewmewdevart

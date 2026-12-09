@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mewmewdevart.github.io/sitemap.xml
+Sitemap: https://portfolio-mewmew-v4.vercel.app/sitemap.xml

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { getSectionHref } from '../../hooks/useProjectRoute'
+import { prioritizeShowcaseItems } from '../../data/content'
+import { getSectionHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import type { SectionTone, ShowcaseItem, TitleEffect } from '../../types'
 import { ButtonLink } from '../ui/ButtonLink'
@@ -8,11 +9,6 @@ import { SectionTitle } from '../ui/SectionTitle'
 import { ShowcaseCard } from '../ui/ShowcaseCard'
 
 const MAX_HOME_CARDS = 6
-
-const prioritizeWork = (items: ShowcaseItem[]): ShowcaseItem[] => [
-  ...items.filter((item) => item.tipo === 'Trabalho'),
-  ...items.filter((item) => item.tipo !== 'Trabalho'),
-]
 
 interface ShowcaseSectionProps {
   id: string
@@ -23,12 +19,12 @@ interface ShowcaseSectionProps {
   items: ShowcaseItem[]
 }
 
-/** Shared grid section with animated header, up to 6 cards (work prioritized first), and a "Ver mais" button when more exist. */
+/** Shared grid section with up to 6 cards (client work & award-winning cases first) and a "Ver mais" button. */
 export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: ShowcaseSectionProps) {
   const scope = useRef<HTMLElement>(null)
   useScrollReveal(scope)
   const titleId = `${id}-title`
-  const visibleItems = prioritizeWork(items).slice(0, MAX_HOME_CARDS)
+  const visibleItems = prioritizeShowcaseItems(items).slice(0, MAX_HOME_CARDS)
   const hasMore = items.length > MAX_HOME_CARDS
 
   return (
@@ -46,6 +42,7 @@ export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: Sh
                 image={item.image}
                 imageLabel={item.imageLabel ?? item.title}
                 badge={item.tipo}
+                awardBadge={item.awardBadge}
                 skills={item.skills}
               />
             </li>
@@ -54,7 +51,7 @@ export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: Sh
 
         {hasMore && (
           <div data-reveal className="mt-10 flex justify-center sm:mt-12">
-            <ButtonLink href={getSectionHref(id)} size="md" aria-label={`Ver mais projetos de ${title}`}>
+            <ButtonLink href={getSectionHref(id)} onClick={handleSpaLinkClick} size="md" aria-label={`Ver mais projetos de ${title}`}>
               Ver mais
             </ButtonLink>
           </div>

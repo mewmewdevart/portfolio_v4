@@ -1,5 +1,5 @@
-import { useRef, useSyncExternalStore } from 'react'
-import { gsap, motionQueries, useGSAP } from '../../lib/gsap'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { prefersReducedMotion } from '../../lib/motion'
 import { MiniTile } from './MiniTile'
 
 type TileSpan = 1 | 2
@@ -30,7 +30,7 @@ interface TileFieldProps {
   side: 'left' | 'right'
   /** Number of 3-column rows to render (defaults to 6 for hero/about, 3 for footer) */
   rows?: number
-  /** Minimum viewport width (px) at which this decorative field is shown; skips DOM/GSAP below it */
+  /** Minimum viewport width (px) at which this decorative field is shown; skips DOM below it */
   minWidth?: number
   /** Starting variant offset so left, right, and footer fields show different animations */
   variantOffset?: number
@@ -53,7 +53,7 @@ function useMinWidth(minWidth?: number) {
 
 /**
  * 3-column grid of decorative motion tiles flanking a central column.
- * Tiles reveal with a scroll-triggered stagger and loop lightweight CSS/SVG animations.
+ * Tiles stay visible by default and play a subtle scale pop when entering the viewport.
  */
 export function TileField({ side, rows = 6, minWidth, variantOffset = 0, className = '' }: TileFieldProps) {
   const isVisible = useMinWidth(minWidth)
@@ -65,29 +65,42 @@ export function TileField({ side, rows = 6, minWidth, variantOffset = 0, classNa
 function TileFieldGrid({ side, rows, variantOffset, className }: Required<Pick<TileFieldProps, 'side' | 'rows' | 'variantOffset' | 'className'>>) {
   const scope = useRef<HTMLDivElement>(null)
 
-  useGSAP(
-    () => {
-      if (!scope.current) return
-      const tiles = gsap.utils.toArray<HTMLElement>('[data-tile]', scope.current)
-      if (tiles.length === 0) return
+  useEffect(() => {
+    const root = scope.current
+    if (!root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return
 
-      const mm = gsap.matchMedia()
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('[data-tile]'))
+    if (tiles.length === 0) return
 
-      mm.add(motionQueries.allowMotion, () => {
-        gsap.from(tiles, {
-          scale: 0.6,
-          autoAlpha: 0,
-          duration: 0.6,
-          ease: 'back.out(1.7)',
-          stagger: { each: 0.03, from: side === 'left' ? 'end' : 'start' },
-          scrollTrigger: { trigger: scope.current, start: 'top 90%', once: true },
+    const ordered = side === 'left' ? [...tiles].reverse() : tiles
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+
+        ordered.forEach((tile, index) => {
+          if (typeof tile.animate === 'function') {
+            tile.animate(
+              [
+                { transform: 'scale(0.88)', opacity: 0.6 },
+                { transform: 'scale(1)', opacity: 1 },
+              ],
+              {
+                duration: 560,
+                delay: index * 24,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                fill: 'backwards',
+              },
+            )
+          }
         })
-      })
+      },
+      { rootMargin: '0px 0px -20px 0px', threshold: 0.05 },
+    )
 
-      return () => mm.revert()
-    },
-    { scope },
-  )
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [side])
 
   const pattern = ROW_PATTERNS[side]
   const tiles = Array.from({ length: rows }, (_, rowIndex) => pattern[rowIndex % pattern.length])

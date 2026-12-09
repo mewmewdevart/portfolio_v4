@@ -1,6 +1,6 @@
 export interface NavItem {
   label: string
-  href: `#${string}`
+  href: `/#${string}`
 }
 
 export interface SkillGroup {
@@ -32,7 +32,7 @@ export type TitleEffect = 'roll' | 'wipe' | 'drop'
 
 export type ProjectCategory = 'web' | 'design' | 'sistemas' | 'oss' | 'blog'
 
-export type ProjectKind = 'Trabalho' | 'Estudo'
+export type ProjectKind = 'Trabalho' | 'Desafio' | 'Estudo'
 
 export type MoodboardSpan = 'full' | 'large' | 'wide' | 'medium' | 'compact'
 
@@ -46,7 +46,10 @@ export interface ProjectJsonEntry {
   id: string
   categoria: ProjectCategory
   tipo: ProjectKind
+  destaque?: boolean
+  selo?: string
   formato?: string
+  slug?: string
   banner: string
   bannerAlt: string
   bannerTablet?: string
@@ -69,8 +72,11 @@ export type ProjectsJson = Record<ProjectCategory, ProjectJsonEntry[]>
 
 export interface ShowcaseItem {
   id: string
+  slug: string
   categoria: ProjectCategory
   tipo: ProjectKind
+  featured?: boolean
+  awardBadge?: string
   format?: string
   title: string
   subtitle: string

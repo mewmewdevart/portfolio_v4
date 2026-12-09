@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { gsap, motionQueries, useGSAP } from '../../lib/gsap'
+import { prefersReducedMotion } from '../../lib/motion'
 
 type StampVariant = 'stars' | 'dots'
 
@@ -28,20 +28,20 @@ const STAMP_VARIANTS: readonly StampVariant[] = ['stars', 'dots']
 const PARTICLE_PRESETS: Record<StampVariant, readonly ParticleSpec[]> = {
   stars: [
     { dx: -46, dy: -36, size: 16, delay: 0, spin: 75, accent: 'primary' },
-    { dx: 44, dy: -40, size: 13, delay: 0.03, spin: -65, accent: 'soft' },
-    { dx: -56, dy: 10, size: 11, delay: 0.05, spin: 90, accent: 'soft' },
-    { dx: 54, dy: 8, size: 15, delay: 0.02, spin: -80, accent: 'primary' },
-    { dx: -26, dy: 46, size: 12, delay: 0.04, spin: 60, accent: 'primary' },
-    { dx: 30, dy: 44, size: 14, delay: 0.06, spin: -70, accent: 'soft' },
+    { dx: 44, dy: -40, size: 13, delay: 30, spin: -65, accent: 'soft' },
+    { dx: -56, dy: 10, size: 11, delay: 50, spin: 90, accent: 'soft' },
+    { dx: 54, dy: 8, size: 15, delay: 20, spin: -80, accent: 'primary' },
+    { dx: -26, dy: 46, size: 12, delay: 40, spin: 60, accent: 'primary' },
+    { dx: 30, dy: 44, size: 14, delay: 60, spin: -70, accent: 'soft' },
   ],
   dots: [
     { dx: -44, dy: -38, size: 10, delay: 0, spin: 0, accent: 'primary' },
-    { dx: 42, dy: -42, size: 8, delay: 0.02, spin: 0, accent: 'soft' },
-    { dx: 0, dy: -54, size: 9, delay: 0.04, spin: 0, accent: 'primary', hollow: true },
-    { dx: -54, dy: 12, size: 9, delay: 0.03, spin: 0, accent: 'soft' },
-    { dx: 54, dy: 14, size: 11, delay: 0.01, spin: 0, accent: 'primary' },
-    { dx: -30, dy: 46, size: 8, delay: 0.05, spin: 0, accent: 'primary', hollow: true },
-    { dx: 32, dy: 44, size: 10, delay: 0.04, spin: 0, accent: 'soft' },
+    { dx: 42, dy: -42, size: 8, delay: 20, spin: 0, accent: 'soft' },
+    { dx: 0, dy: -54, size: 9, delay: 40, spin: 0, accent: 'primary', hollow: true },
+    { dx: -54, dy: 12, size: 9, delay: 30, spin: 0, accent: 'soft' },
+    { dx: 54, dy: 14, size: 11, delay: 10, spin: 0, accent: 'primary' },
+    { dx: -30, dy: 46, size: 8, delay: 50, spin: 0, accent: 'primary', hollow: true },
+    { dx: 32, dy: 44, size: 10, delay: 40, spin: 0, accent: 'soft' },
   ],
 }
 
@@ -62,69 +62,63 @@ function StampMark({ stamp, onDone }: { stamp: Stamp; onDone: (id: number) => vo
   const scope = useRef<HTMLDivElement>(null)
   const particles = PARTICLE_PRESETS[stamp.variant]
 
-  useGSAP(
-    () => {
-      const timeline = gsap.timeline({ onComplete: () => onDone(stamp.id) })
+  useEffect(() => {
+    const root = scope.current
+    if (!root) return
 
-      if (stamp.variant === 'stars') {
-        timeline
-          .fromTo(
-            '[data-stamp-logo]',
-            { scale: 2.1, y: -14, autoAlpha: 0, rotation: stamp.rotation - 10 },
-            { scale: 0.9, y: 0, autoAlpha: 0.92, rotation: stamp.rotation, duration: 0.14, ease: 'power3.in' },
-          )
-          .to('[data-stamp-logo]', { scale: 1, duration: 0.24, ease: 'back.out(2.6)' })
-      } else {
-        timeline
-          .fromTo(
-            '[data-stamp-logo]',
-            { scaleX: 1.5, scaleY: 0.65, y: -10, autoAlpha: 0, rotation: stamp.rotation + 8 },
-            { scaleX: 0.9, scaleY: 1.12, y: 0, autoAlpha: 0.92, rotation: stamp.rotation, duration: 0.15, ease: 'power2.out' },
-          )
-          .to('[data-stamp-logo]', { scaleX: 1, scaleY: 1, duration: 0.32, ease: 'elastic.out(1, 0.5)' })
-          .fromTo(
-            '[data-stamp-ring]',
-            { scale: 0.45, autoAlpha: 0.75 },
-            { scale: 1.9, autoAlpha: 0, duration: 0.5, ease: 'power2.out' },
-            0.08,
-          )
-      }
+    const logo = root.querySelector<HTMLElement>('[data-stamp-logo]')
+    const ring = root.querySelector<HTMLElement>('[data-stamp-ring]')
+    const particleNodes = Array.from(root.querySelectorAll<HTMLElement>('[data-stamp-particle]'))
 
-      gsap.utils.toArray<HTMLElement>('[data-stamp-particle]').forEach((particle, index) => {
-        const spec = particles[index]
-        timeline
-          .fromTo(
-            particle,
-            { x: 0, y: 0, scale: 0, autoAlpha: 0, rotation: 0 },
-            {
-              x: spec.dx,
-              y: spec.dy,
-              scale: 1.1,
-              autoAlpha: 1,
-              rotation: spec.spin,
-              duration: 0.45,
-              ease: 'power3.out',
-            },
-            0.08 + spec.delay,
-          )
-          .to(
-            particle,
-            {
-              x: spec.dx * 1.18,
-              y: spec.dy * 1.18,
-              scale: 0.4,
-              autoAlpha: 0,
-              duration: 0.35,
-              ease: 'power2.in',
-            },
-            0.42 + spec.delay,
-          )
-      })
+    if (!logo || typeof logo.animate !== 'function') {
+      const timer = window.setTimeout(() => onDone(stamp.id), 2500)
+      return () => window.clearTimeout(timer)
+    }
 
-      timeline.to('[data-stamp-logo]', { autoAlpha: 0, scale: 0.92, duration: 0.5, delay: 2.3, ease: 'power2.out' })
-    },
-    { scope },
-  )
+    const logoAnim = logo.animate(
+      stamp.variant === 'stars'
+        ? [
+            { transform: `translateY(-14px) scale(2.1) rotate(${stamp.rotation - 10}deg)`, opacity: 0, offset: 0 },
+            { transform: `translateY(0) scale(0.92) rotate(${stamp.rotation}deg)`, opacity: 0.92, offset: 0.06 },
+            { transform: `translateY(0) scale(1) rotate(${stamp.rotation}deg)`, opacity: 0.92, offset: 0.16 },
+            { transform: `translateY(0) scale(1) rotate(${stamp.rotation}deg)`, opacity: 0.92, offset: 0.84 },
+            { transform: `translateY(0) scale(0.92) rotate(${stamp.rotation}deg)`, opacity: 0, offset: 1 },
+          ]
+        : [
+            { transform: `translateY(-10px) scaleX(1.45) scaleY(0.68) rotate(${stamp.rotation + 8}deg)`, opacity: 0, offset: 0 },
+            { transform: `translateY(0) scaleX(0.92) scaleY(1.1) rotate(${stamp.rotation}deg)`, opacity: 0.92, offset: 0.07 },
+            { transform: `translateY(0) scale(1) rotate(${stamp.rotation}deg)`, opacity: 0.92, offset: 0.2 },
+            { transform: `translateY(0) scale(1) rotate(${stamp.rotation}deg)`, opacity: 0.92, offset: 0.84 },
+            { transform: `translateY(0) scale(0.92) rotate(${stamp.rotation}deg)`, opacity: 0, offset: 1 },
+          ],
+      { duration: 3000, easing: 'ease-out', fill: 'forwards' },
+    )
+
+    ring?.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(0.45)', opacity: 0.75 },
+        { transform: 'translate(-50%, -50%) scale(1.9)', opacity: 0 },
+      ],
+      { duration: 500, delay: 80, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+    )
+
+    particleNodes.forEach((node, index) => {
+      const spec = particles[index]
+      node.animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(0) rotate(0deg)', opacity: 0, offset: 0 },
+          { transform: `translate(calc(-50% + ${spec.dx}px), calc(-50% + ${spec.dy}px)) scale(1.1) rotate(${spec.spin}deg)`, opacity: 1, offset: 0.55 },
+          { transform: `translate(calc(-50% + ${spec.dx * 1.18}px), calc(-50% + ${spec.dy * 1.18}px)) scale(0.4) rotate(${spec.spin}deg)`, opacity: 0, offset: 1 },
+        ],
+        { duration: 750, delay: 80 + spec.delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+      )
+    })
+
+    logoAnim.onfinish = () => onDone(stamp.id)
+    return () => {
+      logoAnim.cancel()
+    }
+  }, [onDone, particles, stamp])
 
   return (
     <div ref={scope} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: stamp.x, top: stamp.y }}>
@@ -177,7 +171,7 @@ export function ClickStamp() {
 
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
-      if (event.detail === 0 || window.matchMedia(motionQueries.reduceMotion).matches) return
+      if (event.detail === 0 || prefersReducedMotion()) return
       const target = event.target as HTMLElement | null
       if (!target || target.closest(INTERACTIVE_SELECTOR)) return
 

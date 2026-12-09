@@ -1,15 +1,19 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { getProjectById } from '../../data/content'
 import { navItems } from '../../data/site'
-import { useAppRoute } from '../../hooks/useProjectRoute'
+import { handleSpaLinkClick, useAppRoute } from '../../hooks/useProjectRoute'
 import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
 import { Logo } from './Logo'
 
-export function Header() {
+interface HeaderProps {
+  initialPath?: string
+}
+
+export function Header({ initialPath }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrollSection, setScrollSection] = useState<string>('')
-  const activeRoute = useAppRoute()
+  const activeRoute = useAppRoute(initialPath)
 
   useEffect(() => {
     if (!isMenuOpen) return
@@ -37,7 +41,7 @@ export function Header() {
     let attempts = 0
 
     const bindObserver = () => {
-      const sectionIds = navItems.map((item) => item.href.replace('#', ''))
+      const sectionIds = navItems.map((item) => item.href.replace(/^\/?#/, ''))
       const sections = sectionIds
         .map((id) => document.getElementById(id))
         .filter((el): el is HTMLElement => el !== null)
@@ -91,9 +95,13 @@ export function Header() {
 
   const closeMenu = () => setIsMenuOpen(false)
 
+  const handleNavClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    closeMenu()
+    handleSpaLinkClick(event)
+  }
+
   const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMenu()
-    if (!window.location.hash.startsWith('#/')) return
     const footer = document.getElementById('contato')
     if (footer) {
       event.preventDefault()
@@ -105,18 +113,20 @@ export function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-panel via-panel/90 to-panel/0 backdrop-blur-[2px]">
         <Container width="narrow" className="relative flex h-[62px] items-center justify-between">
-          <a href="#inicio" aria-label="Ir para o início" onClick={closeMenu} className="rounded-md px-1">
+          <a href="/" aria-label="Ir para o início" onClick={handleNavClick} className="rounded-md px-1">
             <Logo />
           </a>
 
           <nav aria-label="Navegação principal" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
             <ul className="flex items-center gap-10">
               {navItems.map((item) => {
-                const isActive = activeSection === item.href
+                const sectionAnchor = `#${item.href.replace(/^\/?#/, '')}`
+                const isActive = activeSection === sectionAnchor
                 return (
                   <li key={item.href}>
                     <a
                       href={item.href}
+                      onClick={handleNavClick}
                       aria-current={isActive ? 'location' : undefined}
                       className={`relative text-xs font-medium tracking-[0.18em] text-ink uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${
                         isActive
@@ -165,7 +175,7 @@ export function Header() {
             <li key={item.href}>
               <a
                 href={item.href}
-                onClick={item.href === '#contato' ? handleContactClick : closeMenu}
+                onClick={item.href === '#contato' ? handleContactClick : handleNavClick}
                 className="block rounded-full px-8 py-3 text-base font-medium tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page"
               >
                 {item.label}

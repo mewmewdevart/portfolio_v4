@@ -5,9 +5,9 @@ import { faLayerGroup } from '@fortawesome/free-solid-svg-icons/faLayerGroup'
 import { faPalette } from '@fortawesome/free-solid-svg-icons/faPalette'
 import { faPenNib } from '@fortawesome/free-solid-svg-icons/faPenNib'
 import { faTerminal } from '@fortawesome/free-solid-svg-icons/faTerminal'
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { mascotMessages, siteConfig } from '../../data/site'
-import { gsap, motionQueries, ScrollTrigger, useGSAP } from '../../lib/gsap'
+import { prefersReducedMotion, useIsomorphicLayoutEffect } from '../../lib/motion'
 
 function useIsTouchDevice() {
   return useSyncExternalStore(
@@ -31,11 +31,9 @@ interface BurstIconSpec {
 }
 
 const BURST_ICONS: readonly BurstIconSpec[] = [
-  // 3 itens à esquerda: Programação
   { id: 'code', icon: faCode, left: '20%', top: '26%', spin: 90, tilt: -14 },
   { id: 'terminal', icon: faTerminal, left: '13%', top: '50%', spin: 90, tilt: 10 },
   { id: 'laptop-code', icon: faLaptopCode, left: '22%', top: '74%', spin: 90, tilt: -10 },
-  // 3 itens à direita: Design
   { id: 'pen-nib', icon: faPenNib, left: '80%', top: '26%', spin: -90, tilt: 14 },
   { id: 'palette', icon: faPalette, left: '87%', top: '50%', spin: -90, tilt: -10 },
   { id: 'layer-group', icon: faLayerGroup, left: '78%', top: '74%', spin: -90, tilt: 11 },
@@ -44,140 +42,221 @@ const BURST_ICONS: readonly BurstIconSpec[] = [
 export function HeroSection() {
   const scope = useRef<HTMLElement>(null)
   const [messageIndex, setMessageIndex] = useState(0)
+  const [isSparkling, setIsSparkling] = useState(false)
+  const sparkleTimerRef = useRef<number | undefined>(undefined)
   const isTouch = useIsTouchDevice()
 
-  const { contextSafe } = useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
+  useIsomorphicLayoutEffect(() => {
+    const root = scope.current
+    if (!root || prefersReducedMotion()) return
 
-      mm.add(motionQueries.allowMotion, () => {
-        const cardEl = scope.current?.querySelector<HTMLElement>('[data-hero-card]')
-        const burstEls = gsap.utils.toArray<HTMLElement>('[data-burst-item]')
-        const floatEls = gsap.utils.toArray<HTMLElement>('[data-burst-float]')
+    const cardEl = root.querySelector<HTMLElement>('[data-hero-card]')
+    const logoEl = root.querySelector<HTMLElement>('[data-hero-logo]')
+    const dotEl = root.querySelector<HTMLElement>('[data-hero-dot]')
+    const mascotEl = root.querySelector<HTMLElement>('[data-mascot]')
+    const bubbleEl = root.querySelector<HTMLElement>('[data-bubble]')
+    const hintEl = root.querySelector<HTMLElement>('[data-mascot-hint]')
+    const burstEls = Array.from(root.querySelectorAll<HTMLElement>('[data-burst-item]'))
+    const floatEls = Array.from(root.querySelectorAll<HTMLElement>('[data-burst-float]'))
 
-        const centerX = (cardEl?.clientWidth ?? 740) * 0.5
-        const centerY = (cardEl?.clientHeight ?? 340) * 0.46
+    if (!cardEl || typeof cardEl.animate !== 'function') return
 
-        const origins = burstEls.map((el, index) => ({
-          dx: centerX - el.offsetLeft,
-          dy: centerY - el.offsetTop,
-          spin: BURST_ICONS[index]?.spin ?? 0,
-        }))
+    const animations: Animation[] = []
+    const centerX = cardEl.clientWidth * 0.5
+    const centerY = cardEl.clientHeight * 0.46
 
-        burstEls.forEach((el, index) => {
-          const origin = origins[index]
-          gsap.set(el, { x: origin.dx, y: origin.dy, scale: 0, rotation: origin.spin, autoAlpha: 0 })
-        })
+    animations.push(
+      cardEl.animate(
+        [{ transform: 'scale(0.96)' }, { transform: 'scale(1)' }],
+        { duration: 400, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' },
+      ),
+    )
 
-        const timeline = gsap
-          .timeline({ delay: 0.45 })
-          .from('[data-hero-card]', { scale: 0.96, autoAlpha: 0, duration: 0.4, ease: 'power2.out' })
+    burstEls.forEach((el, index) => {
+      const dx = centerX - el.offsetLeft
+      const dy = centerY - el.offsetTop
+      const spin = BURST_ICONS[index]?.spin ?? 0
 
-        if (burstEls.length > 0) {
-          timeline
-            .to(burstEls, {
-              x: 0,
-              y: 0,
-              scale: 1,
-              rotation: 0,
-              autoAlpha: 1,
-              duration: 0.5,
-              ease: 'back.out(1.7)',
-              stagger: 0.035,
-            })
-            .fromTo(
-              floatEls,
-              { y: -5, rotation: -3 },
-              { y: 5, rotation: 3, duration: 0.35, ease: 'sine.inOut', repeat: 1, yoyo: true, stagger: { each: 0.03, from: 'random' } },
-              '-=0.15',
-            )
-            .to(
-              burstEls,
-              {
-                x: (index: number) => origins[index].dx,
-                y: (index: number) => origins[index].dy,
-                scale: 0,
-                rotation: (index: number) => origins[index].spin,
-                autoAlpha: 0,
-                duration: 0.35,
-                ease: 'power3.in',
-                stagger: 0.025,
-              },
-              '+=0.08',
-            )
-        }
-
-        timeline
-          .from('[data-hero-logo]', { clipPath: 'inset(0 100% 0 0)', duration: 0.95, ease: 'power2.inOut' }, '-=0.1')
-          .from('[data-hero-dot]', { scale: 0, duration: 0.35, ease: 'back.out(3)' })
-          .from('[data-mascot]', { yPercent: 130, autoAlpha: 0, scaleX: 1.2, scaleY: 0.9, duration: 0.55, ease: 'back.out(2)' }, '-=0.45')
-          .from('[data-bubble]', { scale: 0.4, x: 18, y: 10, autoAlpha: 0, transformOrigin: 'right bottom', duration: 0.4, ease: 'back.out(2.2)' })
-          .from('[data-mascot-hint]', { autoAlpha: 0, y: 4, duration: 0.3 }, '-=0.2')
-
-        const breathing = gsap.to('[data-mascot-body]', {
-          scaleX: 1.05,
-          scaleY: 1.02,
-          transformOrigin: 'bottom center',
-          duration: 1.2,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-        })
-
-        const blink = gsap
-          .timeline({ repeat: -1, repeatDelay: 3.4, delay: 2 })
-          .set('[data-cat-eyes="open"]', { autoAlpha: 0 })
-          .set('[data-cat-eyes="blink"]', { autoAlpha: 1 })
-          .to({}, { duration: 0.12 })
-          .set('[data-cat-eyes="blink"]', { autoAlpha: 0 })
-          .set('[data-cat-eyes="open"]', { autoAlpha: 1 })
-
-        ScrollTrigger.create({
-          trigger: '[data-hero-card]',
-          start: 'top bottom',
-          end: 'bottom top',
-          onEnter: () => {
-            breathing.play()
-            blink.play()
+      // 1. Burst outward with back.out(1.7) overshoot
+      animations.push(
+        el.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(0) rotate(${spin}deg)`, opacity: 0 },
+            { transform: 'translate(0px, 0px) scale(1) rotate(0deg)', opacity: 1 },
+          ],
+          {
+            duration: 500,
+            delay: 80 + index * 35,
+            easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+            fill: 'both',
           },
-          onEnterBack: () => {
-            breathing.play()
-            blink.play()
-          },
-          onLeave: () => {
-            breathing.pause()
-            blink.pause()
-          },
-          onLeaveBack: () => {
-            breathing.pause()
-            blink.pause()
-          },
-        })
-      })
+        ),
+      )
 
-      return () => mm.revert()
-    },
-    { scope },
-  )
+      // 2. Pull smoothly back into center with power3.in acceleration
+      animations.push(
+        el.animate(
+          [
+            { transform: 'translate(0px, 0px) scale(1) rotate(0deg)', opacity: 1 },
+            { transform: `translate(${dx}px, ${dy}px) scale(0) rotate(${spin}deg)`, opacity: 0 },
+          ],
+          {
+            duration: 350,
+            delay: 1020 + index * 25,
+            easing: 'cubic-bezier(0.55, 0.055, 0.675, 0.19)',
+            fill: 'forwards',
+          },
+        ),
+      )
+    })
 
-  const handleMascotClick = contextSafe(() => {
+    // Gentle mid-air hover wiggle overlapping burstOut -> burstIn
+    floatEls.forEach((el, index) => {
+      animations.push(
+        el.animate(
+          [
+            { transform: 'translateY(0px) rotate(0deg)', easing: 'ease-in-out' },
+            { transform: 'translateY(-5px) rotate(-3deg)', easing: 'ease-in-out' },
+            { transform: 'translateY(5px) rotate(3deg)', easing: 'ease-in-out' },
+            { transform: 'translateY(0px) rotate(0deg)' },
+          ],
+          {
+            duration: 640,
+            delay: 420 + index * 30,
+          },
+        ),
+      )
+    })
+
+    if (logoEl) {
+      animations.push(
+        logoEl.animate(
+          [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }],
+          {
+            duration: 950,
+            delay: 1180,
+            easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)',
+            fill: 'backwards',
+          },
+        ),
+      )
+    }
+
+    if (dotEl) {
+      animations.push(
+        dotEl.animate(
+          [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
+          {
+            duration: 350,
+            delay: 2050,
+            easing: 'cubic-bezier(0.34, 1.9, 0.64, 1)',
+            fill: 'backwards',
+          },
+        ),
+      )
+    }
+
+    if (mascotEl) {
+      animations.push(
+        mascotEl.animate(
+          [
+            { transform: 'translateY(130%) scaleX(1.2) scaleY(0.9)', opacity: 0 },
+            { transform: 'translateY(0%) scaleX(1) scaleY(1)', opacity: 1 },
+          ],
+          {
+            duration: 550,
+            delay: 1850,
+            easing: 'cubic-bezier(0.34, 1.65, 0.64, 1)',
+            fill: 'backwards',
+          },
+        ),
+      )
+    }
+
+    if (bubbleEl) {
+      animations.push(
+        bubbleEl.animate(
+          [
+            { transform: 'translate(18px, 10px) scale(0.4)', opacity: 0 },
+            { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+          ],
+          {
+            duration: 400,
+            delay: 2300,
+            easing: 'cubic-bezier(0.34, 1.72, 0.64, 1)',
+            fill: 'backwards',
+          },
+        ),
+      )
+    }
+
+    if (hintEl) {
+      animations.push(
+        hintEl.animate(
+          [
+            { transform: 'translateY(4px)', opacity: 0 },
+            { transform: 'translateY(0px)', opacity: 1 },
+          ],
+          {
+            duration: 300,
+            delay: 2500,
+            easing: 'ease-out',
+            fill: 'backwards',
+          },
+        ),
+      )
+    }
+
+    return () => {
+      animations.forEach((anim) => anim.cancel())
+    }
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (sparkleTimerRef.current) window.clearTimeout(sparkleTimerRef.current)
+    }
+  }, [])
+
+  const handleMascotClick = () => {
     setMessageIndex((index) => (index + 1) % mascotMessages.length)
-    if (window.matchMedia(motionQueries.reduceMotion).matches) return
+    if (prefersReducedMotion()) return
 
-    gsap
-      .timeline()
-      .set('[data-cat-eyes="open"], [data-cat-eyes="blink"]', { autoAlpha: 0 })
-      .set('[data-cat-eyes="sparkle"]', { autoAlpha: 1 })
-      .to('[data-mascot]', { scaleX: 1.2, scaleY: 0.85, transformOrigin: 'bottom center', duration: 0.12 }, 0)
-      .to('[data-mascot]', { y: -30, scaleX: 0.88, scaleY: 1.14, duration: 0.25, ease: 'power2.out' })
-      .to('[data-mascot]', { y: 0, scaleX: 1, scaleY: 1, duration: 0.6, ease: 'bounce.out' })
-      .set('[data-cat-eyes="sparkle"]', { autoAlpha: 0 }, '-=0.15')
-      .set('[data-cat-eyes="open"]', { autoAlpha: 1 })
-    gsap.fromTo('[data-bubble]', { scale: 0.82, x: 8, y: 4 }, { scale: 1, x: 0, y: 0, transformOrigin: 'right bottom', duration: 0.45, ease: 'back.out(3)' })
-  })
+    setIsSparkling(true)
+    if (sparkleTimerRef.current) window.clearTimeout(sparkleTimerRef.current)
+    sparkleTimerRef.current = window.setTimeout(() => setIsSparkling(false), 750)
+
+    const root = scope.current
+    const mascotEl = root?.querySelector<HTMLElement>('[data-mascot]')
+    const bubbleEl = root?.querySelector<HTMLElement>('[data-bubble]')
+
+    if (mascotEl && typeof mascotEl.animate === 'function') {
+      mascotEl.animate(
+        [
+          { transform: 'translateY(0) scaleX(1) scaleY(1)', offset: 0, easing: 'ease-out' },
+          { transform: 'translateY(0) scaleX(1.14) scaleY(0.88)', offset: 0.14, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+          { transform: 'translateY(-24px) scaleX(0.92) scaleY(1.08)', offset: 0.44, easing: 'cubic-bezier(0.45, 0, 0.85, 0.5)' },
+          { transform: 'translateY(0) scaleX(1.04) scaleY(0.96)', offset: 0.74, easing: 'ease-out' },
+          { transform: 'translateY(-4px) scaleX(0.99) scaleY(1.01)', offset: 0.88, easing: 'ease-in-out' },
+          { transform: 'translateY(0) scaleX(1) scaleY(1)', offset: 1 },
+        ],
+        { duration: 760 },
+      )
+    }
+
+    if (bubbleEl && typeof bubbleEl.animate === 'function') {
+      bubbleEl.animate(
+        [
+          { transform: 'scale(0.82) translate(8px, 4px)' },
+          { transform: 'scale(1) translate(0, 0)' },
+        ],
+        { duration: 450, easing: 'cubic-bezier(0.34, 1.9, 0.64, 1)' },
+      )
+    }
+  }
 
   return (
-    <section ref={scope} id="inicio" aria-labelledby="hero-title">
+    <section ref={scope} id="inicio" aria-label="Apresentação visual">
       <div data-hero-card className="relative mx-auto grid h-[250px] max-w-[740px] place-items-center overflow-hidden rounded-card bg-page sm:h-[300px] xl:h-[325px]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {BURST_ICONS.map(({ id, icon, left, top, tilt }) => {
@@ -200,21 +279,18 @@ export function HeroSection() {
           })}
         </div>
 
-        <h1 id="hero-title" className="-mt-8 font-script text-[44px] leading-none font-semibold text-ink min-[420px]:text-[54px] sm:text-[80px] md:text-[92px]">
+        <p className="-mt-8 font-script text-[44px] leading-none font-semibold text-ink min-[420px]:text-[54px] sm:text-[80px] md:text-[92px]">
           <span data-hero-logo className="inline-block px-4">
             {siteConfig.shortName}
             <span data-hero-dot className="inline-block text-accent">.</span>
           </span>
-          <span className="sr-only">
-            {siteConfig.name} — {siteConfig.role}
-          </span>
-        </h1>
+        </p>
 
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-end gap-2.5 pr-2.5 pl-3 sm:gap-3.5 sm:pr-3 sm:pl-6">
           <p
             data-bubble
             role="status"
-            className="relative mb-6 min-w-0 max-w-[240px] rounded-control bg-bubble px-2.5 py-1.5 text-[11px] leading-snug font-bold text-ink sm:mb-8 sm:max-w-[270px] sm:px-4 sm:py-2.5 sm:text-xs sm:leading-relaxed"
+            className="relative mb-6 min-w-0 max-w-[240px] origin-bottom-right rounded-control bg-bubble px-3 py-1.5 text-xs leading-snug font-bold text-ink sm:mb-8 sm:max-w-[270px] sm:px-4 sm:py-2.5 sm:leading-relaxed"
           >
             {mascotMessages[messageIndex]}
             <svg aria-hidden="true" viewBox="0 0 12 14" className="absolute right-[-9px] bottom-2.5 h-3 w-2.5 fill-bubble sm:right-[-10px] sm:h-3.5 sm:w-3">
@@ -225,7 +301,7 @@ export function HeroSection() {
             <span
               data-mascot-hint
               aria-hidden="true"
-              className="mb-1 mr-1 rounded-full bg-panel/85 px-2 py-0.5 text-[10px] font-medium tracking-wide text-ink-soft"
+              className="mb-1 mr-1 rounded-full bg-panel/90 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-ink-soft"
             >
               {isTouch ? 'Toque em mim' : '~ Clique em mim'}
             </span>
@@ -234,14 +310,14 @@ export function HeroSection() {
               data-mascot
               onClick={handleMascotClick}
               aria-label="Mascote gato: clique para trocar a mensagem"
-              className="relative -mb-1 h-[62px] w-[100px] shrink-0 cursor-pointer sm:-mb-1.5 sm:h-[76px] sm:w-[122px]"
+              className="relative -mb-1 h-[62px] w-[100px] shrink-0 origin-bottom cursor-pointer sm:-mb-1.5 sm:h-[76px] sm:w-[122px]"
             >
               <svg
                 data-mascot-body
                 viewBox="18 20 120 74"
                 fill="none"
                 aria-hidden="true"
-                className="block size-full overflow-visible"
+                className="mascot-breathe block size-full overflow-visible"
               >
                 {/* Bigodes */}
                 <path
@@ -269,7 +345,7 @@ export function HeroSection() {
                   strokeLinecap="round"
                 />
                 {/* Olhos abertos */}
-                <g data-cat-eyes="open">
+                <g className={isSparkling ? 'opacity-0' : 'mascot-eyes-open'}>
                   <path
                     d="M63.6996 67.21C66.3561 67.21 68.5096 64.4745 68.5096 61.1C68.5096 57.7255 66.3561 54.99 63.6996 54.99C61.0432 54.99 58.8896 57.7255 58.8896 61.1C58.8896 64.4745 61.0432 67.21 63.6996 67.21Z"
                     className="fill-white"
@@ -280,12 +356,12 @@ export function HeroSection() {
                   />
                 </g>
                 {/* Piscada */}
-                <g data-cat-eyes="blink" className="opacity-0">
+                <g className={isSparkling ? 'opacity-0' : 'mascot-eyes-blink'}>
                   <rect x="57.7" y="59.8" width="12" height="2.8" rx="1.4" className="fill-white" />
                   <rect x="86.3" y="59.8" width="12" height="2.8" rx="1.4" className="fill-white" />
                 </g>
                 {/* Brilho ao clicar */}
-                <g data-cat-eyes="sparkle" className="opacity-0">
+                <g className={isSparkling ? 'opacity-100' : 'opacity-0'}>
                   <path
                     d="M63.7 54C63.7 57.9 60.5 61.1 56.6 61.1C60.5 61.1 63.7 64.3 63.7 68.2C63.7 64.3 66.9 61.1 70.8 61.1C66.9 61.1 63.7 57.9 63.7 54Z"
                     className="fill-white"

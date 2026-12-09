@@ -1,27 +1,24 @@
-import { useEffect } from 'react'
 import { getAdjacentProjects, getProjectById, sectionBreadcrumbLabels, sectionLabels } from '../../data/content'
-import { siteConfig } from '../../data/site'
-import { getProjectHref, getSectionHref } from '../../hooks/useProjectRoute'
+import { getProjectHref, getSectionHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
+import type { ProjectKind } from '../../types'
 import { Container } from '../ui/Container'
+
+const DETAIL_BADGE_CLASSES: Record<ProjectKind, string> = {
+  Trabalho: 'bg-ink text-white',
+  Desafio: 'bg-bubble text-ink',
+  Estudo: 'border border-line bg-panel text-ink-soft',
+}
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
+import { getProjectImageSrcSet } from '../../lib/images'
 import { PlaceholderImage } from '../ui/PlaceholderImage'
 
 interface ProjectDetailPageProps {
   projectId: string
 }
 
-const DEFAULT_DOCUMENT_TITLE = `${siteConfig.name} · ${siteConfig.role} & Web Designer`
-
 /** Minimalist, focused project detail page with full-width hero image, 2-column editorial layout, and pager. */
 export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const project = getProjectById(projectId)
-
-  useEffect(() => {
-    document.title = project ? `${project.title} · ${siteConfig.shortName}` : `Projeto não encontrado · ${siteConfig.shortName}`
-    return () => {
-      document.title = DEFAULT_DOCUMENT_TITLE
-    }
-  }, [project])
 
   if (!project) {
     return (
@@ -33,7 +30,8 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             O identificador informado não corresponde a nenhum item publicado no portfólio.
           </p>
           <a
-            href="#web"
+            href="/#web"
+            onClick={handleSpaLinkClick}
             className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
           >
             <span aria-hidden="true">←</span>
@@ -59,7 +57,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-soft">
             <li>
-              <a href="#inicio" className="transition-colors hover:text-ink">
+              <a href="/" onClick={handleSpaLinkClick} className="transition-colors hover:text-ink">
                 Início
               </a>
             </li>
@@ -67,7 +65,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               /
             </li>
             <li>
-              <a href={sectionHref} className="transition-colors hover:text-ink">
+              <a href={sectionHref} onClick={handleSpaLinkClick} className="transition-colors hover:text-ink">
                 {breadcrumbSectionLabel}
               </a>
             </li>
@@ -86,6 +84,8 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             {heroImageSrc ? (
               <img
                 src={heroImageSrc}
+                srcSet={getProjectImageSrcSet(heroImageSrc)}
+                sizes="(max-width: 1280px) calc(100vw - 2rem), 1248px"
                 alt={heroImageAlt}
                 loading="eager"
                 fetchPriority="high"
@@ -108,7 +108,14 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             <p className="max-w-[780px] text-sm leading-relaxed text-ink-soft sm:text-base">{project.subtitle}</p>
 
             <ul aria-label="Categoria e tecnologias do projeto" className="flex flex-wrap items-center gap-1.5 pt-1">
-              <li className="rounded-[6px] bg-bubble px-2.5 py-1 text-xs font-bold text-ink">{project.tipo}</li>
+              <li className={`rounded-[6px] px-2.5 py-1 text-xs font-bold ${DETAIL_BADGE_CLASSES[project.tipo]}`}>
+                {project.tipo}
+              </li>
+              {project.awardBadge && (
+                <li className="rounded-[6px] bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent-ink">
+                  {project.awardBadge}
+                </li>
+              )}
               {project.skills.map((skill) => (
                 <li key={skill} className="rounded-[6px] bg-panel px-2.5 py-1 text-xs font-medium text-ink-soft">
                   {skill}
@@ -157,19 +164,19 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
                 {project.context && (
                   <div>
-                    <dt className="text-[10px] font-bold tracking-[0.06em] text-ink-muted uppercase">Contexto</dt>
+                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Contexto</dt>
                     <dd className="mt-0.5 text-sm font-medium text-ink">{project.context}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="text-[10px] font-bold tracking-[0.06em] text-ink-muted uppercase">Categoria</dt>
+                  <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Categoria</dt>
                   <dd className="mt-0.5 text-sm font-medium text-ink">
                     {categoryLabel} · {project.tipo}
                   </dd>
                 </div>
                 {project.year && (
                   <div>
-                    <dt className="text-[10px] font-bold tracking-[0.06em] text-ink-muted uppercase">Ano</dt>
+                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Ano</dt>
                     <dd className="mt-0.5 text-sm font-medium text-ink">{project.year}</dd>
                   </div>
                 )}
@@ -214,6 +221,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             {prev && (
               <a
                 href={getProjectHref(prev.id)}
+                onClick={handleSpaLinkClick}
                 className="group inline-flex max-w-full items-center gap-3 text-xs font-medium text-ink-soft transition-colors hover:text-ink"
               >
                 <span
@@ -230,6 +238,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           <div className="flex justify-center">
             <a
               href={sectionHref}
+              onClick={handleSpaLinkClick}
               className="inline-flex h-9 items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-all duration-200 hover:scale-105 hover:bg-bubble/70"
             >
               Voltar à lista
@@ -240,6 +249,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             {next && (
               <a
                 href={getProjectHref(next.id)}
+                onClick={handleSpaLinkClick}
                 className="group inline-flex max-w-full items-center justify-end gap-3 text-right text-xs font-medium text-ink-soft transition-colors hover:text-ink"
               >
                 <span className="truncate">{next.title}</span>

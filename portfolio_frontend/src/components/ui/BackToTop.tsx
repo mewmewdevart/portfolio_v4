@@ -11,7 +11,11 @@ export function BackToTop() {
 
   return (
     <a
-      href="#inicio"
+      href="#conteudo"
+      onClick={(event) => {
+        event.preventDefault()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }}
       aria-label="Voltar ao topo"
       tabIndex={isVisible ? 0 : -1}
       aria-hidden={!isVisible}

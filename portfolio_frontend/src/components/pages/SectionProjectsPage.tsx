@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
-import { getSectionById, PROJECT_KINDS, sectionBreadcrumbLabels } from '../../data/content'
-import { siteConfig } from '../../data/site'
+import { useMemo, useState } from 'react'
+import { getSectionById, prioritizeShowcaseItems, PROJECT_KINDS, sectionBreadcrumbLabels } from '../../data/content'
+import { handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { ProjectKind } from '../../types'
 import { Container } from '../ui/Container'
 import { ShowcaseCard } from '../ui/ShowcaseCard'
@@ -11,25 +11,17 @@ interface SectionProjectsPageProps {
 
 type CategoryFilter = 'Todos' | ProjectKind
 
-const DEFAULT_DOCUMENT_TITLE = `${siteConfig.name} · ${siteConfig.role} & Web Designer`
-
 /** Full section listing page with ready-to-use category filters (Trabalho, Estudo) and search. */
 export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
   const section = getSectionById(sectionId)
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('Todos')
   const [searchQuery, setSearchQuery] = useState('')
 
-  useEffect(() => {
-    document.title = section ? `${section.title} · ${siteConfig.shortName}` : `Seção não encontrada · ${siteConfig.shortName}`
-    return () => {
-      document.title = DEFAULT_DOCUMENT_TITLE
-    }
-  }, [section])
-
   const counts = useMemo(() => {
     const items = section?.items ?? []
     const byKind: Record<ProjectKind, number> = {
       Trabalho: 0,
+      Desafio: 0,
       Estudo: 0,
     }
     for (const item of items) {
@@ -45,7 +37,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
     if (!section) return []
     const normalizedQuery = searchQuery.trim().toLowerCase()
 
-    return section.items.filter((item) => {
+    return prioritizeShowcaseItems(section.items).filter((item) => {
       if (activeFilter !== 'Todos' && item.tipo !== activeFilter) {
         return false
       }
@@ -67,7 +59,8 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
             A seção informada não existe ou não está disponível no momento.
           </p>
           <a
-            href="#web"
+            href="/#web"
+            onClick={handleSpaLinkClick}
             className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
           >
             <span aria-hidden="true">←</span>
@@ -93,7 +86,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-soft">
               <li>
-                <a href="#inicio" className="transition-colors hover:text-ink">
+                <a href="/" onClick={handleSpaLinkClick} className="transition-colors hover:text-ink">
                   Início
                 </a>
               </li>
@@ -108,7 +101,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
 
           <div className="mt-5 flex flex-wrap items-baseline justify-between gap-4">
             <div>
-              <p className="text-[11px] font-medium tracking-[0.22em] text-ink-muted uppercase">
+              <p className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase">
                 Todos os projetos · {section.items.length} {section.items.length === 1 ? 'item' : 'itens'}
               </p>
               <h1 id="section-page-title" className="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -140,7 +133,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
                   >
                     <span>{option}</span>
                     <span
-                      className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${
+                      className={`rounded-full px-1.5 py-0.5 text-[11px] leading-none ${
                         isActive ? 'bg-white/20 text-white' : 'bg-panel text-ink-soft'
                       }`}
                     >
@@ -194,7 +187,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="cursor-pointer font-bold tracking-wider text-ink uppercase transition-colors hover:text-accent"
+                className="cursor-pointer font-bold tracking-wider text-ink uppercase transition-colors hover:text-accent-ink"
               >
                 Limpar filtros
               </button>
@@ -213,6 +206,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
                     image={item.image}
                     imageLabel={item.imageLabel ?? item.title}
                     badge={item.tipo}
+                    awardBadge={item.awardBadge}
                     skills={item.skills}
                   />
                 </li>

@@ -1,54 +1,45 @@
-import { lazy, Suspense, useState } from 'react'
+import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
-import { IntroCurtain } from './components/layout/IntroCurtain'
 import { SkipLink } from './components/layout/SkipLink'
 import { TopPanel } from './components/layout/TopPanel'
+import { ProjectDetailPage } from './components/pages/ProjectDetailPage'
+import { SectionProjectsPage } from './components/pages/SectionProjectsPage'
 import { AboutSection } from './components/sections/AboutSection'
 import { HeroSection } from './components/sections/HeroSection'
-import { parseAppRoute, useAppRoute } from './hooks/useProjectRoute'
+import { ShowcaseGrid } from './components/sections/ShowcaseGrid'
+import { BackToTop } from './components/ui/BackToTop'
+import { ClickStamp } from './components/ui/ClickStamp'
+import { useAppRoute } from './hooks/useProjectRoute'
 
-const ShowcaseGrid = lazy(() => import('./components/sections/ShowcaseGrid').then((m) => ({ default: m.ShowcaseGrid })))
-const ProjectDetailPage = lazy(() => import('./components/pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })))
-const SectionProjectsPage = lazy(() => import('./components/pages/SectionProjectsPage').then((m) => ({ default: m.SectionProjectsPage })))
-const Footer = lazy(() => import('./components/layout/Footer').then((m) => ({ default: m.Footer })))
-const BackToTop = lazy(() => import('./components/ui/BackToTop').then((m) => ({ default: m.BackToTop })))
-const ClickStamp = lazy(() => import('./components/ui/ClickStamp').then((m) => ({ default: m.ClickStamp })))
+interface AppProps {
+  initialPath?: string
+}
 
-export default function App() {
-  const [showIntro] = useState(() => !parseAppRoute())
-  const activeRoute = useAppRoute()
+export default function App({ initialPath }: AppProps) {
+  const activeRoute = useAppRoute(initialPath)
 
   return (
     <div className="relative overflow-x-clip">
-      {showIntro && <IntroCurtain />}
       <SkipLink />
-      <Header />
+      <Header initialPath={initialPath} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         {activeRoute?.type === 'project' ? (
-          <Suspense fallback={<div className="min-h-[75vh]" aria-hidden="true" />}>
-            <ProjectDetailPage key={activeRoute.id} projectId={activeRoute.id} />
-          </Suspense>
+          <ProjectDetailPage key={activeRoute.id} projectId={activeRoute.id} />
         ) : activeRoute?.type === 'section' ? (
-          <Suspense fallback={<div className="min-h-[75vh]" aria-hidden="true" />}>
-            <SectionProjectsPage key={activeRoute.id} sectionId={activeRoute.id} />
-          </Suspense>
+          <SectionProjectsPage key={activeRoute.id} sectionId={activeRoute.id} />
         ) : (
           <>
             <TopPanel>
               <HeroSection />
               <AboutSection />
             </TopPanel>
-            <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>
-              <ShowcaseGrid />
-            </Suspense>
+            <ShowcaseGrid />
           </>
         )}
       </main>
-      <Suspense fallback={null}>
-        <Footer />
-        <BackToTop />
-        <ClickStamp />
-      </Suspense>
+      <Footer />
+      <BackToTop />
+      <ClickStamp />
     </div>
   )
 }

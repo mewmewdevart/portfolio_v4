@@ -1,9 +1,44 @@
 {
   "web": [
     {
-      "id": "web-mutirao-gs-2026",
+      "id": "web-retro-portfolio",
+      "slug": "retro-os",
       "categoria": "web",
-      "tipo": "Estudo",
+      "tipo": "Desafio",
+      "destaque": true,
+      "selo": "1º Lugar",
+      "banner": "/images/projects/gamefield.webp",
+      "bannerAlt": "Portfólio WebXP gamificado retrô com sala RPG em pixel art e acessibilidade WCAG",
+      "titulo": "Retrô OS & RPG - Google AI x DEV",
+      "formato": "Portfólio Interativo",
+      "subtitulo": "Portfólio vencedor do desafio Google AI x DEV combinando sistema retrô e RPG 2D acessível.",
+      "contexto": "Vencedor · New Year, New You Challenge",
+      "ano": "2026",
+      "descricao": [
+        "Projeto vencedor do desafio 'New Year, New You Portfolio Challenge' promovido pelo Google AI em parceria com a DEV Community.",
+        "A aplicação une uma área de trabalho inspirada em sistemas operacionais clássicos (com janelas arrastáveis, bloco de notas, paint e calculadora) a uma sala em pixel art 2D navegável, mantendo conformidade com WCAG."
+      ],
+      "destaques": [
+        "Arquitetura em React 19, Vite, TypeScript, Tailwind CSS e máquinas de estado com XState.",
+        "Acessibilidade de ponta a ponta: navegação por teclado, suporte a leitores de tela, alto contraste e redução de movimento.",
+        "Suporte completo a três idiomas: Português, Inglês e Espanhol."
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "XState"
+      ],
+      "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
+      "linkProjeto": ""
+    },
+    {
+      "id": "web-mutirao-gs-2026",
+      "slug": "mutirao-citizen-tech",
+      "categoria": "web",
+      "tipo": "Desafio",
+      "destaque": true,
+      "selo": "1º Lugar",
       "banner": "/images/projects/mutirao.webp",
       "bannerAlt": "Miniatura da Landing Page e Dashboard do projeto Mutirão - Citizen Tech, FIAP",
       "bannerTablet": "/images/projects/mutirao-tablet.webp",
@@ -26,8 +61,7 @@
         "Qualidade garantida por 33 testes automatizados passando no executor nativo do Node.js (26 no Mutirão e 7 no repositório PontoBOT)."
       ],
       "skills": [
-        "HTML5",
-        "CSS3",
+        "HTML5/CSS3",
         "JavaScript",
         "Node.js"
       ],
@@ -36,8 +70,11 @@
     },
     {
       "id": "web-khipu-guaraci",
+      "slug": "khipu-guaraci",
       "categoria": "web",
-      "tipo": "Estudo",
+      "tipo": "Desafio",
+      "destaque": true,
+      "selo": "1º Lugar",
       "banner": "/images/projects/khipu.webp",
       "bannerAlt": "Miniatura do Portal Institucional Khipu - Guaraci, VR Code Arena",
       "titulo": "Khipu - VR Code Arena, FIAP",
@@ -55,8 +92,7 @@
         "Construção em HTML, CSS e JavaScript com foco em identidade visual e navegação intuitiva."
       ],
       "skills": [
-        "HTML",
-        "CSS",
+        "HTML5/CSS3",
         "JavaScript",
         "WCAG"
       ],
@@ -65,8 +101,11 @@
     },
     {
       "id": "web-aurora-fiap",
+      "slug": "aurora-people-analytics",
       "categoria": "web",
-      "tipo": "Estudo",
+      "tipo": "Desafio",
+      "destaque": true,
+      "selo": "1º Lugar",
       "banner": "/images/projects/aurora.webp",
       "bannerAlt": "Miniatura da Landing Page do projeto Aurora - People Analytics, FIAP",
       "titulo": "Aurora - Enterprise Challenge, FIAP",
@@ -84,8 +123,7 @@
         "Interface responsiva com prévia visual do painel analítico da plataforma."
       ],
       "skills": [
-        "HTML",
-        "CSS",
+        "HTML5/CSS3",
         "JavaScript",
         "VLibras"
       ],
@@ -94,6 +132,7 @@
     },
     {
       "id": "web-one-beat-min",
+      "slug": "one-beat-min",
       "categoria": "web",
       "tipo": "Trabalho",
       "banner": "/images/projects/one-beat-min.webp",
@@ -122,6 +161,7 @@
     },
     {
       "id": "web-hit-it-back",
+      "slug": "hit-it-back",
       "categoria": "web",
       "tipo": "Trabalho",
       "banner": "/images/projects/hit-it-back.webp",
@@ -150,9 +190,10 @@
     },
     {
       "id": "web-tirar-visto",
+      "slug": "tirar-visto",
       "categoria": "web",
       "tipo": "Trabalho",
-      "banner": "/images/projects/desafio-TiraVisto.png",
+      "banner": "/images/projects/desafio-tiravisto.webp",
       "bannerAlt": "Miniatura da Landing Page Tirar Visto com hero em destaque, contadores de clientes e botão Tirar meu visto agora!",
       "titulo": "Tirar Visto - NoWeb Challenge",
       "formato": "Landing Page",
@@ -178,39 +219,11 @@
       "linkProjeto": "https://tirar-visto-noweb-challenge.vercel.app/"
     },
     {
-      "id": "web-retro-portfolio",
-      "categoria": "web",
-      "tipo": "Estudo",
-      "banner": "/images/projects/gamefield.webp",
-      "bannerAlt": "Portfólio WebXP gamificado retrô com sala RPG em pixel art e acessibilidade WCAG",
-      "titulo": "Retrô OS & RPG - Google AI x DEV",
-      "formato": "Portfólio Interativo",
-      "subtitulo": "Portfólio vencedor do desafio Google AI x DEV combinando sistema retrô e RPG 2D acessível.",
-      "contexto": "Vencedor · New Year, New You Challenge",
-      "ano": "2026",
-      "descricao": [
-        "Projeto vencedor do desafio 'New Year, New You Portfolio Challenge' promovido pelo Google AI em parceria com a DEV Community.",
-        "A aplicação une uma área de trabalho inspirada em sistemas operacionais clássicos (com janelas arrastáveis, bloco de notas, paint e calculadora) a uma sala em pixel art 2D navegável, mantendo conformidade com WCAG."
-      ],
-      "destaques": [
-        "Arquitetura em React 19, Vite, TypeScript, Tailwind CSS e máquinas de estado com XState.",
-        "Acessibilidade de ponta a ponta: navegação por teclado, suporte a leitores de tela, alto contraste e redução de movimento.",
-        "Suporte completo a três idiomas: Português, Inglês e Espanhol."
-      ],
-      "skills": [
-        "React",
-        "TypeScript",
-        "Tailwind",
-        "XState"
-      ],
-      "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
-      "linkProjeto": ""
-    },
-    {
       "id": "web-css-drawings-4-fun",
+      "slug": "css-drawings-4-fun",
       "categoria": "web",
       "tipo": "Estudo",
-      "banner": "/images/projects/css-drawing.png",
+      "banner": "/images/projects/css-drawing.webp",
       "bannerAlt": "Ilustração geométrica minimalista em CSS puro de um tucano estilizado sobre fundo amarelo claro",
       "titulo": "CSSDrawings4Fun - CSS Art & Battles",
       "formato": "Showcase Web",
@@ -227,8 +240,7 @@
         "Showcase publicado no GitHub Pages com todos os experimentos acessíveis em código aberto."
       ],
       "skills": [
-        "HTML5",
-        "CSS3",
+        "HTML5/CSS3",
         "JavaScript"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CSSDrawings4Fun",
@@ -236,9 +248,10 @@
     },
     {
       "id": "web-double-vision-game",
+      "slug": "double-vision-game",
       "categoria": "web",
       "tipo": "Estudo",
-      "banner": "/images/projects/game-DoubleVisionGame.png",
+      "banner": "/images/projects/game-double-vision-game.webp",
       "bannerAlt": "Tela inicial do minigame DoubleVision com dois olhos ilustrados sobre fundo azul e instrução Tap any part of the screen to begin",
       "titulo": "DoubleVision - Web Minigame",
       "formato": "Minigame Web",
@@ -255,8 +268,7 @@
         "Movimentação animada das pupilas em CSS3 e responsividade construída com Bootstrap 5."
       ],
       "skills": [
-        "HTML5",
-        "CSS3",
+        "HTML5/CSS3",
         "JavaScript",
         "Bootstrap 5"
       ],
@@ -267,8 +279,9 @@
   "design": [
     {
       "id": "design-mutirao",
+      "slug": "mutirao-design-system",
       "categoria": "design",
-      "tipo": "Estudo",
+      "tipo": "Desafio",
       "banner": "/images/projects/mutirao-design-system.webp",
       "bannerAlt": "Capa do Design System do Mutirão com mascote da comunidade, seleção em estilo Figma e pilares de Design System, Responsividade, Acessibilidade e Chatbot",
       "titulo": "Mutirão - Citizen Tech, FIAP",
@@ -296,183 +309,40 @@
   ],
   "sistemas": [
     {
-      "id": "sys-libft",
+      "id": "sys-42-projects",
+      "slug": "42-projects",
       "categoria": "sistemas",
       "tipo": "Estudo",
-      "banner": "/images/projects/sys-libft.webp",
-      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/libft em C com 1 estrela e 1 fork",
-      "titulo": "Libft - Biblioteca Padrão em C",
-      "formato": "Biblioteca C",
-      "subtitulo": "Biblioteca estática autoral em C recriando funções clássicas da libc, manipulação de strings e memória com Makefile.",
-      "contexto": "42 São Paulo · Common Core (Projeto 01)",
+      "banner": "/images/projects/sys-42-projects.webp",
+      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/42Projects com 8 estrelas e 1 fork",
+      "titulo": "42Projects - Common Core (42 São Paulo)",
+      "formato": "C & Sistemas Unix",
+      "subtitulo": "Repositório consolidado reunindo os projetos de Engenharia de Software e sistemas em C, Unix e Shell desenvolvidos no Common Core da 42 São Paulo.",
+      "contexto": "42 São Paulo · Common Core",
       "ano": "2022–2023",
       "descricao": [
-        "Primeiro projeto do Common Core da 42 São Paulo, dedicado à construção de uma biblioteca estática pessoal em C (libft.a) recriando funções tradicionais da libc usando apenas chamadas restritas como write() e malloc().",
-        "O repositório reúne implementações de manipulação de strings, conversão de tipos, alocação dinâmica segura, listas encadeadas e uma versão estendida (premium_libft) evoluída com utilitários de projetos posteriores do curso."
+        "Coleção consolidada dos projetos desenvolvidos durante o Common Core da 42 São Paulo — incluindo Libft (biblioteca padrão própria em C), get_next_line (leitura incremental por file descriptors), ft_printf (formatação variádica), Born2beRoot (administração e hardening Debian Linux com LVM), so_long (jogo 2D com sprites em MiniLibX) e Pipex (pipelines Unix e IPC com fork, pipe e dup2).",
+        "O conjunto explora programação de baixo nível sem dependências externas, gerenciamento manual de memória sem vazamentos, chamadas de sistema POSIX e compilação automatizada com Makefile sob as regras da Norminette."
       ],
       "destaques": [
-        "Implementação manual de funções como ft_strlen, ft_split, ft_substr, ft_memcpy e estruturas de listas encadeadas.",
-        "Compilação automatizada com Makefile gerando biblioteca estática sob as regras estritas da Norminette.",
-        "Zero vazamentos de memória e base reutilizada em todo o restante do currículo em C da 42."
+        "Implementações em C puro seguindo a Norminette, com alocação dinâmica controlada e zero memory leaks.",
+        "Domínio de I/O de baixo nível, manipulação de file descriptors, processos (fork/execve), pipes Unix e administração Linux.",
+        "Reúne bibliotecas estáticas (Libft, ft_printf), utilitários Unix (GNL, Pipex), servidor Linux (Born2beRoot) e o jogo 2D so_long em MiniLibX."
       ],
       "skills": [
         "Linguagem C",
-        "Makefile",
-        "Alocação Dinâmica",
-        "Estruturas de Dados"
-      ],
-      "linkCodigo": "https://github.com/mewmewdevart/libft",
-      "linkProjeto": ""
-    },
-    {
-      "id": "sys-get-next-line",
-      "categoria": "sistemas",
-      "tipo": "Estudo",
-      "banner": "/images/projects/sys-get-next-line.webp",
-      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/get_next_line em C",
-      "titulo": "Get Next Line (GNL) - Leitura em C",
-      "formato": "I/O em C",
-      "subtitulo": "Função em C para leitura incremental linha a linha a partir de descritores de arquivo (file descriptors) com variável estática.",
-      "contexto": "42 São Paulo · Common Core (Projeto 02)",
-      "ano": "2022",
-      "descricao": [
-        "Projeto da 42 São Paulo focado em operações de entrada e saída em baixo nível usando a chamada de sistema read() para ler e retornar uma linha por vez a partir de qualquer file descriptor (arquivos ou entrada padrão).",
-        "A solução gerencia um buffer persistente entre chamadas via variáveis estáticas e alocação dinâmica sob demanda, lidando com diferentes tamanhos de BUFFER_SIZE sem vazar memória."
-      ],
-      "destaques": [
-        "Controle de estado entre chamadas sucessivas com variáveis estáticas e parsing até a quebra de linha (\\n).",
-        "Manipulação segura de buffers parciais e alocação dinâmica eficiente para qualquer BUFFER_SIZE.",
-        "Código modularizado entre get_next_line.c e utilitários auxiliares sem dependências externas."
-      ],
-      "skills": [
-        "Linguagem C",
-        "File Descriptors",
-        "Variáveis Estáticas",
-        "Sistemas I/O"
-      ],
-      "linkCodigo": "https://github.com/mewmewdevart/get_next_line",
-      "linkProjeto": ""
-    },
-    {
-      "id": "sys-ft-printf",
-      "categoria": "sistemas",
-      "tipo": "Estudo",
-      "banner": "/images/projects/sys-ft-printf.webp",
-      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/ft_printf em C",
-      "titulo": "ft_printf - Formatação Variádica em C",
-      "formato": "Biblioteca C",
-      "subtitulo": "Reimplementação modular da função printf() da biblioteca padrão C com suporte a argumentos variádicos.",
-      "contexto": "42 São Paulo · Common Core (Projeto 03)",
-      "ano": "2022",
-      "descricao": [
-        "Desenvolvimento de uma versão própria de printf() em C capaz de interpretar strings de formato e imprimir diferentes tipos de dados na saída padrão com retorno exato de caracteres escritos.",
-        "O projeto explora argumentos variádicos (stdarg.h / va_list) e conversões para caracteres (%c), strings (%s), ponteiros (%p), inteiros (%d, %i, %u), hexadecimais (%x, %X) e símbolo literal (%%)."
-      ],
-      "destaques": [
-        "Uso de argumentos variádicos com va_start, va_arg e va_end integrados à libft.",
-        "Conversão e formatação manual de bases decimal e hexadecimal (minúscula, maiúscula e ponteiros void *).",
-        "Arquitetura extensível dividida entre controlador ft_printf e tradutor de especificadores ft_translate."
-      ],
-      "skills": [
-        "Linguagem C",
-        "Argumentos Variádicos",
-        "Formatação",
+        "Unix & POSIX",
+        "Linux",
         "Makefile"
       ],
-      "linkCodigo": "https://github.com/mewmewdevart/ft_printf",
-      "linkProjeto": ""
-    },
-    {
-      "id": "sys-born2beroot",
-      "categoria": "sistemas",
-      "tipo": "Estudo",
-      "banner": "/images/projects/sys-born2beroot.webp",
-      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/born2beroot em Shell e Linux",
-      "titulo": "Born2beRoot - Administração Linux & VM",
-      "formato": "SysAdmin & VM",
-      "subtitulo": "Provisionamento, particionamento criptografado com LVM e hardening de servidor Debian em máquina virtual.",
-      "contexto": "42 São Paulo · Common Core (Projeto 04)",
-      "ano": "2022–2023",
-      "descricao": [
-        "Projeto de administração de sistemas da 42 São Paulo focado na criação e configuração completa de um ambiente Linux Debian (11.5) em VirtualBox sem interface gráfica.",
-        "Contempla particionamento criptografado com LUKS/LVM, políticas rigorosas de senha e sudo, firewall UFW, acesso SSH endurecido na porta customizada e script de monitoramento periódico do sistema."
-      ],
-      "destaques": [
-        "Particionamento avançado com volumes lógicos criptografados (sda5_crypt e LVMGroup para root, swap e home).",
-        "Configuração de segurança com SSH restrito, firewall UFW e políticas rígidas de autenticação e sudo.",
-        "Automação de diagnóstico do sistema em Shell e verificação de integridade via hash SHA1 (signature.txt)."
-      ],
-      "skills": [
-        "Linux Debian",
-        "Shell Script",
-        "LVM & Criptografia",
-        "SSH & Segurança"
-      ],
-      "linkCodigo": "https://github.com/mewmewdevart/born2beroot",
-      "linkProjeto": ""
-    },
-    {
-      "id": "sys-so-long",
-      "categoria": "sistemas",
-      "tipo": "Estudo",
-      "banner": "/images/projects/sys-so-long.webp",
-      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/so_long com 24 estrelas",
-      "titulo": "so_long - Jogo 2D em C (MiniLibX)",
-      "formato": "Jogo 2D em C",
-      "subtitulo": "Jogo 2D top-down desenvolvido em C puro com renderização de sprites via MiniLibX, validação de mapas e inimigos.",
-      "contexto": "42 São Paulo · Common Core (Projeto 05 · 24 Stars)",
-      "ano": "2023",
-      "descricao": [
-        "Jogo 2D em linguagem C criado no Common Core da 42 São Paulo utilizando a biblioteca gráfica MiniLibX para gerenciamento de janelas, eventos de teclado (WASD/ESC/R) e renderização de texturas e sprites.",
-        "Além das regras obrigatórias de validação estrutural de mapas (.ber), o projeto implementa bônus completos com animações de sprites, patrulha de inimigos e contagem de movimentos exibida diretamente na tela."
-      ],
-      "destaques": [
-        "Parser e validador completo de mapas retangulares com checagem de paredes, coletáveis e caminho válido até a saída.",
-        "Implementação de recursos bônus: animação contínua de sprites, inimigos móveis com condição de derrota e HUD de passos.",
-        "24 estrelas no GitHub com código estruturado entre módulo obrigatório e bônus e vídeo demonstrativo de gameplay."
-      ],
-      "skills": [
-        "Linguagem C",
-        "MiniLibX",
-        "Game Loop 2D",
-        "Parsing de Mapas"
-      ],
-      "linkCodigo": "https://github.com/mewmewdevart/so_long",
-      "linkProjeto": "https://youtu.be/tNngHctUoaY"
-    },
-    {
-      "id": "sys-pipex",
-      "categoria": "sistemas",
-      "tipo": "Estudo",
-      "banner": "/images/projects/sys-pipex.webp",
-      "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/pipex em C",
-      "titulo": "Pipex - Pipes Unix & Processos em C",
-      "formato": "Unix & IPC",
-      "subtitulo": "Simulação de pipelines do shell Unix em C utilizando chamadas de sistema fork(), pipe(), dup2() e execve().",
-      "contexto": "42 São Paulo · Common Core (Projeto 06)",
-      "ano": "2023",
-      "descricao": [
-        "Implementação em C do comportamento de pipelines Unix (< file1 cmd1 | cmd2 > file2), gerenciando criação de processos filhos e comunicação entre processos (IPC).",
-        "O programa resolve os caminhos dos binários no PATH, redireciona entrada e saída padrão com dup2(), encadeia dados via descritores de pipe() e executa múltiplos comandos em sequência com tratamento de erros."
-      ],
-      "destaques": [
-        "Orquestração de processos paralelos com fork() e comunicação interprocessos através de pipe() e dup2().",
-        "Resolução de variáveis de ambiente PATH e execução dinâmica de comandos shell com argumentos.",
-        "Prevenção de deadlocks e vazamentos fechando descritores de arquivo não utilizados em cada processo."
-      ],
-      "skills": [
-        "Linguagem C",
-        "Unix & IPC",
-        "Processos (fork)",
-        "Shell Pipelines"
-      ],
-      "linkCodigo": "https://github.com/mewmewdevart/pipex",
+      "linkCodigo": "https://github.com/mewmewdevart/42Projects",
       "linkProjeto": ""
     }
   ],
   "oss": [
     {
       "id": "oss-42csstober",
+      "slug": "42csstober",
       "categoria": "oss",
       "tipo": "Estudo",
       "banner": "/images/projects/42csstober-github.webp",
@@ -492,8 +362,7 @@
         "Projeto comunitário sob licença MIT com 34 estrelas, 7 forks e 8 contribuidores no GitHub."
       ],
       "skills": [
-        "HTML5",
-        "CSS3",
+        "HTML5/CSS3",
         "CSS Art"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/42CSSTober",
@@ -501,6 +370,7 @@
     },
     {
       "id": "oss-42sp-dojos-gatinho",
+      "slug": "dojo-css-gatinho",
       "categoria": "oss",
       "tipo": "Estudo",
       "banner": "/images/projects/42sp-dojos-gatinho.webp",
@@ -520,8 +390,7 @@
         "Repositório comunitário da 42 São Paulo com 39 estrelas, 12 forks e 14 contribuidores no GitHub."
       ],
       "skills": [
-        "HTML5",
-        "CSS3",
+        "HTML5/CSS3",
         "Figma"
       ],
       "linkCodigo": "https://github.com/42sp/dojos/tree/main/CSSDesafios/00_Gatinho",
@@ -531,6 +400,7 @@
   "blog": [
     {
       "id": "article-retro-portfolio",
+      "slug": "retro-portfolio-article",
       "categoria": "blog",
       "tipo": "Estudo",
       "banner": "/images/projects/blog-retro-portfolio.webp",
@@ -560,6 +430,7 @@
     },
     {
       "id": "article-seo-aeo",
+      "slug": "diretriz-seo-aeo",
       "categoria": "blog",
       "tipo": "Trabalho",
       "banner": "/images/projects/blog-seo-aeo.webp",
@@ -588,6 +459,7 @@
     },
     {
       "id": "article-codepen",
+      "slug": "codepen-css-art",
       "categoria": "blog",
       "tipo": "Estudo",
       "banner": "/images/projects/blog-codepen.webp",
@@ -607,8 +479,7 @@
         "Referências públicas compartilhadas no CodePen."
       ],
       "skills": [
-        "HTML",
-        "CSS",
+        "HTML5/CSS3",
         "Animações"
       ],
       "linkCodigo": "",

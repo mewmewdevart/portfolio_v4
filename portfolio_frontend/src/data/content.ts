@@ -3,7 +3,22 @@ import rawProjects from './projects.json'
 
 const projectsData = rawProjects as ProjectsJson
 
-export const PROJECT_KINDS: readonly ProjectKind[] = ['Trabalho', 'Estudo']
+export const PROJECT_KINDS: readonly ProjectKind[] = ['Trabalho', 'Desafio', 'Estudo']
+
+const KIND_PRIORITY: Record<ProjectKind, number> = {
+  Trabalho: 0,
+  Desafio: 1,
+  Estudo: 2,
+}
+
+function toSlug(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
 
 const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
   const fallbackGallery = entry.banner ? [{ src: entry.banner, alt: entry.bannerAlt || entry.titulo }] : []
@@ -11,8 +26,11 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
 
   return {
     id: entry.id,
+    slug: entry.slug?.trim() || toSlug(entry.titulo) || entry.id,
     categoria: entry.categoria,
     tipo: entry.tipo,
+    featured: Boolean(entry.destaque),
+    awardBadge: entry.selo || undefined,
     format: entry.formato,
     title: entry.titulo,
     subtitle: entry.subtitulo,
@@ -35,12 +53,12 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
   }
 }
 
-const allProjects: ShowcaseItem[] = (['web', 'design', 'sistemas', 'oss' /* , 'blog' */] as const).flatMap((category) =>
+export const allProjects: ShowcaseItem[] = (['web', 'design', 'sistemas', 'oss' /* , 'blog' */] as const).flatMap((category) =>
   projectsData[category].map(mapProjectToShowcaseItem),
 )
 
 export const sectionLabels: Record<ProjectCategory, string> = {
-  web: 'Web Site',
+  web: 'Projetos Web',
   design: 'Design',
   sistemas: 'Sistemas',
   oss: 'OSS',
@@ -59,8 +77,20 @@ export function getProjectById(id: string): ShowcaseItem | undefined {
   return allProjects.find((project) => project.id === id)
 }
 
+export function getProjectBySlugOrId(slugOrId: string): ShowcaseItem | undefined {
+  return allProjects.find((project) => project.slug === slugOrId || project.id === slugOrId)
+}
+
 export function getSectionById(id: string): ShowcaseSectionConfig | undefined {
   return showcaseSections.find((section) => section.id === id)
+}
+
+export function prioritizeShowcaseItems(items: ShowcaseItem[]): ShowcaseItem[] {
+  return [...items].sort((a, b) => {
+    const kindDiff = KIND_PRIORITY[a.tipo] - KIND_PRIORITY[b.tipo]
+    if (kindDiff !== 0) return kindDiff
+    return Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+  })
 }
 
 export function getRelatedProjects(project: ShowcaseItem, limit = 3): ShowcaseItem[] {
@@ -79,7 +109,7 @@ export function getAdjacentProjects(id: string): { prev: ShowcaseItem | null; ne
 export const showcaseSections: ShowcaseSectionConfig[] = [
   {
     id: 'web',
-    title: 'Web Site',
+    title: 'Projetos Web',
     subtitle: 'Produtos digitais, portais e landing pages',
     effect: 'wipe',
     tone: 'muted',

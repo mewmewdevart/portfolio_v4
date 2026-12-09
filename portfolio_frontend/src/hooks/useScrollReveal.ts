@@ -1,40 +1,54 @@
-import type { RefObject } from 'react'
-import { gsap, motionQueries, ScrollTrigger, useGSAP } from '../lib/gsap'
+import { useEffect, type RefObject } from 'react'
+import { prefersReducedMotion } from '../lib/motion'
 
 /**
- * Fades and lifts every `[data-reveal]` element inside `scope` when it enters
- * the viewport. Elements entering together are staggered.
- * Does nothing when the user prefers reduced motion.
+ * Progressive-enhancement reveal for `[data-reveal]` elements inside `scope`.
+ * Content remains visible by default (`opacity: 1`) so fast scrolling or
+ * disabled JS never leaves empty gaps.
  */
 export function useScrollReveal(scope: RefObject<HTMLElement | null>) {
-  useGSAP(
-    () => {
-      if (!scope.current) return
-      const targets = gsap.utils.toArray<HTMLElement>('[data-reveal]', scope.current)
-      if (targets.length === 0) return
+  useEffect(() => {
+    const root = scope.current
+    if (!root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return
 
-      const mm = gsap.matchMedia()
+    const targets = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'))
+    if (targets.length === 0) return
 
-      mm.add(motionQueries.allowMotion, () => {
-        gsap.set(targets, { opacity: 0, y: 24 })
+    let batchIndex = 0
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const el = entry.target as HTMLElement
+          observer.unobserve(el)
 
-        ScrollTrigger.batch(targets, {
-          start: 'top 90%',
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              opacity: 1,
-              y: 0,
-              duration: 0.55,
-              ease: 'power3.out',
-              stagger: 0.06,
-              clearProps: 'transform,opacity',
-            }),
-        })
-      })
+          if (typeof el.animate === 'function') {
+            el.animate(
+              [
+                { opacity: 0.55, transform: 'translateY(18px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              {
+                duration: 560,
+                delay: Math.min(batchIndex++, 5) * 45,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                fill: 'backwards',
+              },
+            )
+          }
+        }
+        batchIndex = 0
+      },
+      { rootMargin: '0px 0px -32px 0px', threshold: 0.01 },
+    )
 
-      return () => mm.revert()
-    },
-    { scope },
-  )
+    for (const el of targets) {
+      const rect = el.getBoundingClientRect()
+      if (rect.top > window.innerHeight) {
+        observer.observe(el)
+      }
+    }
+
+    return () => observer.disconnect()
+  }, [scope])
 }

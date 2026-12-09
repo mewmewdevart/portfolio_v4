@@ -14,14 +14,15 @@
   --color-bubble: #ebebeb;
 
   --color-ink: #333333;
-  --color-ink-soft: #666666;
-  --color-ink-muted: #999999;
+  --color-ink-soft: #525252;
+  --color-ink-muted: #636363;
   --color-line: #e6e6e6;
 
   --color-placeholder: #d9d9d9;
   --color-mascot: #777777;
 
   --color-accent: #bc46f0;
+  --color-accent-ink: #7b16a6;
   --color-accent-soft: #ead7ef;
 
   --radius-card: 1.5rem;
@@ -161,6 +162,55 @@
     transform: rotate(180deg) scale(1.06);
     border-radius: 62% 38% 42% 58% / 56% 62% 38% 44%;
   }
+}
+
+@keyframes mascot-breathe {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(1.05) scaleY(1.02);
+  }
+}
+
+@keyframes mascot-eyes-open {
+  0%,
+  93%,
+  98%,
+  100% {
+    opacity: 1;
+  }
+  94%,
+  97% {
+    opacity: 0;
+  }
+}
+
+@keyframes mascot-eyes-blink {
+  0%,
+  93%,
+  98%,
+  100% {
+    opacity: 0;
+  }
+  94%,
+  97% {
+    opacity: 1;
+  }
+}
+
+.mascot-breathe {
+  transform-origin: bottom center;
+  animation: mascot-breathe 2.4s ease-in-out infinite;
+}
+
+.mascot-eyes-open {
+  animation: mascot-eyes-open 3.8s linear infinite;
+}
+
+.mascot-eyes-blink {
+  animation: mascot-eyes-blink 3.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
