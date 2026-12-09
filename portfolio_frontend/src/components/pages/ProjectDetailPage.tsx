@@ -32,7 +32,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           <a
             href="/#web"
             onClick={handleSpaLinkClick}
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
+            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:bg-ink/85 hover:shadow-[0_4px_12px_rgb(0_0_0/0.18)] active:translate-y-0"
           >
             <span aria-hidden="true">←</span>
             Voltar para os projetos
@@ -187,7 +187,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   {project.linkProjeto && (
                     <ExternalLink
                       href={project.linkProjeto}
-                      className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-bold tracking-wide text-white shadow-soft transition-all duration-300 hover:scale-[1.02] hover:bg-ink/90"
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-bold tracking-wide text-white shadow-soft transition-[background-color,box-shadow] duration-200 ease-out hover:bg-ink/85 hover:shadow-[0_4px_12px_rgb(0_0_0/0.18)]"
                     >
                       Ver projeto
                       <ExternalIcon className="size-3.5" />
@@ -196,7 +196,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   {project.linkCodigo && (
                     <ExternalLink
                       href={project.linkCodigo}
-                      className={`inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-bold tracking-wide transition-all duration-300 hover:scale-[1.02] ${
+                      className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-bold tracking-wide transition-[background-color,color,box-shadow,border-color] duration-200 ease-out ${
                         project.linkProjeto
                           ? 'bg-page text-ink hover:bg-bubble/70'
                           : 'bg-ink text-white shadow-soft hover:bg-ink/90'
@@ -239,7 +239,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             <a
               href={sectionHref}
               onClick={handleSpaLinkClick}
-              className="inline-flex h-9 items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-all duration-200 hover:scale-105 hover:bg-bubble/70"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-colors duration-200 hover:bg-bubble/70"
             >
               Voltar à lista
             </a>

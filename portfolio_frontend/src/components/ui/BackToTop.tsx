@@ -19,7 +19,7 @@ export function BackToTop() {
       aria-label="Voltar ao topo"
       tabIndex={isVisible ? 0 : -1}
       aria-hidden={!isVisible}
-      className={`fixed right-4 bottom-5 z-30 grid size-12 place-items-center rounded-full bg-ink text-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:bg-ink/90 sm:right-6 sm:bottom-6 ${
+      className={`fixed right-4 bottom-5 z-30 grid size-12 place-items-center rounded-full bg-ink text-white shadow-soft transition-[opacity,translate,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-ink/85 sm:right-6 sm:bottom-6 ${
         isVisible ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >

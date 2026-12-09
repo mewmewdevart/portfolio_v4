@@ -150,7 +150,7 @@ export function Header({ initialPath }: HeaderProps) {
             </span>
             <button
               type="button"
-              className="grid size-10 place-items-center rounded-full text-ink md:hidden"
+              className="grid size-11 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-page md:hidden"
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
               aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
