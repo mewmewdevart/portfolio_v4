@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { prefersReducedMotion } from '../../lib/motion'
+import { useRef } from 'react'
+import { prefersReducedMotion, useIsomorphicLayoutEffect } from '../../lib/motion'
 import type { TitleEffect } from '../../types'
 
 interface SectionTitleProps {
@@ -16,28 +16,31 @@ const titleClass =
 export function SectionTitle({ id, title, subtitle }: SectionTitleProps) {
   const scope = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const root = scope.current
     if (!root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return
 
-    const rect = root.getBoundingClientRect()
-    if (rect.top <= window.innerHeight) return
+    if (root.getBoundingClientRect().top < window.innerHeight) return
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return
+        const entry = entries.find((item) => item.isIntersecting)
+        if (!entry) return
         observer.disconnect()
+
+        if (entry.boundingClientRect.top < window.innerHeight - 48) return
+
         if (typeof root.animate === 'function') {
           root.animate(
             [
-              { opacity: 0.6, transform: 'translateY(12px)' },
+              { opacity: 0.45, transform: 'translateY(14px)' },
               { opacity: 1, transform: 'translateY(0)' },
             ],
-            { duration: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' },
+            { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' },
           )
         }
       },
-      { rootMargin: '0px 0px -30px 0px', threshold: 0.05 },
+      { rootMargin: '0px', threshold: 0 },
     )
 
     observer.observe(root)

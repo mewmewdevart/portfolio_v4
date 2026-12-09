@@ -61,7 +61,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
           <a
             href="/#web"
             onClick={handleSpaLinkClick}
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
+            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:bg-ink/85 hover:shadow-[0_4px_12px_rgb(0_0_0/0.18)] active:translate-y-0"
           >
             <span aria-hidden="true">←</span>
             Voltar para os projetos
@@ -123,7 +123,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
                     disabled={isDisabled}
                     aria-pressed={isActive}
                     onClick={() => setActiveFilter(option)}
-                    className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-xs font-bold tracking-wide transition-all duration-200 ${
+                    className={`inline-flex h-11 items-center gap-2 rounded-full px-4 text-xs font-bold tracking-wide transition-colors duration-200 ${
                       isActive
                         ? 'cursor-pointer bg-ink text-white shadow-soft'
                         : isDisabled
@@ -133,7 +133,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
                   >
                     <span>{option}</span>
                     <span
-                      className={`rounded-full px-1.5 py-0.5 text-[11px] leading-none ${
+                      className={`rounded-full px-1.5 py-0.5 text-xs leading-none ${
                         isActive ? 'bg-white/20 text-white' : 'bg-panel text-ink-soft'
                       }`}
                     >
@@ -167,7 +167,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Pesquisar título ou tecnologia..."
-                className="h-9 w-full rounded-full border border-line bg-page pr-4 pl-9 text-xs text-ink transition-colors placeholder:text-ink-muted focus:border-ink/40 focus:bg-panel"
+                className="h-11 w-full rounded-full border border-line bg-page pr-4 pl-9 text-base text-ink sm:text-sm transition-colors placeholder:text-ink-muted focus:border-ink/40 focus:bg-panel"
               />
             </div>
           </div>
@@ -221,7 +221,7 @@ export function SectionProjectsPage({ sectionId }: SectionProjectsPageProps) {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-6 inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-ink px-6 text-xs font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90"
+                className="mt-6 inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-ink px-6 text-xs font-bold tracking-wider text-white shadow-soft transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:bg-ink/85 hover:shadow-[0_4px_12px_rgb(0_0_0/0.18)] active:translate-y-0"
               >
                 Limpar filtros
               </button>

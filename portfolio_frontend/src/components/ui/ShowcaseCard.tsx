@@ -22,7 +22,7 @@ interface ShowcaseCardProps {
   meta?: ReactNode
 }
 
-const MAX_BADGE_BUDGET = 38
+const MAX_BADGE_BUDGET = 42
 const BADGE_OVERHEAD = 4
 
 function selectCardSkills(skills: string[] | undefined, badge?: ProjectKind, awardBadge?: string): string[] {
@@ -34,7 +34,7 @@ function selectCardSkills(skills: string[] | undefined, badge?: ProjectKind, awa
   for (const skill of skills) {
     if (selected.length >= maxSkills) break
     const cost = skill.length + BADGE_OVERHEAD
-    if (used + cost <= MAX_BADGE_BUDGET || (selected.length === 0 && used + cost <= 42)) {
+    if (used + cost <= MAX_BADGE_BUDGET || (selected.length === 0 && used + cost <= 44)) {
       selected.push(skill)
       used += cost
     } else {
@@ -60,7 +60,7 @@ export function ShowcaseCard({ id, title, format, externalUrl, imageLabel = titl
   const hasSkills = visibleSkills.length > 0
 
   return (
-    <article className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-tile bg-panel shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-shadow duration-200 hover:shadow-[0_4px_14px_rgb(0_0_0/0.09)]">
+    <article className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-tile border border-line/70 bg-panel shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-shadow duration-200 hover:shadow-[0_4px_14px_rgb(0_0_0/0.09)]">
       <div className="relative aspect-[1200/630] w-full shrink-0 overflow-hidden bg-placeholder">
         <PlaceholderImage src={image} label={imageLabel} loading="lazy" className="size-full object-top" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/[0.06] transition-opacity duration-200 group-hover:opacity-0" />
@@ -104,7 +104,7 @@ export function ShowcaseCard({ id, title, format, externalUrl, imageLabel = titl
           <ExternalLink
             href={externalUrl}
             aria-label={`Abrir ${title}`}
-            className="pointer-events-auto relative z-30 -m-1.5 grid size-8 shrink-0 place-items-center rounded-full text-ink-soft transition-all duration-200 hover:scale-110 hover:bg-page hover:text-ink"
+            className="pointer-events-auto relative z-30 -m-1.5 grid size-8 shrink-0 place-items-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-page hover:text-ink"
           >
             <ExternalIcon className="size-4" />
           </ExternalLink>
