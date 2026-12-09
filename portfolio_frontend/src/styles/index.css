@@ -51,6 +51,27 @@
   ::selection {
     @apply bg-accent-soft text-ink;
   }
+
+  /* Tailwind v4 resets buttons to cursor: default; restore the pointer affordance. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  /* Remove the legacy double-tap-to-zoom delay on interactive elements. */
+  a,
+  button,
+  [role='button'],
+  summary {
+    touch-action: manipulation;
+  }
+
+  /* Never clip long tokens (URLs, identifiers) in body copy. */
+  p,
+  li,
+  dd {
+    overflow-wrap: break-word;
+  }
 }
 
 @keyframes tile-orbit {

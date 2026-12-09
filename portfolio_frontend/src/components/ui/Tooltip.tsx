@@ -38,7 +38,7 @@ export function Tooltip({ label, children }: TooltipProps) {
       {children}
       <span
         aria-hidden="true"
-        className={`absolute bottom-full left-1/2 z-20 mb-2.5 -translate-x-1/2 rounded-lg bg-ink px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-white shadow-soft transition-all duration-200 ease-out before:absolute before:inset-x-0 before:-bottom-3 before:h-3 before:content-[''] ${
+        className={`absolute bottom-full left-1/2 z-20 mb-2.5 -translate-x-1/2 rounded-lg bg-ink px-2.5 py-1 text-xs font-bold whitespace-nowrap text-white shadow-soft transition-[opacity,translate] duration-200 ease-out before:absolute before:inset-x-0 before:-bottom-3 before:h-3 before:content-[''] ${
           isOpen ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-1.5 opacity-0'
         }`}
       >

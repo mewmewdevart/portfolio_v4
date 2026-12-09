@@ -16,7 +16,7 @@ export function ButtonLink({ href, children, size = 'md', className = '', ...pro
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center rounded-full bg-ink font-bold tracking-wider text-white shadow-soft transition-all duration-300 hover:scale-105 hover:bg-ink/90 ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full bg-ink font-bold tracking-wider text-white shadow-soft transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:bg-ink/85 hover:shadow-[0_4px_12px_rgb(0_0_0/0.18)] active:translate-y-0 ${sizeClasses[size]} ${className}`}
       {...props}
     >
       {children}
