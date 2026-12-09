@@ -301,7 +301,7 @@ export function HeroSection() {
             <span
               data-mascot-hint
               aria-hidden="true"
-              className="mb-1 mr-1 rounded-full bg-panel/90 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-ink-soft"
+              className="mb-1 mr-1 rounded-full bg-panel/90 px-2.5 py-0.5 text-xs font-medium tracking-wide text-ink-soft"
             >
               {isTouch ? 'Toque em mim' : '~ Clique em mim'}
             </span>

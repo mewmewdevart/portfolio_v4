@@ -1,5 +1,5 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { prefersReducedMotion } from '../../lib/motion'
+import { useRef, useSyncExternalStore } from 'react'
+import { prefersReducedMotion, useIsomorphicLayoutEffect } from '../../lib/motion'
 import { MiniTile } from './MiniTile'
 
 type TileSpan = 1 | 2
@@ -65,9 +65,10 @@ export function TileField({ side, rows = 6, minWidth, variantOffset = 0, classNa
 function TileFieldGrid({ side, rows, variantOffset, className }: Required<Pick<TileFieldProps, 'side' | 'rows' | 'variantOffset' | 'className'>>) {
   const scope = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const root = scope.current
     if (!root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return
+    if (root.getBoundingClientRect().top < window.innerHeight) return
 
     const tiles = Array.from(root.querySelectorAll<HTMLElement>('[data-tile]'))
     if (tiles.length === 0) return
@@ -75,8 +76,11 @@ function TileFieldGrid({ side, rows, variantOffset, className }: Required<Pick<T
     const ordered = side === 'left' ? [...tiles].reverse() : tiles
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return
+        const entry = entries.find((item) => item.isIntersecting)
+        if (!entry) return
         observer.disconnect()
+
+        if (entry.boundingClientRect.top < window.innerHeight - 64) return
 
         ordered.forEach((tile, index) => {
           if (typeof tile.animate === 'function') {
@@ -86,16 +90,16 @@ function TileFieldGrid({ side, rows, variantOffset, className }: Required<Pick<T
                 { transform: 'scale(1)', opacity: 1 },
               ],
               {
-                duration: 560,
-                delay: index * 24,
-                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                duration: 500,
+                delay: index * 22,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                 fill: 'backwards',
               },
             )
           }
         })
       },
-      { rootMargin: '0px 0px -20px 0px', threshold: 0.05 },
+      { rootMargin: '0px', threshold: 0 },
     )
 
     observer.observe(root)
