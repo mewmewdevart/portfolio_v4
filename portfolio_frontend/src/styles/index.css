@@ -1,12 +1,25 @@
 @import 'tailwindcss';
 
 /*
+ * Metric-matched local fallback for Inter: while the web font loads, text is laid out
+ * with the same box sizes, so the font swap does not shift the layout (CLS).
+ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+/*
  * Design tokens
  * Neutral, soft palette (off-white surfaces, charcoal ink) with a small
  * purple accent reserved for details. Change the accent tokens here only.
  */
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-script: 'Caveat', 'Segoe Script', cursive;
 
   --color-page: #f9f9f9;

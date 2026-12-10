@@ -68,7 +68,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
       )}
 
       {motif === 1 && (
-        <div className="relative overflow-hidden rounded-md px-2 py-0.5 text-xs font-extrabold tracking-[0.22em] text-ink/55 uppercase">
+        <div className="relative overflow-hidden rounded-md px-2 py-0.5 text-xs font-extrabold tracking-[0.22em] text-ink-muted uppercase">
           <span>CSS</span>
           <span className="absolute inset-0 bg-ink/45 animate-[tile-wipe_2.8s_ease-in-out_infinite]" />
         </div>
@@ -175,7 +175,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
 
       {motif === 11 && (
         <div className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)]">
-          <div className="flex w-max gap-3 whitespace-nowrap text-[10px] font-bold tracking-[0.2em] text-ink/40 uppercase animate-[tile-marquee_7s_linear_infinite]">
+          <div className="flex w-max gap-3 whitespace-nowrap text-[10px] font-bold tracking-[0.2em] text-ink-muted uppercase animate-[tile-marquee_7s_linear_infinite]">
             <span>UI · A11Y · CODE ·</span>
             <span>UI · A11Y · CODE ·</span>
           </div>
