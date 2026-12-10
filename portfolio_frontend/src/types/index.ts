@@ -3,6 +3,22 @@ export interface NavItem {
   href: `/#${string}`
 }
 
+export interface ExperienceItem {
+  id: string
+  /** Ex.: "jul 2025 — hoje". */
+  period: string
+  role: string
+  organization: string
+  location?: string
+  /** Frase curta sempre visível, mesmo com o item fechado. */
+  summary: string
+  details: string[]
+  tags: string[]
+  /** Selo escuro exibido antes das tags (ex.: "Freelancer"). */
+  badge?: string
+  current?: boolean
+}
+
 export interface SkillGroup {
   label: string
   items: string[]

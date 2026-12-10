@@ -5,6 +5,7 @@ import { TopPanel } from './components/layout/TopPanel'
 import { ProjectDetailPage } from './components/pages/ProjectDetailPage'
 import { SectionProjectsPage } from './components/pages/SectionProjectsPage'
 import { AboutSection } from './components/sections/AboutSection'
+import { EducationSection, ExperienceSection } from './components/sections/ExperienceSection'
 import { HeroSection } from './components/sections/HeroSection'
 import { ShowcaseGrid } from './components/sections/ShowcaseGrid'
 import { BackToTop } from './components/ui/BackToTop'
@@ -32,6 +33,8 @@ export default function App({ initialPath }: AppProps) {
             <TopPanel>
               <HeroSection />
               <AboutSection />
+              <ExperienceSection />
+              <EducationSection />
             </TopPanel>
             <ShowcaseGrid />
           </>

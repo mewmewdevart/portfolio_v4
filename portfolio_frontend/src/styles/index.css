@@ -247,3 +247,21 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Experience accordion: soft reveal when a <details> item opens. */
+details[open] > .experience-details {
+  animation: experience-reveal 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes experience-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details[open] > .experience-details {
+    animation: none;
+  }
+}
