@@ -119,6 +119,11 @@ function subscribe(onStoreChange: () => void) {
 }
 
 function scrollToAnchor(anchorId: string) {
+  if (anchorId === 'inicio') {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+    return window.requestAnimationFrame(() => {})
+  }
+
   let attempts = 0
   const tryScroll = () => {
     const target = document.getElementById(anchorId)

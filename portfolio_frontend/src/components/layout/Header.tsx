@@ -36,48 +36,45 @@ export function Header({ initialPath }: HeaderProps) {
   useEffect(() => {
     if (activeRoute) return
 
-    let observer: IntersectionObserver | null = null
-    let timerId: number | undefined
-    let attempts = 0
+    let frameId = 0
 
-    const bindObserver = () => {
+    const updateActiveSection = () => {
+      frameId = 0
       const sectionIds = navItems.map((item) => item.href.replace(/^\/?#/, ''))
-      const sections = sectionIds
-        .map((id) => document.getElementById(id))
-        .filter((el): el is HTMLElement => el !== null)
+      const triggerLine = window.innerHeight * 0.38
 
-      if (sections.length < sectionIds.length && attempts < 15) {
-        attempts += 1
-        timerId = window.setTimeout(bindObserver, 80)
-        return
+      let current = `#${sectionIds[0] ?? 'inicio'}`
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= triggerLine) {
+          current = `#${id}`
+        }
       }
 
-      if (sections.length === 0) return
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+        const lastId = sectionIds[sectionIds.length - 1]
+        if (lastId && document.getElementById(lastId)) {
+          current = `#${lastId}`
+        }
+      }
 
-      observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.find((entry) => entry.isIntersecting)
-          if (visible) {
-            setScrollSection(`#${visible.target.id}`)
-          }
-        },
-        { rootMargin: '-40% 0px -50% 0px', threshold: 0 },
-      )
-
-      sections.forEach((section) => observer!.observe(section))
+      setScrollSection(current)
     }
 
-    bindObserver()
-
-    const clearOnTop = () => {
-      if (window.scrollY < 260) setScrollSection('')
+    const handleScroll = () => {
+      if (frameId) return
+      frameId = window.requestAnimationFrame(updateActiveSection)
     }
-    window.addEventListener('scroll', clearOnTop, { passive: true })
+
+    updateActiveSection()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll, { passive: true })
 
     return () => {
-      if (timerId) window.clearTimeout(timerId)
-      observer?.disconnect()
-      window.removeEventListener('scroll', clearOnTop)
+      if (frameId) window.cancelAnimationFrame(frameId)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
     }
   }, [activeRoute])
 
@@ -117,8 +114,8 @@ export function Header({ initialPath }: HeaderProps) {
             <Logo />
           </a>
 
-          <nav aria-label="Navegação principal" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
-            <ul className="flex items-center gap-10">
+          <nav aria-label="Navegação principal" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+            <ul className="flex items-center gap-6 xl:gap-10">
               {navItems.map((item) => {
                 const sectionAnchor = `#${item.href.replace(/^\/?#/, '')}`
                 const isActive = activeSection === sectionAnchor
@@ -128,7 +125,7 @@ export function Header({ initialPath }: HeaderProps) {
                       href={item.href}
                       onClick={handleNavClick}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`relative text-xs font-medium tracking-[0.18em] text-ink uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${
+                      className={`relative whitespace-nowrap text-xs font-medium tracking-[0.18em] text-ink uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${
                         isActive
                           ? 'after:origin-left after:scale-x-100'
                           : 'after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100'
@@ -143,14 +140,14 @@ export function Header({ initialPath }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <span className="hidden md:inline-flex">
+            <span className="hidden lg:inline-flex">
               <ButtonLink href="#contato" size="md" onClick={handleContactClick}>
                 Contato
               </ButtonLink>
             </span>
             <button
               type="button"
-              className="grid size-11 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-page md:hidden"
+              className="grid size-11 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-page lg:hidden"
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
               aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
@@ -168,20 +165,27 @@ export function Header({ initialPath }: HeaderProps) {
         id="mobile-menu"
         aria-label="Navegação principal (mobile)"
         hidden={!isMenuOpen}
-        className="fixed inset-x-0 top-[62px] bottom-0 z-40 flex flex-col items-center justify-center bg-panel/96 backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 top-[62px] bottom-0 z-40 flex flex-col items-center justify-center bg-panel/96 backdrop-blur-md lg:hidden"
       >
         <ul className="flex flex-col items-center gap-3 py-6">
-          {[...navItems, { label: 'Contato', href: '#contato' as const }].map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={item.href === '#contato' ? handleContactClick : handleNavClick}
-                className="block rounded-full px-8 py-3 text-base font-medium tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {[...navItems, { label: 'Contato', href: '#contato' as const }].map((item) => {
+            const sectionAnchor = `#${item.href.replace(/^\/?#/, '')}`
+            const isActive = item.href !== '#contato' && activeSection === sectionAnchor
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={item.href === '#contato' ? handleContactClick : handleNavClick}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`block rounded-full px-8 py-3 text-base tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page ${
+                    isActive ? 'bg-page font-bold' : 'font-medium'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </nav>
     </>
