@@ -101,8 +101,8 @@ export function HeroSection() {
             { transform: `translate(${dx}px, ${dy}px) scale(0) rotate(${spin}deg)`, opacity: 0 },
           ],
           {
-            duration: 350,
-            delay: 1020 + index * 25,
+            duration: 300,
+            delay: 600 + index * 20,
             easing: 'cubic-bezier(0.55, 0.055, 0.675, 0.19)',
             fill: 'forwards',
           },
@@ -121,8 +121,8 @@ export function HeroSection() {
             { transform: 'translateY(0px) rotate(0deg)' },
           ],
           {
-            duration: 640,
-            delay: 420 + index * 30,
+            duration: 480,
+            delay: 260 + index * 25,
           },
         ),
       )
@@ -133,8 +133,8 @@ export function HeroSection() {
         logoEl.animate(
           [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }],
           {
-            duration: 950,
-            delay: 1180,
+            duration: 700,
+            delay: 650,
             easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)',
             fill: 'backwards',
           },
@@ -148,7 +148,7 @@ export function HeroSection() {
           [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
           {
             duration: 350,
-            delay: 2050,
+            delay: 1250,
             easing: 'cubic-bezier(0.34, 1.9, 0.64, 1)',
             fill: 'backwards',
           },
@@ -164,8 +164,8 @@ export function HeroSection() {
             { transform: 'translateY(0%) scaleX(1) scaleY(1)', opacity: 1 },
           ],
           {
-            duration: 550,
-            delay: 1850,
+            duration: 500,
+            delay: 1050,
             easing: 'cubic-bezier(0.34, 1.65, 0.64, 1)',
             fill: 'backwards',
           },
@@ -182,7 +182,7 @@ export function HeroSection() {
           ],
           {
             duration: 400,
-            delay: 2300,
+            delay: 1350,
             easing: 'cubic-bezier(0.34, 1.72, 0.64, 1)',
             fill: 'backwards',
           },
@@ -199,7 +199,7 @@ export function HeroSection() {
           ],
           {
             duration: 300,
-            delay: 2500,
+            delay: 1500,
             easing: 'ease-out',
             fill: 'backwards',
           },

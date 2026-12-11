@@ -131,7 +131,7 @@ export function Header({ initialPath }: HeaderProps) {
 
           <div className="flex items-center gap-2">
             <span className="hidden lg:inline-flex">
-              <ResumeButton label="Baixar curriculo" />
+              <ResumeButton label="Baixar currículo" />
             </span>
             <button
               type="button"
@@ -180,7 +180,7 @@ export function Header({ initialPath }: HeaderProps) {
               onClick={closeMenu}
               className="block rounded-full px-8 py-3 text-base font-medium tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page"
             >
-              Baixar curriculo
+              Baixar currículo
             </a>
           </li>
         </ul>
