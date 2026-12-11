@@ -11,9 +11,9 @@ Hoje evoluo o Portal do Desenvolvedor BaaS do Santander na F1RST. Amo criar e tr
 ## Seções
 
 - [Página inicial](https://portfolio-mewmew-v4.vercel.app/): Visão geral, destaques, resumo profissional e vitrine de projetos.
-- [Desenvolvimento](https://portfolio-mewmew-v4.vercel.app/#desenvolvimento): Aplicações web, softwares e scripts (6 itens).
-- [Design](https://portfolio-mewmew-v4.vercel.app/#design): Interfaces, Pixelart e Identidade visual (1 item).
-- [OSS](https://portfolio-mewmew-v4.vercel.app/#oss): Projetos de código aberto (2 itens).
+- [Desenvolvimento](https://portfolio-mewmew-v4.vercel.app/#desenvolvimento): Projetos web e de software (6 itens).
+- [Design](https://portfolio-mewmew-v4.vercel.app/#design): Interfaces e identidade visual (2 itens).
+- [OSS](https://portfolio-mewmew-v4.vercel.app/#oss): Código aberto e comunidade (2 itens).
 
 ## Cases e Projetos
 
@@ -29,6 +29,7 @@ Hoje evoluo o Portal do Desenvolvedor BaaS do Santander na F1RST. Amo criar e tr
 ### Design
 
 - [Mutirão Design System - Citizen Tech, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/mutirao-design-system) (Desafio · Design System): Sistema de design autoral no Figma — acessível, multi-tema e responsivo — criado para unificar as 14 interfaces do projeto Mutirão. — [Live](https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/) | [Código](https://github.com/mewmewdevart/CitizenTechFIAPChallenge)
+- [MewMewDevArt - Brand Guideline](https://portfolio-mewmew-v4.vercel.app/projetos/mewmewdevart-brand-guideline) (Estudo · Identidade Visual): A identidade visual da minha marca pessoal, com logo, paleta Lavanda e pink e contraste AAA em todo texto, ligada por tokens do Figma ao código. — [Live](https://portfolio-mewmew-v4.vercel.app/)
 
 ### OSS
 

@@ -705,6 +705,68 @@
           "alt": "Painel Ajustes de leitura do Mutirão com tamanho do texto, alto contraste, destaque de links e redução de animações"
         }
       ]
+    },
+    {
+      "id": "design-mewmewdevart-brand",
+      "slug": "mewmewdevart-brand-guideline",
+      "categoria": "design",
+      "tipo": "Estudo",
+      "banner": "/images/projects/mewmewdevart-brand-guideline.webp",
+      "bannerAlt": "Capa do Brand Guideline MewMewDevArt: o símbolo da marca, um rosto com cabelo cacheado e dois gatos, cercado por ícones de cursor, código e interface",
+      "titulo": "MewMewDevArt - Brand Guideline",
+      "formato": "Identidade Visual",
+      "subtitulo": "A identidade visual da minha marca pessoal, com logo, paleta Lavanda e pink e contraste AAA em todo texto, ligada por tokens do Figma ao código.",
+      "contexto": "Projeto pessoal · Figma",
+      "papel": "Branding, Design System e implementação",
+      "ano": "2026",
+      "descricao": [
+        "Guia de marca construído no Figma a partir do logo do portfólio: arquitetura de logomark e logotype, versões com e sem gatos, regras de área de proteção, tamanho mínimo, usos incorretos e aplicação em fundos claros, escuros e coloridos.",
+        "A paleta foi organizada por papel (primary, secondary, accent e neutral) e validada numa matriz de contraste WCAG. As mesmas variáveis do Figma viraram os tokens CSS deste site."
+      ],
+      "destaques": [
+        "Paleta Lavanda e pink organizada por papel, com tons soft para chips e selos.",
+        "Matriz de contraste com AAA (7:1) em todo texto e AA (3:1) em elementos gráficos.",
+        "Aplicações para LinkedIn, GitHub, cartão digital e mockups desktop e mobile."
+      ],
+      "skills": [
+        "Branding",
+        "Design Tokens",
+        "WCAG"
+      ],
+      "linkCodigo": "",
+      "linkProjeto": "https://portfolio-mewmew-v4.vercel.app/",
+      "resultados": [
+        {
+          "valor": "7:1",
+          "rotulo": "contraste mínimo em todo texto"
+        },
+        {
+          "valor": "4",
+          "rotulo": "variações de logo"
+        },
+        {
+          "valor": "13",
+          "rotulo": "tokens de cor no Figma e no CSS"
+        }
+      ],
+      "problema": "O portfólio tinha logo e cores, mas não tinha regras: cada peça nova para LinkedIn ou para o site exigia decidir tudo de novo.",
+      "decisoes": [
+        {
+          "titulo": "Cores por papel, não por nome",
+          "escolha": "Primary, secondary, accent e neutral, cada um com um uso definido. Trocar a paleta é trocar só os valores."
+        },
+        {
+          "titulo": "AAA onde existe leitura",
+          "contexto": "O pink e o lilás de marca não chegam a 7:1 com texto pequeno.",
+          "escolha": "Tons soft (#D2C6EC e #FFB3D4) para chips e selos; as cores vivas ficam para logo, confete e ilustração."
+        }
+      ],
+      "galeria": [
+        {
+          "src": "/images/projects/mewmewdevart-brand-guideline.webp",
+          "alt": "Capa do Brand Guideline MewMewDevArt: o símbolo da marca, um rosto com cabelo cacheado e dois gatos, cercado por ícones de cursor, código e interface"
+        }
+      ]
     }
   ],
   "sistemas": [

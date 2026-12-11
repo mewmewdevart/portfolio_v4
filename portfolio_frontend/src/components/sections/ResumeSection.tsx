@@ -59,7 +59,7 @@ export function ResumeSection({
                         </span>
                       )}
                       {item.current && (
-                        <span className="rounded-[6px] bg-accent-soft px-2 py-px text-[11px] font-bold tracking-wide text-accent-ink uppercase">
+                        <span className="rounded-[6px] bg-accent-soft px-2 py-px text-[11px] font-bold tracking-wide text-ink uppercase">
                           {currentLabel}
                         </span>
                       )}
@@ -73,7 +73,7 @@ export function ResumeSection({
 
                   <span
                     aria-hidden="true"
-                    className="col-start-2 row-start-2 grid size-10 place-items-center self-center rounded-full border border-line bg-panel text-ink shadow-xs transition-[background-color,border-color,color,scale] duration-200 group-hover:scale-105 group-hover:border-ink/25 group-open:border-transparent group-open:bg-accent-soft group-open:text-accent-ink sm:col-start-3 sm:row-start-1"
+                    className="col-start-2 row-start-2 grid size-10 place-items-center self-center rounded-full border border-line bg-panel text-ink shadow-xs transition-[background-color,border-color,color,scale] duration-200 group-hover:scale-105 group-hover:border-ink/25 group-open:border-transparent group-open:bg-secondary group-open:text-ink sm:col-start-3 sm:row-start-1"
                   >
                     <svg
                       viewBox="0 0 16 16"
@@ -94,7 +94,7 @@ export function ResumeSection({
                     <ul className="space-y-1.5 text-xs leading-relaxed text-ink sm:text-[13px]">
                       {item.details.map((detail) => (
                         <li key={detail} className="flex items-start gap-2.5">
-                          <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent" />
+                          <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-primary" />
                           <span>{detail}</span>
                         </li>
                       ))}

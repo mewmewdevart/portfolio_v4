@@ -79,7 +79,7 @@ function selectCardSkills(skills: string[] | undefined, badge?: ProjectKind, awa
 const BADGE_VARIANT_CLASSES: Record<ProjectKind, string> = {
   Trabalho: 'bg-ink text-white',
   Desafio: 'bg-bubble text-ink',
-  Comunidade: 'bg-accent-soft text-accent-ink',
+  Comunidade: 'bg-secondary-soft text-ink',
   Estudo: 'border border-line bg-page text-ink-soft',
 }
 
@@ -141,7 +141,7 @@ export function ShowcaseCard({
               </span>
             )}
             {awardBadge && (
-              <span className="inline-flex shrink-0 items-center rounded-[6px] bg-accent-soft px-2 py-0.5 text-xs font-bold tracking-[0.02em] text-accent-ink">
+              <span className="inline-flex shrink-0 items-center rounded-[6px] bg-secondary-soft px-2 py-0.5 text-xs font-bold tracking-[0.02em] text-ink">
                 {awardBadge}
               </span>
             )}

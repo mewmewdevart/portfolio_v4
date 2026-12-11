@@ -15,7 +15,7 @@ export function Footer() {
         <div className="mx-auto flex max-w-[460px] flex-col items-center px-6 text-center lg:col-start-2 lg:row-start-1">
           <p className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">Contato</p>
           <h2 id="contact-title" className="mt-3 text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl">
-            Vamos construir algo <span className="text-accent">juntos</span>.
+            Vamos construir algo <span className="text-primary">juntos</span>.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
             Tem uma vaga, um projeto ou só quer trocar uma ideia sobre front-end, acessibilidade ou Design Systems? Me chama por uma das redes abaixo.

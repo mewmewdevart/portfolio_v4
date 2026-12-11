@@ -10,7 +10,7 @@ import { PlaceholderImage } from '../ui/PlaceholderImage'
 const DETAIL_BADGE_CLASSES: Record<ProjectKind, string> = {
   Trabalho: 'bg-ink text-white',
   Desafio: 'bg-bubble text-ink',
-  Comunidade: 'bg-accent-soft text-accent-ink',
+  Comunidade: 'bg-secondary-soft text-ink',
   Estudo: 'border border-line bg-panel text-ink-soft',
 }
 
@@ -185,7 +185,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 {project.tipo}
               </li>
               {project.awardBadge && (
-                <li className="rounded-[6px] bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent-ink">
+                <li className="rounded-[6px] bg-secondary-soft px-2.5 py-1 text-xs font-bold text-ink">
                   {project.awardBadge}
                 </li>
               )}
@@ -250,7 +250,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                     {project.decisions.map((decision, index) => (
                       <li key={decision.titulo} className="rounded-tile bg-panel p-5 shadow-card">
                         <h3 className="flex items-baseline gap-2.5 text-[15px] leading-snug font-bold text-ink sm:text-base">
-                          <span aria-hidden="true" className="text-xs font-bold text-accent-ink tabular-nums">
+                          <span aria-hidden="true" className="text-xs font-bold text-primary-text tabular-nums">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           {decision.titulo}
@@ -270,7 +270,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                           </div>
                         )}
                         <div className="mt-3 rounded-[10px] bg-page px-4 py-3">
-                          <p className="text-xs font-bold tracking-[0.04em] text-accent-ink uppercase">Escolha</p>
+                          <p className="text-xs font-bold tracking-[0.04em] text-primary-text uppercase">Escolha</p>
                           <p className="mt-1 text-sm leading-relaxed text-ink">{decision.escolha}</p>
                         </div>
                       </li>
@@ -292,7 +292,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   <ul className="mt-3.5 space-y-3 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.highlights.map((highlight) => (
                       <li key={highlight} className="flex items-start gap-3">
-                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -334,7 +334,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                             }}
                             className={`-ml-px block border-l-2 py-1 pl-3.5 text-sm transition-colors duration-200 ${
                               isActive
-                                ? 'border-accent font-bold text-ink'
+                                ? 'border-primary font-bold text-ink'
                                 : 'border-transparent font-medium text-ink-soft hover:text-ink'
                             }`}
                           >
@@ -491,7 +491,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 )}
               </span>
               <span className="flex min-w-0 flex-col justify-center gap-1.5 p-5 sm:p-6">
-                <span className="text-xs font-bold tracking-[0.08em] text-accent-ink uppercase">Próximo projeto</span>
+                <span className="text-xs font-bold tracking-[0.08em] text-primary-text uppercase">Próximo projeto</span>
                 <span className="flex items-center justify-between gap-4">
                   <span className="min-w-0 text-lg leading-snug font-bold text-ink sm:text-xl">{next.title}</span>
                   <span

@@ -17,7 +17,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
     <div className={`relative grid place-items-center overflow-hidden rounded-tile bg-page ${className}`}>
       {motif === 0 && (
         <div className="relative grid size-14 place-items-center">
-          <div className="absolute size-8 border border-ink/20 bg-accent-soft/35 animate-[tile-morph_6s_ease-in-out_infinite]" />
+          <div className="absolute size-8 border border-ink/20 bg-secondary/35 animate-[tile-morph_6s_ease-in-out_infinite]" />
           <svg viewBox="0 0 64 64" className="relative size-full overflow-visible" fill="none" aria-hidden="true">
             <g transform="rotate(-28 32 32)">
               <ellipse cx="32" cy="32" rx="24" ry="9.5" className="stroke-ink/10" strokeWidth="1.4" />
@@ -40,7 +40,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
                 rx="24"
                 ry="9.5"
                 style={{ animationDirection: 'reverse' }}
-                className="stroke-accent/45 animate-[tile-trace_3.4s_linear_infinite]"
+                className="stroke-primary/45 animate-[tile-trace_3.4s_linear_infinite]"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeDasharray="24 88"
@@ -81,7 +81,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
               key={index}
               style={{ animationDelay: `${delay}s` }}
               className={`w-1.5 origin-bottom rounded-full animate-[tile-bar_1.1s_ease-in-out_infinite] ${
-                index === 2 ? 'h-full bg-accent/40' : 'h-full bg-ink/45'
+                index === 2 ? 'h-full bg-primary/40' : 'h-full bg-ink/45'
               }`}
             />
           ))}
@@ -102,7 +102,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
       {motif === 4 && (
         <div className="flex items-center gap-1 font-mono text-sm font-bold text-ink/50">
           <span>&lt;</span>
-          <span className="text-accent/55 animate-[tile-blink_1.4s_ease-in-out_infinite]">/</span>
+          <span className="text-primary/55 animate-[tile-blink_1.4s_ease-in-out_infinite]">/</span>
           <span>&gt;</span>
         </div>
       )}
@@ -124,7 +124,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
       {motif === 6 && (
         <div className="relative grid size-12 place-items-center">
           <span className="absolute inset-0 rounded-full border-2 border-ink/25 animate-[tile-ripple_2.4s_ease-out_infinite]" />
-          <span style={{ animationDelay: '0.8s' }} className="absolute inset-0 rounded-full border-2 border-accent/35 animate-[tile-ripple_2.4s_ease-out_infinite]" />
+          <span style={{ animationDelay: '0.8s' }} className="absolute inset-0 rounded-full border-2 border-primary/35 animate-[tile-ripple_2.4s_ease-out_infinite]" />
           <span className="size-2 rounded-full bg-ink/45" />
         </div>
       )}
@@ -136,7 +136,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
               key={index}
               style={{ animationDelay: `${delay}s` }}
               className={`size-2.5 rounded-full animate-[tile-float_1.3s_ease-in-out_infinite] ${
-                index === 1 ? 'bg-accent/40' : 'bg-ink/45'
+                index === 1 ? 'bg-primary/40' : 'bg-ink/45'
               }`}
             />
           ))}
@@ -146,9 +146,9 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
       {motif === 8 && (
         <div className="grid size-8 grid-cols-2 gap-1 animate-[tile-orbit_5s_linear_infinite]">
           <span className="rounded-xs bg-ink/45" />
-          <span className="rounded-xs bg-accent-soft/80" />
+          <span className="rounded-xs bg-secondary/80" />
           <span className="rounded-xs bg-ink/15" />
-          <span className="rounded-xs bg-accent/35" />
+          <span className="rounded-xs bg-primary/35" />
         </div>
       )}
 
@@ -159,7 +159,7 @@ export function MiniTile({ variant = 0, className = '' }: MiniTileProps) {
               key={index}
               style={{ animationDelay: `${index * 0.12}s` }}
               className={`size-2 rounded-[2px] ${
-                active ? 'bg-accent/40 animate-[tile-blink_2.2s_ease-in-out_infinite]' : 'bg-ink/15'
+                active ? 'bg-primary/40 animate-[tile-blink_2.2s_ease-in-out_infinite]' : 'bg-ink/15'
               }`}
             />
           ))}

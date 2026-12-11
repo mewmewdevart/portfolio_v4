@@ -18,7 +18,7 @@ interface ParticleSpec {
   size: number
   delay: number
   spin: number
-  accent: 'primary' | 'soft'
+  tone: 'primary' | 'accent'
   hollow?: boolean
 }
 
@@ -28,27 +28,27 @@ const STAMP_VARIANTS: readonly StampVariant[] = ['stars', 'dots']
 
 const PARTICLE_PRESETS: Record<StampVariant, readonly ParticleSpec[]> = {
   stars: [
-    { dx: -46, dy: -36, size: 16, delay: 0, spin: 75, accent: 'primary' },
-    { dx: 44, dy: -40, size: 13, delay: 30, spin: -65, accent: 'soft' },
-    { dx: -56, dy: 10, size: 11, delay: 50, spin: 90, accent: 'soft' },
-    { dx: 54, dy: 8, size: 15, delay: 20, spin: -80, accent: 'primary' },
-    { dx: -26, dy: 46, size: 12, delay: 40, spin: 60, accent: 'primary' },
-    { dx: 30, dy: 44, size: 14, delay: 60, spin: -70, accent: 'soft' },
+    { dx: -46, dy: -36, size: 16, delay: 0, spin: 75, tone: 'primary' },
+    { dx: 44, dy: -40, size: 13, delay: 30, spin: -65, tone: 'accent' },
+    { dx: -56, dy: 10, size: 11, delay: 50, spin: 90, tone: 'accent' },
+    { dx: 54, dy: 8, size: 15, delay: 20, spin: -80, tone: 'primary' },
+    { dx: -26, dy: 46, size: 12, delay: 40, spin: 60, tone: 'primary' },
+    { dx: 30, dy: 44, size: 14, delay: 60, spin: -70, tone: 'accent' },
   ],
   dots: [
-    { dx: -44, dy: -38, size: 10, delay: 0, spin: 0, accent: 'primary' },
-    { dx: 42, dy: -42, size: 8, delay: 20, spin: 0, accent: 'soft' },
-    { dx: 0, dy: -54, size: 9, delay: 40, spin: 0, accent: 'primary', hollow: true },
-    { dx: -54, dy: 12, size: 9, delay: 30, spin: 0, accent: 'soft' },
-    { dx: 54, dy: 14, size: 11, delay: 10, spin: 0, accent: 'primary' },
-    { dx: -30, dy: 46, size: 8, delay: 50, spin: 0, accent: 'primary', hollow: true },
-    { dx: 32, dy: 44, size: 10, delay: 40, spin: 0, accent: 'soft' },
+    { dx: -44, dy: -38, size: 10, delay: 0, spin: 0, tone: 'primary' },
+    { dx: 42, dy: -42, size: 8, delay: 20, spin: 0, tone: 'accent' },
+    { dx: 0, dy: -54, size: 9, delay: 40, spin: 0, tone: 'primary', hollow: true },
+    { dx: -54, dy: 12, size: 9, delay: 30, spin: 0, tone: 'accent' },
+    { dx: 54, dy: 14, size: 11, delay: 10, spin: 0, tone: 'primary' },
+    { dx: -30, dy: 46, size: 8, delay: 50, spin: 0, tone: 'primary', hollow: true },
+    { dx: 32, dy: 44, size: 10, delay: 40, spin: 0, tone: 'accent' },
   ],
 }
 
 const dotClasses = {
-  solid: { primary: 'bg-accent', soft: 'bg-accent-soft' },
-  hollow: { primary: 'border-2 border-accent', soft: 'border-2 border-accent-soft' },
+  solid: { primary: 'bg-primary', accent: 'bg-accent' },
+  hollow: { primary: 'border-2 border-primary', accent: 'border-2 border-accent' },
 } as const
 
 function StarGlyph({ size, className }: { size: number; className: string }) {
@@ -124,16 +124,16 @@ function StampMark({ stamp, onDone }: { stamp: Stamp; onDone: (id: number) => vo
   return (
     <div ref={scope} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: stamp.x, top: stamp.y }}>
       {stamp.variant === 'dots' && (
-        <span data-stamp-ring className="absolute top-1/2 left-1/2 size-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent opacity-0" />
+        <span data-stamp-ring className="absolute top-1/2 left-1/2 size-12 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary opacity-0" />
       )}
 
       {particles.map((spec, index) => (
         <span key={index} data-stamp-particle className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0">
           {stamp.variant === 'stars' ? (
-            <StarGlyph size={spec.size} className={spec.accent === 'primary' ? 'text-accent' : 'text-accent-soft'} />
+            <StarGlyph size={spec.size} className={spec.tone === 'primary' ? 'text-primary' : 'text-accent'} />
           ) : (
             <span
-              className={`block rounded-full ${dotClasses[spec.hollow ? 'hollow' : 'solid'][spec.accent]}`}
+              className={`block rounded-full ${dotClasses[spec.hollow ? 'hollow' : 'solid'][spec.tone]}`}
               style={{ width: spec.size, height: spec.size }}
             />
           )}
@@ -142,7 +142,7 @@ function StampMark({ stamp, onDone }: { stamp: Stamp; onDone: (id: number) => vo
 
       <div
         data-stamp-logo
-        className="relative aspect-[282/258] w-14 bg-accent opacity-0"
+        className="relative aspect-[282/258] w-14 bg-primary opacity-0"
         style={{
           WebkitMaskImage: "url('/logo.svg')",
           maskImage: "url('/logo.svg')",
@@ -159,7 +159,7 @@ function StampMark({ stamp, onDone }: { stamp: Stamp; onDone: (id: number) => vo
 }
 
 /**
- * Stamps the SVG logo in the accent color wherever the user clicks outside
+ * Stamps the SVG logo in the primary color wherever the user clicks outside
  * links and interactive controls, alternating between star and dot burst animations.
  */
 export function ClickStamp() {
