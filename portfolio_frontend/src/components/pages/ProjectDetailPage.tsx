@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { getAdjacentProjects, getProjectById, getSectionIdForCategory, sectionBreadcrumbLabels, sectionLabels } from '../../data/content'
-import { getProjectHref, getSectionHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
+import { getAdjacentProjects, getProjectById, getSectionIdForCategory, sectionLabels, showcaseSectionTitles } from '../../data/content'
+import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { ProjectKind } from '../../types'
 import { Container } from '../ui/Container'
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
@@ -10,7 +10,7 @@ import { PlaceholderImage } from '../ui/PlaceholderImage'
 const DETAIL_BADGE_CLASSES: Record<ProjectKind, string> = {
   Trabalho: 'bg-ink text-white',
   Desafio: 'bg-bubble text-ink',
-  Comunidade: 'bg-accent-soft text-accent-ink',
+  Comunidade: 'bg-secondary-soft text-ink',
   Estudo: 'border border-line bg-panel text-ink-soft',
 }
 
@@ -101,7 +101,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           <a
             href="/#desenvolvimento"
             onClick={handleSpaLinkClick}
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:bg-ink/85 hover:shadow-[0_4px_12px_rgb(0_0_0/0.18)] active:translate-y-0"
+            className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-raised transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:bg-ink/85 hover:shadow-raised-hover active:translate-y-0"
           >
             <span aria-hidden="true">←</span>
             Voltar para os projetos
@@ -113,8 +113,8 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
 
   const sectionId = getSectionIdForCategory(project.categoria)
   const categoryLabel = sectionLabels[project.categoria]
-  const breadcrumbSectionLabel = sectionBreadcrumbLabels[sectionId]
-  const sectionHref = getSectionHref(sectionId)
+  const sectionTitle = showcaseSectionTitles[sectionId]
+  const sectionHref = `/#${sectionId}`
   const { prev, next } = getAdjacentProjects(project.id)
   const relatedVersions = project.relatedIds
     .map((id) => getProjectById(id))
@@ -139,7 +139,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             </li>
             <li>
               <a href={sectionHref} onClick={handleSpaLinkClick} className="transition-colors hover:text-ink">
-                {breadcrumbSectionLabel}
+                {sectionTitle}
               </a>
             </li>
             <li aria-hidden="true" className="text-ink-muted">
@@ -153,7 +153,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
 
         <article aria-labelledby="project-detail-title" className="space-y-8 sm:space-y-10">
           {/* Imagem única em proporção natural para evitar cortes */}
-          <figure className="overflow-hidden rounded-tile bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.06)]">
+          <figure className="overflow-hidden rounded-tile bg-panel shadow-card">
             {heroImageSrc ? (
               <img
                 src={heroImageSrc}
@@ -185,7 +185,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 {project.tipo}
               </li>
               {project.awardBadge && (
-                <li className="rounded-[6px] bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent-ink">
+                <li className="rounded-[6px] bg-secondary-soft px-2.5 py-1 text-xs font-bold text-ink">
                   {project.awardBadge}
                 </li>
               )}
@@ -248,9 +248,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   </h2>
                   <ol className="mt-3.5 space-y-4">
                     {project.decisions.map((decision, index) => (
-                      <li key={decision.titulo} className="rounded-tile bg-panel p-5 shadow-[0_1px_4px_rgb(0_0_0/0.06)]">
+                      <li key={decision.titulo} className="rounded-tile bg-panel p-5 shadow-card">
                         <h3 className="flex items-baseline gap-2.5 text-[15px] leading-snug font-bold text-ink sm:text-base">
-                          <span aria-hidden="true" className="text-xs font-bold text-accent-ink tabular-nums">
+                          <span aria-hidden="true" className="text-xs font-bold text-primary-text tabular-nums">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           {decision.titulo}
@@ -270,7 +270,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                           </div>
                         )}
                         <div className="mt-3 rounded-[10px] bg-page px-4 py-3">
-                          <p className="text-xs font-bold tracking-[0.04em] text-accent-ink uppercase">Escolha</p>
+                          <p className="text-xs font-bold tracking-[0.04em] text-primary-text uppercase">Escolha</p>
                           <p className="mt-1 text-sm leading-relaxed text-ink">{decision.escolha}</p>
                         </div>
                       </li>
@@ -292,7 +292,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   <ul className="mt-3.5 space-y-3 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.highlights.map((highlight) => (
                       <li key={highlight} className="flex items-start gap-3">
-                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -314,7 +314,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               )}
             </div>
 
-            <aside aria-label="Informações e links do projeto" className="space-y-6 rounded-tile bg-panel p-6 shadow-[0_1px_4px_rgb(0_0_0/0.06)] lg:sticky lg:top-24">
+            <aside aria-label="Informações e links do projeto" className="space-y-6 rounded-tile bg-panel p-6 shadow-card lg:sticky lg:top-24">
               {tocIds.length > 1 && (
                 <nav aria-labelledby="project-toc-heading" className="hidden border-b border-line pb-5 lg:block">
                   <h2 id="project-toc-heading" className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">
@@ -334,7 +334,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                             }}
                             className={`-ml-px block border-l-2 py-1 pl-3.5 text-sm transition-colors duration-200 ${
                               isActive
-                                ? 'border-accent font-bold text-ink'
+                                ? 'border-primary font-bold text-ink'
                                 : 'border-transparent font-medium text-ink-soft hover:text-ink'
                             }`}
                           >
@@ -379,7 +379,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   {project.linkProjeto && (
                     <ExternalLink
                       href={project.linkProjeto}
-                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-bold tracking-wide text-white shadow-soft transition-[background-color,box-shadow] duration-200 ease-out hover:bg-ink/85 hover:shadow-[0_4px_12px_rgb(0_0_0/0.18)]"
+                      className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-bold tracking-wide text-white shadow-raised transition-[background-color,box-shadow] duration-200 ease-out hover:bg-ink/85 hover:shadow-raised-hover"
                     >
                       Ver projeto
                       <ExternalIcon className="size-3.5" />
@@ -391,7 +391,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                       className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-bold tracking-wide transition-[background-color,color,box-shadow,border-color] duration-200 ease-out ${
                         project.linkProjeto
                           ? 'bg-page text-ink hover:bg-bubble/70'
-                          : 'bg-ink text-white shadow-soft hover:bg-ink/90'
+                          : 'bg-ink text-white shadow-raised hover:bg-ink/90'
                       }`}
                     >
                       Ver código
@@ -450,7 +450,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               >
                 <span
                   aria-hidden="true"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-panel text-ink shadow-[0_1px_4px_rgb(0_0_0/0.08)] transition-transform duration-200 group-hover:-translate-x-0.5"
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-panel text-ink shadow-xs transition-transform duration-200 group-hover:-translate-x-0.5"
                 >
                   ←
                 </span>
@@ -463,9 +463,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             <a
               href={sectionHref}
               onClick={handleSpaLinkClick}
-              className="inline-flex h-11 w-fit items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-colors duration-200 hover:bg-bubble/70"
+              className="inline-flex h-11 w-fit items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-xs transition-colors duration-200 hover:bg-bubble/70"
             >
-              Voltar à lista
+              Voltar para {sectionTitle}
             </a>
           </div>
 
@@ -473,7 +473,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             <a
               href={getProjectHref(next.id)}
               onClick={handleSpaLinkClick}
-              className="group order-1 grid overflow-hidden rounded-tile bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.06)] transition-shadow duration-200 hover:shadow-[0_6px_20px_rgb(0_0_0/0.1)] sm:grid-cols-[minmax(0,240px)_1fr] md:order-2"
+              className="group order-1 grid overflow-hidden rounded-tile bg-panel shadow-card transition-shadow duration-200 hover:shadow-card-hover sm:grid-cols-[minmax(0,240px)_1fr] md:order-2"
             >
               <span className="block aspect-[1200/543] overflow-hidden bg-placeholder sm:aspect-auto sm:h-full">
                 {next.image ? (
@@ -491,7 +491,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 )}
               </span>
               <span className="flex min-w-0 flex-col justify-center gap-1.5 p-5 sm:p-6">
-                <span className="text-xs font-bold tracking-[0.08em] text-accent-ink uppercase">Próximo projeto</span>
+                <span className="text-xs font-bold tracking-[0.08em] text-primary-text uppercase">Próximo projeto</span>
                 <span className="flex items-center justify-between gap-4">
                   <span className="min-w-0 text-lg leading-snug font-bold text-ink sm:text-xl">{next.title}</span>
                   <span

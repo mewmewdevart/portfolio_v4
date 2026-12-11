@@ -1,5 +1,5 @@
-import type { ShowcaseItem, ShowcaseSectionConfig } from '../types'
-import { allProjects, getProjectBySlugOrId, getSectionById, getSectionIdForCategory, sectionBreadcrumbLabels } from './content'
+import type { ShowcaseItem } from '../types'
+import { allProjects, getProjectBySlugOrId, getSectionIdForCategory, showcaseSectionTitles } from './content'
 import { SITE_URL, siteConfig, skillGroups, socialLinks } from './site'
 
 export interface PageSeoMetadata {
@@ -134,57 +134,10 @@ export const HOME_SEO: PageSeoMetadata = {
   ],
 }
 
-export function getSectionSeo(section: ShowcaseSectionConfig): PageSeoMetadata {
-  const canonicalUrl = `${SITE_URL}/secoes/${encodeURIComponent(section.id)}`
-  const description = `${section.title}: ${section.subtitle}. Portfólio de ${siteConfig.name} (${siteConfig.brandName}).`
-
-  return {
-    title: `${section.title} · ${siteConfig.shortName}`,
-    description,
-    canonicalUrl,
-    robots: 'index, follow',
-    ogType: 'website',
-    ogTitle: `${section.title} · ${siteConfig.brandName}`,
-    ogDescription: `${section.subtitle} (${section.items.length} projetos)`,
-    ogUrl: canonicalUrl,
-    ogImage: `${SITE_URL}${siteConfig.defaultOgImage}`,
-    ogImageAlt: `${section.title} — Portfólio de ${siteConfig.name}`,
-    jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: section.title,
-        description,
-        url: canonicalUrl,
-        inLanguage: 'pt-BR',
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: section.items.length,
-          itemListElement: section.items.map((item, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name: item.title,
-            url: `${SITE_URL}/projetos/${encodeURIComponent(item.slug)}`,
-          })),
-        },
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: sectionBreadcrumbLabels[section.id], item: canonicalUrl },
-        ],
-      },
-    ],
-  }
-}
-
 export function getProjectSeo(project: ShowcaseItem): PageSeoMetadata {
   const canonicalUrl = `${SITE_URL}/projetos/${encodeURIComponent(project.slug)}`
   const sectionId = getSectionIdForCategory(project.categoria)
-  const sectionUrl = `${SITE_URL}/secoes/${encodeURIComponent(sectionId)}`
+  const sectionUrl = `${SITE_URL}/#${encodeURIComponent(sectionId)}`
   const imagePath = project.image || project.tabletImage || siteConfig.defaultOgImage
   const ogImage = toAbsoluteUrl(imagePath)
   const ogImageAlt = project.imageLabel || project.tabletImageLabel || project.title
@@ -207,7 +160,7 @@ export function getProjectSeo(project: ShowcaseItem): PageSeoMetadata {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: sectionBreadcrumbLabels[sectionId], item: sectionUrl },
+          { '@type': 'ListItem', position: 2, name: showcaseSectionTitles[sectionId], item: sectionUrl },
           { '@type': 'ListItem', position: 3, name: project.title, item: canonicalUrl },
         ],
       },
@@ -234,14 +187,10 @@ export function getNotFoundSeo(pathname: string): PageSeoMetadata {
   }
 }
 
-export function resolveSeoForRoute(route: { type: 'project'; id: string } | { type: 'section'; id: string } | null, pathname = '/'): PageSeoMetadata {
+export function resolveSeoForRoute(route: { type: 'project'; id: string } | null, pathname = '/'): PageSeoMetadata {
   if (!route) return HOME_SEO
-  if (route.type === 'project') {
-    const project = getProjectBySlugOrId(route.id)
-    return project ? getProjectSeo(project) : getNotFoundSeo(pathname)
-  }
-  const section = getSectionById(route.id)
-  return section ? getSectionSeo(section) : getNotFoundSeo(pathname)
+  const project = getProjectBySlugOrId(route.id)
+  return project ? getProjectSeo(project) : getNotFoundSeo(pathname)
 }
 
 function setMetaContent(selector: string, attribute: 'name' | 'property', key: string, content: string) {

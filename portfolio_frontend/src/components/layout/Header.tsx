@@ -1,9 +1,9 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { getProjectById, getSectionIdForCategory } from '../../data/content'
-import { navItems, siteConfig } from '../../data/site'
+import { navItems } from '../../data/site'
 import { handleSpaLinkClick, useAppRoute } from '../../hooks/useProjectRoute'
+import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
-import { ResumeButton } from '../ui/ResumeButton'
 import { Logo } from './Logo'
 
 interface HeaderProps {
@@ -79,14 +79,12 @@ export function Header({ initialPath }: HeaderProps) {
   }, [activeRoute])
 
   const routeSection =
-    activeRoute?.type === 'section'
-      ? `#${activeRoute.id}`
-      : activeRoute?.type === 'project'
-        ? (() => {
-          const project = getProjectById(activeRoute.id)
-          return project ? `#${getSectionIdForCategory(project.categoria)}` : ''
-        })()
-        : ''
+    activeRoute?.type === 'project'
+      ? (() => {
+        const project = getProjectById(activeRoute.id)
+        return project ? `#${getSectionIdForCategory(project.categoria)}` : ''
+      })()
+      : ''
 
   const activeSection = routeSection || scrollSection
 
@@ -95,6 +93,15 @@ export function Header({ initialPath }: HeaderProps) {
   const handleNavClick = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMenu()
     handleSpaLinkClick(event)
+  }
+
+  const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    closeMenu()
+    const footer = document.getElementById('contato')
+    if (footer) {
+      event.preventDefault()
+      footer.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   return (
@@ -132,7 +139,9 @@ export function Header({ initialPath }: HeaderProps) {
 
           <div className="flex items-center gap-2">
             <span className="hidden lg:inline-flex">
-              <ResumeButton label="Baixar currículo" />
+              <ButtonLink href="#contato" size="md" onClick={handleContactClick}>
+                Vamos conversar
+              </ButtonLink>
             </span>
             <button
               type="button"
@@ -176,12 +185,11 @@ export function Header({ initialPath }: HeaderProps) {
           })}
           <li>
             <a
-              href={siteConfig.resumeUrl}
-              download
-              onClick={closeMenu}
+              href="#contato"
+              onClick={handleContactClick}
               className="block rounded-full px-8 py-3 text-base font-medium tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page"
             >
-              Baixar currículo
+              Vamos conversar
             </a>
           </li>
         </ul>

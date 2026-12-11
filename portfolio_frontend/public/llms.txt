@@ -4,34 +4,32 @@
 
 ## Sobre
 
-Frontend Software Developer na F1RST (Santander), construindo interfaces web acessíveis (WCAG), rápidas e escaláveis para o Portal do Desenvolvedor (BaaS) com foco em Design Systems e SEO/AEO técnico.
+Construo aplicações web acessíveis, rápidas e escaláveis para produtos bancários e corporativos, do componente do Design System aos Core Web Vitals.
+
+Hoje evoluo o Portal do Desenvolvedor BaaS do Santander na F1RST. Amo criar e transformar ideias em experiências interativas e acessíveis.
 
 ## Seções
 
 - [Página inicial](https://portfolio-mewmew-v4.vercel.app/): Visão geral, destaques, resumo profissional e vitrine de projetos.
-- [Desenvolvimento](https://portfolio-mewmew-v4.vercel.app/secoes/desenvolvimento): Aplicações web, softwares e scripts (11 itens).
-- [Design](https://portfolio-mewmew-v4.vercel.app/secoes/design): Interfaces, Pixelart e Identidade visual (1 item).
-- [OSS](https://portfolio-mewmew-v4.vercel.app/secoes/oss): Projetos de código aberto (2 itens).
+- [Desenvolvimento](https://portfolio-mewmew-v4.vercel.app/#desenvolvimento): Projetos web e de software (6 itens).
+- [Design](https://portfolio-mewmew-v4.vercel.app/#design): Interfaces e identidade visual (2 itens).
+- [OSS](https://portfolio-mewmew-v4.vercel.app/#oss): Código aberto e comunidade (2 itens).
 
 ## Cases e Projetos
 
 ### Desenvolvimento
 
-- [Portal do Desenvolvedor BaaS - F1RST (Santander)](https://portfolio-mewmew-v4.vercel.app/projetos/santander-portal-desenvolvedor) (Trabalho · Portal Institucional & Aplicações Web): Arquitetura, acessibilidade e SEO/AEO no Portal do Desenvolvedor de Banking as a Service do Santander, incluindo a primeira documentação oficial de SEO/AEO do Santander Global.
-- [Site Institucional - Clarke Energia](https://portfolio-mewmew-v4.vercel.app/projetos/clarke-energia) (Trabalho · Site Institucional): Novo site institucional da Clarke Energia em React, lançado em setembro de 2024, seguindo o Design System definido no Figma.
+- [Portal do Desenvolvedor BaaS - F1RST (Santander)](https://portfolio-mewmew-v4.vercel.app/projetos/santander-portal-desenvolvedor) (Trabalho · Portal Institucional & Aplicações Web): A primeira documentação oficial de SEO/AEO do Santander Global e auditoria de acessibilidade em microfrontends no Portal do Desenvolvedor BaaS.
+- [Site Institucional - Clarke Energia](https://portfolio-mewmew-v4.vercel.app/projetos/clarke-energia) (Trabalho · Site Institucional): O novo site institucional da Clarke Energia em React, lançado em setembro de 2024 e construído sobre o Design System FotonUI.
 - [Website - Sue The Real](https://portfolio-mewmew-v4.vercel.app/projetos/sue-the-real) (Trabalho · Site Institucional & Blog): Site do estúdio de afrogames Sue The Real e as páginas dos jogos Hit It Back e One Beat Min, em React, com acessibilidade, i18n e SEO técnico. — [Live](https://suethereal.com.br/)
 - [Retrô OS & RPG - Google AI x DEV](https://portfolio-mewmew-v4.vercel.app/projetos/retro-os) (Desafio · 1º Lugar · Portfólio Interativo): Portfólio jogável que une um sistema operacional retrô a uma sala em pixel art 2D, vencedor do desafio global do Google AI com a DEV Community. — [Live](https://devcommunityportfoliochallenge2026-574008284484.us-central1.run.app/) | [Código](https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026)
 - [Mutirão Web - Citizen Tech, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/mutirao-citizen-tech) (Desafio · 1º Lugar · Landing Page & Dashboard): O cuidar fica mais leve quando formamos um mutirão — plataforma web colaborativa, desenvolvida em equipe, para organizar rotinas, dividir turnos e registrar o cuidado compartilhado. — [Live](https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/) | [Código](https://github.com/mewmewdevart/CitizenTechFIAPChallenge)
 - [Khipu - VR Code Arena, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/khipu-guaraci) (Desafio · 1º Lugar · Portal Institucional): Portal narrativo para Guaraci, uma cidade fictícia no fundo do mar, com idioma próprio, rádio comunal e o assistente ChasquiBOT. — [Live](https://khipu-ctrl-people.vercel.app/) | [Código](https://github.com/mewmewdevart/AtlantidaFIAPChallenge)
-- [Aurora - Enterprise Challenge, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/aurora-people-analytics) (Desafio · 1º Lugar · Landing Page): Plataforma web B2B de People Analytics com simulador de ROI, assistente IRIS com IA e acessibilidade WCAG 2.1 AAA. — [Live](https://aurora-ctrl-people-2026.vercel.app/) | [Código](https://github.com/mewmewdevart/AuroraFIAPChallenge)
-- [Tirar Visto - NoWeb Challenge](https://portfolio-mewmew-v4.vercel.app/projetos/tirar-visto) (Desafio · Landing Page): Landing page para consultoria de vistos desenvolvida em React 19, TypeScript e Tailwind CSS com arquitetura Atomic Design. — [Live](https://tirar-visto-noweb-challenge.vercel.app/) | [Código](https://github.com/mewmewdevart/NoWebChallenge)
-- [CSSDrawings4Fun - CSS Art & Battles](https://portfolio-mewmew-v4.vercel.app/projetos/css-drawings-4-fun) (Estudo · Showcase Web): Galeria web interativa de ilustrações em CSS puro e desafios do CSSBattle desenvolvidos na prática. — [Live](https://mewmewdevart.github.io/CSSDrawings4Fun/) | [Código](https://github.com/mewmewdevart/CSSDrawings4Fun)
-- [DoubleVision - Web Minigame](https://portfolio-mewmew-v4.vercel.app/projetos/double-vision-game) (Estudo · Minigame Web): Jogo web de reflexo e memória visual em HTML5, CSS3 e JavaScript puro para encontrar o par correspondente entre dois olhos. — [Live](https://mewmewdevart.github.io/DoubleVisionGame/) | [Código](https://github.com/mewmewdevart/DoubleVisionGame)
-- [42Projects - Common Core (42 São Paulo)](https://portfolio-mewmew-v4.vercel.app/projetos/42-projects) (Estudo · C & Sistemas Unix): Repositório consolidado reunindo os projetos de Engenharia de Software e sistemas em C, Unix e Shell desenvolvidos no Common Core da 42 São Paulo. — [Código](https://github.com/mewmewdevart/42Projects)
 
 ### Design
 
 - [Mutirão Design System - Citizen Tech, FIAP](https://portfolio-mewmew-v4.vercel.app/projetos/mutirao-design-system) (Desafio · Design System): Sistema de design autoral no Figma — acessível, multi-tema e responsivo — criado para unificar as 14 interfaces do projeto Mutirão. — [Live](https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/) | [Código](https://github.com/mewmewdevart/CitizenTechFIAPChallenge)
+- [MewMewDevArt - Brand Guideline](https://portfolio-mewmew-v4.vercel.app/projetos/mewmewdevart-brand-guideline) (Estudo · Identidade Visual): A identidade visual da minha marca pessoal, com logo, paleta Lavanda e pink e contraste AAA em todo texto, ligada por tokens do Figma ao código. — [Live](https://portfolio-mewmew-v4.vercel.app/)
 
 ### OSS
 

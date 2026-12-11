@@ -1,32 +1,20 @@
 import { useEffect, useSyncExternalStore, type MouseEvent } from 'react'
-import { getProjectBySlugOrId, resolveSectionTarget } from '../data/content'
+import { getProjectBySlugOrId } from '../data/content'
 import { applyDocumentSeo, resolveSeoForRoute } from '../data/seo'
-import type { ProjectCategory } from '../types'
 
 const CANONICAL_PROJECT_PREFIX = '/projetos/'
-const CANONICAL_SECTION_PREFIX = '/secoes/'
 const LEGACY_HASH_PROJECT_PREFIX = '#/projeto/'
 const LEGACY_PATH_PROJECT_PREFIX = '/projeto/'
-const LEGACY_HASH_SECTION_PREFIX = '#/secao/'
-const LEGACY_PATH_SECTION_PREFIX = '/secao/'
 
 const NAVIGATE_EVENT = 'app:navigate'
 
-export type AppRoute =
-  | { type: 'project'; id: string; slug: string; canonicalPath: string }
-  | { type: 'section'; id: string; defaultCategory?: ProjectCategory; canonicalPath: string }
-  | null
+export type AppRoute = { type: 'project'; id: string; slug: string; canonicalPath: string } | null
 
 /** Returns the canonical pathname used to open a project detail page. */
 export function getProjectHref(slugOrId: string): string {
   const project = getProjectBySlugOrId(slugOrId)
   const slug = project?.slug ?? slugOrId
   return `${CANONICAL_PROJECT_PREFIX}${encodeURIComponent(slug)}`
-}
-
-/** Returns the canonical pathname used to open a section's full listing page. */
-export function getSectionHref(id: string): string {
-  return `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(id)}`
 }
 
 function extractSegment(value: string, prefix: string): string | null {
@@ -47,17 +35,6 @@ function resolveProjectRoute(slugOrId: string): AppRoute {
   }
 }
 
-function resolveSectionRoute(id: string): AppRoute {
-  const target = resolveSectionTarget(id)
-  const sectionId = target?.sectionId ?? id
-  return {
-    type: 'section',
-    id: sectionId,
-    defaultCategory: target?.defaultCategory,
-    canonicalPath: `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(sectionId)}`,
-  }
-}
-
 export function parseAppRoute(pathname?: string, hash?: string): AppRoute {
   const currentPath = pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
   const currentHash = hash ?? (typeof window !== 'undefined' ? window.location.hash : '')
@@ -71,47 +48,24 @@ export function parseAppRoute(pathname?: string, hash?: string): AppRoute {
     return resolveProjectRoute(projectSlugOrId)
   }
 
-  const sectionId =
-    extractSegment(currentPath, CANONICAL_SECTION_PREFIX) ??
-    extractSegment(currentPath, LEGACY_PATH_SECTION_PREFIX) ??
-    extractSegment(currentHash, LEGACY_HASH_SECTION_PREFIX)
-
-  if (sectionId) {
-    return resolveSectionRoute(sectionId)
-  }
-
   return null
 }
 
 function getRouteSnapshotKey(pathname?: string, hash?: string): string {
   const route = parseAppRoute(pathname, hash)
   if (!route) return ''
-  return route.type === 'project'
-    ? `project|${route.id}|${route.slug}`
-    : `section|${route.id}|${route.defaultCategory ?? ''}`
+  return `project|${route.id}|${route.slug}`
 }
 
 function parseSnapshotKey(key: string): AppRoute {
-  if (!key) return null
-  if (key.startsWith('project|')) {
-    const [, id, slug] = key.split('|')
-    return {
-      type: 'project',
-      id,
-      slug,
-      canonicalPath: `${CANONICAL_PROJECT_PREFIX}${encodeURIComponent(slug)}`,
-    }
+  if (!key || !key.startsWith('project|')) return null
+  const [, id, slug] = key.split('|')
+  return {
+    type: 'project',
+    id,
+    slug,
+    canonicalPath: `${CANONICAL_PROJECT_PREFIX}${encodeURIComponent(slug)}`,
   }
-  if (key.startsWith('section|')) {
-    const [, id, defaultCategory] = key.split('|')
-    return {
-      type: 'section',
-      id,
-      defaultCategory: (defaultCategory || undefined) as ProjectCategory | undefined,
-      canonicalPath: `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(id)}`,
-    }
-  }
-  return null
 }
 
 function subscribe(onStoreChange: () => void) {
@@ -201,8 +155,8 @@ export function handleSpaLinkClick(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 /**
- * Client-side route state backed by real URLs (`/projetos/<slug>` and `/secoes/<id>`),
- * with legacy `/projeto/<id>`, `#/projeto/<id>`, `/secao/<id>`, and `#/secao/<id>` support.
+ * Client-side route state backed by real URLs (`/projetos/<slug>`),
+ * with legacy `/projeto/<id>` and `#/projeto/<id>` support.
  */
 export function useAppRoute(initialPath?: string): AppRoute {
   const routeKey = useSyncExternalStore(
@@ -215,11 +169,7 @@ export function useAppRoute(initialPath?: string): AppRoute {
   useEffect(() => {
     const currentRoute = parseAppRoute()
     if (currentRoute && (window.location.pathname !== currentRoute.canonicalPath || window.location.hash.startsWith('#/'))) {
-      const search =
-        currentRoute.type === 'section' && currentRoute.defaultCategory && !window.location.search
-          ? `?area=${encodeURIComponent(currentRoute.defaultCategory)}`
-          : window.location.search
-      window.history.replaceState(null, '', `${currentRoute.canonicalPath}${search}`)
+      window.history.replaceState(null, '', currentRoute.canonicalPath)
     }
 
     applyDocumentSeo(resolveSeoForRoute(currentRoute, window.location.pathname))

@@ -22,7 +22,7 @@ export function SocialLinks() {
             <ExternalLink
               href={link.url}
               aria-label={link.label}
-              className={`grid size-11 place-items-center rounded-full bg-panel text-ink shadow-icon transition-[translate,background-color,color] duration-200 ease-out hover:-translate-y-0.5 ${hoverBrandClasses[link.network]}`}
+              className={`grid size-11 place-items-center rounded-full bg-panel text-ink shadow-card transition-[translate,background-color,color] duration-200 ease-out hover:-translate-y-0.5 ${hoverBrandClasses[link.network]}`}
             >
               <SocialIcon network={link.network} />
             </ExternalLink>

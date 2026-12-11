@@ -11,7 +11,7 @@ import rawProjects from './projects.json'
 
 const projectsData = rawProjects as ProjectsJson
 
-export const PROJECT_KINDS: readonly ProjectKind[] = ['Trabalho', 'Desafio', 'Comunidade', 'Estudo']
+export const MAX_SECTION_ITEMS = 6
 
 const KIND_PRIORITY: Record<ProjectKind, number> = {
   Trabalho: 0,
@@ -68,9 +68,13 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
   }
 }
 
-export const allProjects: ShowcaseItem[] = (['web', 'design', 'sistemas', 'oss' /* , 'blog' */] as const).flatMap((category) =>
-  projectsData[category].map(mapProjectToShowcaseItem),
-)
+export function prioritizeShowcaseItems(items: ShowcaseItem[]): ShowcaseItem[] {
+  return [...items].sort((a, b) => {
+    const kindDiff = KIND_PRIORITY[a.tipo] - KIND_PRIORITY[b.tipo]
+    if (kindDiff !== 0) return kindDiff
+    return Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+  })
+}
 
 export const sectionLabels: Record<ProjectCategory, string> = {
   web: 'Web',
@@ -80,10 +84,10 @@ export const sectionLabels: Record<ProjectCategory, string> = {
   blog: 'Blog',
 }
 
-export const sectionBreadcrumbLabels: Record<ShowcaseSectionId, string> = {
-  desenvolvimento: 'Projetos Desenvolvidos',
-  design: 'Projetos de Design',
-  oss: 'Projetos OSS',
+export const showcaseSectionTitles: Record<ShowcaseSectionId, string> = {
+  desenvolvimento: 'Desenvolvimento',
+  design: 'Design',
+  oss: 'OSS',
   blog: 'Blog',
 }
 
@@ -95,14 +99,47 @@ export function getSectionIdForCategory(category: ProjectCategory): ShowcaseSect
   return category
 }
 
-/** Resolves a section route ID, keeping legacy `/secoes/web` and `/secoes/sistemas` working. */
-export function resolveSectionTarget(id: string): { sectionId: ShowcaseSectionId; defaultCategory?: ProjectCategory } | null {
-  if (id === 'web' || id === 'sistemas') {
-    return { sectionId: 'desenvolvimento', defaultCategory: id }
-  }
-  const section = showcaseSections.find((item) => item.id === id)
-  return section ? { sectionId: section.id } : null
-}
+export const showcaseSections: ShowcaseSectionConfig[] = [
+  {
+    id: 'desenvolvimento',
+    title: 'Desenvolvimento',
+    subtitle: 'Projetos web e de software',
+    effect: 'wipe',
+    tone: 'muted',
+    items: prioritizeShowcaseItems([...projectsData.web, ...projectsData.sistemas].map(mapProjectToShowcaseItem)).slice(
+      0,
+      MAX_SECTION_ITEMS,
+    ),
+  },
+  {
+    id: 'design',
+    title: 'Design',
+    subtitle: 'Interfaces e identidade visual',
+    effect: 'wipe',
+    tone: 'white',
+    items: prioritizeShowcaseItems(projectsData.design.map(mapProjectToShowcaseItem)).slice(0, MAX_SECTION_ITEMS),
+  },
+  {
+    id: 'oss',
+    title: 'OSS',
+    subtitle: 'Código aberto e comunidade',
+    effect: 'wipe',
+    tone: 'muted',
+    items: prioritizeShowcaseItems(projectsData.oss.map(mapProjectToShowcaseItem)).slice(0, MAX_SECTION_ITEMS),
+  },
+  // Pausado temporariamente: manutenção da seção de Blog suspensa
+  // {
+  //   id: 'blog',
+  //   title: 'Blog',
+  //   subtitle: 'Artigos, conquistas e experimentos',
+  //   effect: 'wipe',
+  //   tone: 'white',
+  //   items: projectsData.blog.map(mapProjectToShowcaseItem),
+  // },
+]
+
+/** Active projects rendered across the showcase sections (capped at the top items per section). */
+export const allProjects: ShowcaseItem[] = showcaseSections.flatMap((section) => section.items)
 
 export function getProjectById(id: string): ShowcaseItem | undefined {
   return allProjects.find((project) => project.id === id)
@@ -110,20 +147,6 @@ export function getProjectById(id: string): ShowcaseItem | undefined {
 
 export function getProjectBySlugOrId(slugOrId: string): ShowcaseItem | undefined {
   return allProjects.find((project) => project.slug === slugOrId || project.id === slugOrId)
-}
-
-export function getSectionById(id: string): ShowcaseSectionConfig | undefined {
-  const target = resolveSectionTarget(id)
-  if (!target) return undefined
-  return showcaseSections.find((section) => section.id === target.sectionId)
-}
-
-export function prioritizeShowcaseItems(items: ShowcaseItem[]): ShowcaseItem[] {
-  return [...items].sort((a, b) => {
-    const kindDiff = KIND_PRIORITY[a.tipo] - KIND_PRIORITY[b.tipo]
-    if (kindDiff !== 0) return kindDiff
-    return Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-  })
 }
 
 export function getRelatedProjects(project: ShowcaseItem, limit = 3): ShowcaseItem[] {
@@ -141,42 +164,3 @@ export function getAdjacentProjects(id: string): { prev: ShowcaseItem | null; ne
     next: allProjects[(index + 1) % count],
   }
 }
-
-export const showcaseSections: ShowcaseSectionConfig[] = [
-  {
-    id: 'desenvolvimento',
-    title: 'Desenvolvimento',
-    subtitle: 'Aplicações web, softwares e scripts',
-    effect: 'wipe',
-    tone: 'muted',
-    categories: ['web', 'sistemas'],
-    items: [...projectsData.web, ...projectsData.sistemas].map(mapProjectToShowcaseItem),
-  },
-  {
-    id: 'design',
-    title: 'Design',
-    subtitle: 'Interfaces, Pixelart e Identidade visual',
-    effect: 'wipe',
-    tone: 'white',
-    categories: ['design'],
-    items: projectsData.design.map(mapProjectToShowcaseItem),
-  },
-  {
-    id: 'oss',
-    title: 'OSS',
-    subtitle: 'Projetos de código aberto',
-    effect: 'wipe',
-    tone: 'muted',
-    categories: ['oss'],
-    items: projectsData.oss.map(mapProjectToShowcaseItem),
-  },
-  // Pausado temporariamente: manutenção da seção de Blog suspensa
-  // {
-  //   id: 'blog',
-  //   title: 'Blog',
-  //   subtitle: 'Artigos, conquistas e experimentos',
-  //   effect: 'wipe',
-  //   tone: 'white',
-  //   items: projectsData.blog.map(mapProjectToShowcaseItem),
-  // },
-]

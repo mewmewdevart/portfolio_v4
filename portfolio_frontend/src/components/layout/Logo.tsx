@@ -8,7 +8,7 @@ export function Logo({ className = 'text-3xl' }: { className?: string }) {
       <LogoMark className="w-15 shrink-0 overflow-visible" />
       <span>
         {siteConfig.shortName}
-        <span className="text-accent">.</span>
+        <span className="text-primary">.</span>
       </span>
     </span>
   )

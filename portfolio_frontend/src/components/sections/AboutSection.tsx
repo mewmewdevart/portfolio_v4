@@ -46,7 +46,7 @@ export function AboutSection() {
             <div className="text-left">
               <h1 id="about-title" className="text-[17px] leading-snug font-bold tracking-tight text-ink sm:text-lg sm:whitespace-nowrap">
                 {siteConfig.name}
-                <span className="text-accent">.</span>
+                <span className="text-primary">.</span>
               </h1>
               <p className="mt-0.5 text-xs text-ink-soft">
                 {siteConfig.shortName} · {siteConfig.location}
@@ -71,9 +71,9 @@ export function AboutSection() {
                   href={getProjectHref(item.id)}
                   aria-label={item.ariaLabel}
                   onClick={handleSpaLinkClick}
-                  className="flex flex-col rounded-control border border-transparent bg-page px-3 py-2 text-left transition-[translate,border-color,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-ink/25 hover:bg-panel hover:shadow-sm"
+                  className="flex flex-col rounded-control border border-transparent bg-page px-3 py-2 text-left transition-[translate,border-color,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-ink/25 hover:bg-panel hover:shadow-card"
                 >
-                  <span className="text-xs font-bold tracking-wider text-accent-ink uppercase">{item.tag}</span>
+                  <span className="text-xs font-bold tracking-wider text-primary-text uppercase">{item.tag}</span>
                   <span className="mt-0.5 truncate text-xs font-bold text-ink">{item.title}</span>
                 </a>
               </li>

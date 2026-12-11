@@ -16,11 +16,6 @@ export interface PrerenderRouteSpec {
 export function getPrerenderRoutes(): PrerenderRouteSpec[] {
   return [
     { path: '/', priority: '1.0', changefreq: 'monthly' },
-    ...showcaseSections.map((section) => ({
-      path: `/secoes/${encodeURIComponent(section.id)}`,
-      priority: '0.8',
-      changefreq: 'monthly',
-    })),
     ...allProjects.map((project) => ({
       path: `/projetos/${encodeURIComponent(project.slug)}`,
       priority: '0.9',
