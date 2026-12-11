@@ -114,11 +114,12 @@ export function Header({ initialPath }: HeaderProps) {
                   <li key={item.href}>
                     <a
                       href={item.href}
+                      data-label={item.label}
                       onClick={handleNavClick}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`relative whitespace-nowrap text-xs font-medium tracking-[0.18em] text-ink uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${isActive
-                          ? 'after:origin-left after:scale-x-100'
-                          : 'after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100'
+                      className={`relative inline-flex flex-col items-center whitespace-nowrap text-xs tracking-[0.18em] text-ink uppercase before:block before:h-0 before:overflow-hidden before:font-bold before:invisible before:content-[attr(data-label)] after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${isActive
+                          ? 'font-bold after:origin-left after:scale-x-100'
+                          : 'font-medium after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100'
                         }`}
                     >
                       {item.label}

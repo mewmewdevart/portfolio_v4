@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { STAMP_RAIN_EVENT } from '../../lib/consoleEasterEgg'
 import { prefersReducedMotion } from '../../lib/motion'
 
 type StampVariant = 'stars' | 'dots'
@@ -169,24 +170,50 @@ export function ClickStamp() {
     setStamps((current) => current.filter((stamp) => stamp.id !== id))
   }, [])
 
+  const spawnStamp = useCallback((x: number, y: number) => {
+    const id = ++nextId.current
+    const variant = STAMP_VARIANTS[(id - 1) % STAMP_VARIANTS.length]
+    const rotation = Math.round(Math.random() * 24 - 12)
+    setStamps((current) => {
+      if (current.length >= MAX_ACTIVE_STAMPS) return current
+      return [...current, { id, x, y, rotation, variant }]
+    })
+  }, [])
+
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
       if (event.detail === 0 || prefersReducedMotion()) return
       const target = event.target as HTMLElement | null
       if (!target || target.closest(INTERACTIVE_SELECTOR)) return
+      spawnStamp(event.pageX, event.pageY)
+    }
 
-      const id = ++nextId.current
-      const variant = STAMP_VARIANTS[(id - 1) % STAMP_VARIANTS.length]
-      const rotation = Math.round(Math.random() * 24 - 12)
-      setStamps((current) => {
-        if (current.length >= MAX_ACTIVE_STAMPS) return current
-        return [...current, { id, x: event.pageX, y: event.pageY, rotation, variant }]
-      })
+    const rainTimers: number[] = []
+    const handleStampRain = () => {
+      if (prefersReducedMotion()) return
+      const padX = Math.min(80, window.innerWidth * 0.12)
+      const padY = Math.min(90, window.innerHeight * 0.15)
+      const spanX = Math.max(120, window.innerWidth - padX * 2)
+      const spanY = Math.max(120, window.innerHeight - padY * 2)
+
+      for (let i = 0; i < 10; i++) {
+        const timer = window.setTimeout(() => {
+          const x = window.scrollX + padX + Math.random() * spanX
+          const y = window.scrollY + padY + Math.random() * spanY
+          spawnStamp(x, y)
+        }, i * 90)
+        rainTimers.push(timer)
+      }
     }
 
     document.addEventListener('click', handleClick)
-    return () => document.removeEventListener('click', handleClick)
-  }, [])
+    window.addEventListener(STAMP_RAIN_EVENT, handleStampRain)
+    return () => {
+      document.removeEventListener('click', handleClick)
+      window.removeEventListener(STAMP_RAIN_EVENT, handleStampRain)
+      rainTimers.forEach((timer) => window.clearTimeout(timer))
+    }
+  }, [spawnStamp])
 
   if (stamps.length === 0) return null
 

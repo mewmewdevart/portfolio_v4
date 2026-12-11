@@ -3,7 +3,10 @@ import '@fontsource/caveat/latin-600.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.tsx'
+import { initConsoleEasterEgg } from './lib/consoleEasterEgg.ts'
 import './styles/index.css'
+
+initConsoleEasterEgg()
 
 if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual'

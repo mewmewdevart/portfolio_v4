@@ -34,7 +34,7 @@ interface BurstIconSpec {
 const SPAM_CLICKS = 5
 const SPAM_WINDOW_MS = 2000
 /** How long the mascot ignores clicks while grumpy. */
-const GRUMPY_MS = 2800
+const GRUMPY_MS = 4500
 const GRUMPY_MESSAGE = 'Ei, calma! Não precisa apertar tantas vezes seguidas 😾'
 const CALM_MESSAGE = 'Pronto, passou. Pode clicar de novo, mas com calma 😺'
 
@@ -231,10 +231,22 @@ export function HeroSection() {
     }
   }, [])
 
-  const sparkle = () => {
+  const sparkle = (durationMs = 950) => {
     setIsSparkling(true)
     if (sparkleTimerRef.current) window.clearTimeout(sparkleTimerRef.current)
-    sparkleTimerRef.current = window.setTimeout(() => setIsSparkling(false), 750)
+    sparkleTimerRef.current = window.setTimeout(() => setIsSparkling(false), durationMs)
+  }
+
+  const animateBubblePop = (durationMs = 450) => {
+    const bubbleEl = scope.current?.querySelector<HTMLElement>('[data-bubble]')
+    if (prefersReducedMotion() || !bubbleEl || typeof bubbleEl.animate !== 'function') return
+    bubbleEl.animate(
+      [
+        { transform: 'scale(0.82) translate(8px, 4px)' },
+        { transform: 'scale(1) translate(0, 0)' },
+      ],
+      { duration: durationMs, easing: 'cubic-bezier(0.34, 1.9, 0.64, 1)' },
+    )
   }
 
   const becomeGrumpy = () => {
@@ -242,6 +254,7 @@ export function HeroSection() {
     setIsGrumpy(true)
     setIsSparkling(false)
     setOverrideMessage(GRUMPY_MESSAGE)
+    animateBubblePop(550)
 
     const mascotEl = scope.current?.querySelector<HTMLElement>('[data-mascot]')
     if (!prefersReducedMotion() && mascotEl && typeof mascotEl.animate === 'function') {
@@ -254,14 +267,15 @@ export function HeroSection() {
           { transform: 'rotate(3deg)' },
           { transform: 'rotate(0deg)' },
         ],
-        { duration: 480, easing: 'ease-in-out' },
+        { duration: 760, easing: 'ease-in-out' },
       )
     }
 
     grumpyTimerRef.current = window.setTimeout(() => {
       setIsGrumpy(false)
       setOverrideMessage(CALM_MESSAGE)
-      if (!prefersReducedMotion()) sparkle()
+      animateBubblePop(550)
+      if (!prefersReducedMotion()) sparkle(1200)
     }, GRUMPY_MS)
   }
 
@@ -286,7 +300,6 @@ export function HeroSection() {
 
     const root = scope.current
     const mascotEl = root?.querySelector<HTMLElement>('[data-mascot]')
-    const bubbleEl = root?.querySelector<HTMLElement>('[data-bubble]')
 
     if (mascotEl && typeof mascotEl.animate === 'function') {
       mascotEl.animate(
@@ -302,15 +315,7 @@ export function HeroSection() {
       )
     }
 
-    if (bubbleEl && typeof bubbleEl.animate === 'function') {
-      bubbleEl.animate(
-        [
-          { transform: 'scale(0.82) translate(8px, 4px)' },
-          { transform: 'scale(1) translate(0, 0)' },
-        ],
-        { duration: 450, easing: 'cubic-bezier(0.34, 1.9, 0.64, 1)' },
-      )
-    }
+    animateBubblePop(450)
   }
 
   return (
