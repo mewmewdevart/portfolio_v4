@@ -18,7 +18,7 @@ export function Footer() {
             Vamos construir algo <span className="text-primary">juntos</span>.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
-            Tem uma vaga, um projeto ou só quer trocar uma ideia sobre front-end, acessibilidade ou Design Systems? Me chama por uma das redes abaixo.
+            Tem uma vaga, um projeto ou só quer trocar uma ideia sobre front-end ou acessibilidade? Me chama por uma das redes abaixo.
           </p>
 
           <div className="mt-7">
