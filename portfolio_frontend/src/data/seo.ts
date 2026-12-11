@@ -1,5 +1,5 @@
 import type { ShowcaseItem, ShowcaseSectionConfig } from '../types'
-import { allProjects, getProjectBySlugOrId, getSectionById, sectionBreadcrumbLabels } from './content'
+import { allProjects, getProjectBySlugOrId, getSectionById, getSectionIdForCategory, sectionBreadcrumbLabels } from './content'
 import { SITE_URL, siteConfig, skillGroups, socialLinks } from './site'
 
 export interface PageSeoMetadata {
@@ -183,7 +183,8 @@ export function getSectionSeo(section: ShowcaseSectionConfig): PageSeoMetadata {
 
 export function getProjectSeo(project: ShowcaseItem): PageSeoMetadata {
   const canonicalUrl = `${SITE_URL}/projetos/${encodeURIComponent(project.slug)}`
-  const sectionUrl = `${SITE_URL}/secoes/${encodeURIComponent(project.categoria)}`
+  const sectionId = getSectionIdForCategory(project.categoria)
+  const sectionUrl = `${SITE_URL}/secoes/${encodeURIComponent(sectionId)}`
   const imagePath = project.image || project.tabletImage || siteConfig.defaultOgImage
   const ogImage = toAbsoluteUrl(imagePath)
   const ogImageAlt = project.imageLabel || project.tabletImageLabel || project.title
@@ -206,7 +207,7 @@ export function getProjectSeo(project: ShowcaseItem): PageSeoMetadata {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: sectionBreadcrumbLabels[project.categoria], item: sectionUrl },
+          { '@type': 'ListItem', position: 2, name: sectionBreadcrumbLabels[sectionId], item: sectionUrl },
           { '@type': 'ListItem', position: 3, name: project.title, item: canonicalUrl },
         ],
       },

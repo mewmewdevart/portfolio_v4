@@ -1,9 +1,9 @@
 import { useEffect, useState, type MouseEvent } from 'react'
-import { getProjectById } from '../../data/content'
-import { navItems } from '../../data/site'
+import { getProjectById, getSectionIdForCategory } from '../../data/content'
+import { navItems, siteConfig } from '../../data/site'
 import { handleSpaLinkClick, useAppRoute } from '../../hooks/useProjectRoute'
-import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
+import { ResumeButton } from '../ui/ResumeButton'
 import { Logo } from './Logo'
 
 interface HeaderProps {
@@ -83,9 +83,9 @@ export function Header({ initialPath }: HeaderProps) {
       ? `#${activeRoute.id}`
       : activeRoute?.type === 'project'
         ? (() => {
-            const project = getProjectById(activeRoute.id)
-            return project ? `#${project.categoria}` : ''
-          })()
+          const project = getProjectById(activeRoute.id)
+          return project ? `#${getSectionIdForCategory(project.categoria)}` : ''
+        })()
         : ''
 
   const activeSection = routeSection || scrollSection
@@ -95,15 +95,6 @@ export function Header({ initialPath }: HeaderProps) {
   const handleNavClick = (event: MouseEvent<HTMLAnchorElement>) => {
     closeMenu()
     handleSpaLinkClick(event)
-  }
-
-  const handleContactClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    closeMenu()
-    const footer = document.getElementById('contato')
-    if (footer) {
-      event.preventDefault()
-      footer.scrollIntoView({ behavior: 'smooth' })
-    }
   }
 
   return (
@@ -125,11 +116,10 @@ export function Header({ initialPath }: HeaderProps) {
                       href={item.href}
                       onClick={handleNavClick}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`relative whitespace-nowrap text-xs font-medium tracking-[0.18em] text-ink uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${
-                        isActive
+                      className={`relative whitespace-nowrap text-xs font-medium tracking-[0.18em] text-ink uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${isActive
                           ? 'after:origin-left after:scale-x-100'
                           : 'after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100'
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </a>
@@ -141,9 +131,7 @@ export function Header({ initialPath }: HeaderProps) {
 
           <div className="flex items-center gap-2">
             <span className="hidden lg:inline-flex">
-              <ButtonLink href="#contato" size="md" onClick={handleContactClick}>
-                Contato
-              </ButtonLink>
+              <ResumeButton label="Baixar curriculo" />
             </span>
             <button
               type="button"
@@ -168,24 +156,33 @@ export function Header({ initialPath }: HeaderProps) {
         className="fixed inset-x-0 top-[62px] bottom-0 z-40 flex flex-col items-center justify-center bg-panel/96 backdrop-blur-md lg:hidden"
       >
         <ul className="flex flex-col items-center gap-3 py-6">
-          {[...navItems, { label: 'Contato', href: '#contato' as const }].map((item) => {
+          {navItems.map((item) => {
             const sectionAnchor = `#${item.href.replace(/^\/?#/, '')}`
-            const isActive = item.href !== '#contato' && activeSection === sectionAnchor
+            const isActive = activeSection === sectionAnchor
             return (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  onClick={item.href === '#contato' ? handleContactClick : handleNavClick}
+                  onClick={handleNavClick}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`block rounded-full px-8 py-3 text-base tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page ${
-                    isActive ? 'bg-page font-bold' : 'font-medium'
-                  }`}
+                  className={`block rounded-full px-8 py-3 text-base tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page ${isActive ? 'bg-page font-bold' : 'font-medium'
+                    }`}
                 >
                   {item.label}
                 </a>
               </li>
             )
           })}
+          <li>
+            <a
+              href={siteConfig.resumeUrl}
+              download
+              onClick={closeMenu}
+              className="block rounded-full px-8 py-3 text-base font-medium tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page"
+            >
+              Baixar curriculo
+            </a>
+          </li>
         </ul>
       </nav>
     </>

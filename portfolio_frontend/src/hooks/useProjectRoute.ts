@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore, type MouseEvent } from 'react'
-import { getProjectBySlugOrId } from '../data/content'
+import { getProjectBySlugOrId, resolveSectionTarget } from '../data/content'
 import { applyDocumentSeo, resolveSeoForRoute } from '../data/seo'
+import type { ProjectCategory } from '../types'
 
 const CANONICAL_PROJECT_PREFIX = '/projetos/'
 const CANONICAL_SECTION_PREFIX = '/secoes/'
@@ -13,7 +14,7 @@ const NAVIGATE_EVENT = 'app:navigate'
 
 export type AppRoute =
   | { type: 'project'; id: string; slug: string; canonicalPath: string }
-  | { type: 'section'; id: string; canonicalPath: string }
+  | { type: 'section'; id: string; defaultCategory?: ProjectCategory; canonicalPath: string }
   | null
 
 /** Returns the canonical pathname used to open a project detail page. */
@@ -47,10 +48,13 @@ function resolveProjectRoute(slugOrId: string): AppRoute {
 }
 
 function resolveSectionRoute(id: string): AppRoute {
+  const target = resolveSectionTarget(id)
+  const sectionId = target?.sectionId ?? id
   return {
     type: 'section',
-    id,
-    canonicalPath: `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(id)}`,
+    id: sectionId,
+    defaultCategory: target?.defaultCategory,
+    canonicalPath: `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(sectionId)}`,
   }
 }
 
@@ -82,7 +86,9 @@ export function parseAppRoute(pathname?: string, hash?: string): AppRoute {
 function getRouteSnapshotKey(pathname?: string, hash?: string): string {
   const route = parseAppRoute(pathname, hash)
   if (!route) return ''
-  return route.type === 'project' ? `project|${route.id}|${route.slug}` : `section|${route.id}`
+  return route.type === 'project'
+    ? `project|${route.id}|${route.slug}`
+    : `section|${route.id}|${route.defaultCategory ?? ''}`
 }
 
 function parseSnapshotKey(key: string): AppRoute {
@@ -97,10 +103,11 @@ function parseSnapshotKey(key: string): AppRoute {
     }
   }
   if (key.startsWith('section|')) {
-    const id = key.slice('section|'.length)
+    const [, id, defaultCategory] = key.split('|')
     return {
       type: 'section',
       id,
+      defaultCategory: (defaultCategory || undefined) as ProjectCategory | undefined,
       canonicalPath: `${CANONICAL_SECTION_PREFIX}${encodeURIComponent(id)}`,
     }
   }
@@ -208,7 +215,11 @@ export function useAppRoute(initialPath?: string): AppRoute {
   useEffect(() => {
     const currentRoute = parseAppRoute()
     if (currentRoute && (window.location.pathname !== currentRoute.canonicalPath || window.location.hash.startsWith('#/'))) {
-      window.history.replaceState(null, '', currentRoute.canonicalPath)
+      const search =
+        currentRoute.type === 'section' && currentRoute.defaultCategory && !window.location.search
+          ? `?area=${encodeURIComponent(currentRoute.defaultCategory)}`
+          : window.location.search
+      window.history.replaceState(null, '', `${currentRoute.canonicalPath}${search}`)
     }
 
     applyDocumentSeo(resolveSeoForRoute(currentRoute, window.location.pathname))

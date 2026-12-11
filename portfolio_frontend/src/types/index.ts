@@ -48,6 +48,8 @@ export type TitleEffect = 'roll' | 'wipe' | 'drop'
 
 export type ProjectCategory = 'web' | 'design' | 'sistemas' | 'oss' | 'blog'
 
+export type ShowcaseSectionId = 'desenvolvimento' | 'design' | 'oss' | 'blog'
+
 export type ProjectKind = 'Trabalho' | 'Desafio' | 'Estudo'
 
 export type MoodboardSpan = 'full' | 'large' | 'wide' | 'medium' | 'compact'
@@ -121,11 +123,12 @@ export interface ShowcaseItem {
 }
 
 export interface ShowcaseSectionConfig {
-  id: ProjectCategory
+  id: ShowcaseSectionId
   title: string
   subtitle: string
   effect: TitleEffect
   tone: SectionTone
+  categories: ProjectCategory[]
   items: ShowcaseItem[]
 }
 

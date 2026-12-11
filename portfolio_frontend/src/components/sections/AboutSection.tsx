@@ -12,8 +12,8 @@ const QUICK_HIGHLIGHTS = [
   },
   {
     id: 'web-mutirao-gs-2026',
-    tag: 'Citizen Tech',
-    title: 'Mutirão · FIAP',
+    tag: '3x em 1º Lugar',
+    title: 'Desafios da FIAP',
     ariaLabel: 'Ver projeto: Mutirão Citizen Tech, FIAP',
   },
   {
@@ -81,9 +81,9 @@ export function AboutSection() {
           </ul>
         </div>
 
-        <dl className="self-start border-t border-line text-xs">
+        <dl className="self-start text-xs">
           {skillGroups.map((group) => (
-            <div key={group.label} className="grid grid-cols-[92px_1fr] items-baseline gap-2 border-b border-line py-3">
+            <div key={group.label} className="grid grid-cols-[92px_1fr] items-baseline gap-2 border-b border-line py-3 last:border-b-0">
               <dt className="text-[13px] font-bold text-ink">{group.label}</dt>
               <dd className="flex flex-wrap gap-1.5">
                 {group.items.map((item) => (

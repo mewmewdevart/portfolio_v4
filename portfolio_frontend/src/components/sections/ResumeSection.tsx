@@ -4,7 +4,7 @@ import type { ExperienceItem } from '../../types'
 interface ResumeSectionProps {
   id: string
   title: string
-  icon: IconDefinition
+  icon?: IconDefinition
   items: ExperienceItem[]
   /** Label of the highlight badge shown on `current` items. */
   currentLabel?: string
@@ -23,7 +23,6 @@ interface ResumeSectionProps {
 export function ResumeSection({
   id,
   title,
-  icon,
   items,
   currentLabel = 'Atual',
   tagsLabel = 'Tecnologias',
@@ -32,16 +31,11 @@ export function ResumeSection({
   if (items.length === 0) return null
 
   const titleId = `${id}-title`
-  const [iconWidth, iconHeight, , , iconPathData] = icon.icon
-  const iconPath = Array.isArray(iconPathData) ? iconPathData[0] : iconPathData
 
   return (
     <section id={id} aria-labelledby={titleId} className="px-2 sm:px-4">
       <div className="mx-auto max-w-[740px]">
         <div className="flex items-center gap-2 text-ink">
-          <svg viewBox={`0 0 ${iconWidth} ${iconHeight}`} fill="currentColor" aria-hidden="true" className="size-3.5 shrink-0">
-            <path d={iconPath} />
-          </svg>
           <h2 id={titleId} className="text-[13px] font-bold">
             {title}
           </h2>
@@ -49,7 +43,7 @@ export function ResumeSection({
 
         <ul className="mt-3 border-t border-line">
           {items.map((item, index) => (
-            <li key={item.id} className="border-b border-line">
+            <li key={item.id} className="border-b border-line last:border-b-0">
               <details name={id} open={openFirst && index === 0} className="group">
                 <summary className="-mx-3 grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 rounded-control px-3 py-3.5 transition-colors duration-200 select-none hover:bg-page sm:grid-cols-[136px_minmax(0,1fr)_auto] [&::-webkit-details-marker]:hidden">
                   <span className="col-span-2 row-start-1 text-xs leading-5 whitespace-nowrap text-ink-muted sm:col-span-1 sm:col-start-1 sm:pt-px">
