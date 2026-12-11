@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="140" alt="Logotipo MewMewDevArt — Portfólio v4" src="./portfolio_frontend/public/logo.svg" />
+  <img width="240" alt="Logotipo MewMewDevArt — Portfólio v4" src="https://github.com/user-attachments/assets/039a5510-34c5-4a07-99f2-1e897a962ca1" />
   <h1>MewMewDevArt · Portfólio v4</h1>
   <h3>Desenvolvimento Front-end, Design Visual e Microinterações com GSAP.</h3>
   <p><b>Projeto autoral de <a href="https://github.com/mewmewdevart">Larissa C. Benedito</a> · React · TypeScript · Tailwind CSS · GSAP</b></p>
