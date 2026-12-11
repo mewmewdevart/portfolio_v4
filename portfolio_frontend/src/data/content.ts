@@ -133,9 +133,12 @@ export function getRelatedProjects(project: ShowcaseItem, limit = 3): ShowcaseIt
 export function getAdjacentProjects(id: string): { prev: ShowcaseItem | null; next: ShowcaseItem | null } {
   const index = allProjects.findIndex((project) => project.id === id)
   if (index === -1) return { prev: null, next: null }
+  if (allProjects.length < 2) return { prev: null, next: null }
+  // Circular, so the last case still points readers to another project instead of a dead end.
+  const count = allProjects.length
   return {
-    prev: index > 0 ? allProjects[index - 1] : null,
-    next: index < allProjects.length - 1 ? allProjects[index + 1] : null,
+    prev: allProjects[(index - 1 + count) % count],
+    next: allProjects[(index + 1) % count],
   }
 }
 
