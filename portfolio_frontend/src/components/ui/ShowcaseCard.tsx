@@ -48,6 +48,7 @@ function selectCardSkills(skills: string[] | undefined, badge?: ProjectKind, awa
 const BADGE_VARIANT_CLASSES: Record<ProjectKind, string> = {
   Trabalho: 'bg-ink text-white',
   Desafio: 'bg-bubble text-ink',
+  Comunidade: 'bg-accent-soft text-accent-ink',
   Estudo: 'border border-line bg-page text-ink-soft',
 }
 

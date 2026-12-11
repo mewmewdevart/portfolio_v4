@@ -97,7 +97,7 @@ export function SectionProjectsPage({ sectionId, initialCategory }: SectionProje
     for (const category of allowedCategories) {
       catCounts[category] = 0
     }
-    const kCounts: Record<ProjectKind, number> = { Trabalho: 0, Desafio: 0, Estudo: 0 }
+    const kCounts: Record<ProjectKind, number> = { Trabalho: 0, Desafio: 0, Comunidade: 0, Estudo: 0 }
 
     for (const item of items) {
       if (!matchesSearch(item, normalizedQuery)) continue

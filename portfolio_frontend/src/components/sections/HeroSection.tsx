@@ -30,6 +30,14 @@ interface BurstIconSpec {
   tilt: number
 }
 
+/** Clicks within the window that make the mascot grumpy. */
+const SPAM_CLICKS = 5
+const SPAM_WINDOW_MS = 2000
+/** How long the mascot ignores clicks while grumpy. */
+const GRUMPY_MS = 2800
+const GRUMPY_MESSAGE = 'Ei, calma! Não precisa apertar tantas vezes seguidas 😾'
+const CALM_MESSAGE = 'Pronto, passou. Pode clicar de novo, mas com calma 😺'
+
 const BURST_ICONS: readonly BurstIconSpec[] = [
   { id: 'code', icon: faCode, left: '20%', top: '26%', spin: 90, tilt: -14 },
   { id: 'terminal', icon: faTerminal, left: '13%', top: '50%', spin: 90, tilt: 10 },
@@ -44,6 +52,10 @@ export function HeroSection() {
   const [messageIndex, setMessageIndex] = useState(0)
   const [isSparkling, setIsSparkling] = useState(false)
   const sparkleTimerRef = useRef<number | undefined>(undefined)
+  const [isGrumpy, setIsGrumpy] = useState(false)
+  const [overrideMessage, setOverrideMessage] = useState<string | null>(null)
+  const clickTimesRef = useRef<number[]>([])
+  const grumpyTimerRef = useRef<number | undefined>(undefined)
   const isTouch = useIsTouchDevice()
 
   useIsomorphicLayoutEffect(() => {
@@ -215,16 +227,62 @@ export function HeroSection() {
   useEffect(() => {
     return () => {
       if (sparkleTimerRef.current) window.clearTimeout(sparkleTimerRef.current)
+      if (grumpyTimerRef.current) window.clearTimeout(grumpyTimerRef.current)
     }
   }, [])
 
-  const handleMascotClick = () => {
-    setMessageIndex((index) => (index + 1) % mascotMessages.length)
-    if (prefersReducedMotion()) return
-
+  const sparkle = () => {
     setIsSparkling(true)
     if (sparkleTimerRef.current) window.clearTimeout(sparkleTimerRef.current)
     sparkleTimerRef.current = window.setTimeout(() => setIsSparkling(false), 750)
+  }
+
+  const becomeGrumpy = () => {
+    clickTimesRef.current = []
+    setIsGrumpy(true)
+    setIsSparkling(false)
+    setOverrideMessage(GRUMPY_MESSAGE)
+
+    const mascotEl = scope.current?.querySelector<HTMLElement>('[data-mascot]')
+    if (!prefersReducedMotion() && mascotEl && typeof mascotEl.animate === 'function') {
+      mascotEl.animate(
+        [
+          { transform: 'rotate(0deg)' },
+          { transform: 'rotate(-7deg)' },
+          { transform: 'rotate(6deg)' },
+          { transform: 'rotate(-5deg)' },
+          { transform: 'rotate(3deg)' },
+          { transform: 'rotate(0deg)' },
+        ],
+        { duration: 480, easing: 'ease-in-out' },
+      )
+    }
+
+    grumpyTimerRef.current = window.setTimeout(() => {
+      setIsGrumpy(false)
+      setOverrideMessage(CALM_MESSAGE)
+      if (!prefersReducedMotion()) sparkle()
+    }, GRUMPY_MS)
+  }
+
+  const handleMascotClick = () => {
+    // While grumpy the button stays focusable but ignores presses (aria-disabled).
+    if (isGrumpy) return
+
+    const now = performance.now()
+    const recent = clickTimesRef.current.filter((t) => now - t < SPAM_WINDOW_MS)
+    recent.push(now)
+    clickTimesRef.current = recent
+    if (recent.length >= SPAM_CLICKS) {
+      becomeGrumpy()
+      return
+    }
+
+    setOverrideMessage(null)
+    setMessageIndex((index) => (index + 1) % mascotMessages.length)
+    if (prefersReducedMotion()) return
+
+    sparkle()
 
     const root = scope.current
     const mascotEl = root?.querySelector<HTMLElement>('[data-mascot]')
@@ -292,7 +350,7 @@ export function HeroSection() {
             role="status"
             className="relative mb-6 min-w-0 max-w-[240px] origin-bottom-right rounded-control bg-bubble px-3 py-1.5 text-xs leading-snug font-bold text-ink sm:mb-8 sm:max-w-[270px] sm:px-4 sm:py-2.5 sm:leading-relaxed"
           >
-            {mascotMessages[messageIndex]}
+            {overrideMessage ?? mascotMessages[messageIndex]}
             <svg aria-hidden="true" viewBox="0 0 12 14" className="absolute right-[-9px] bottom-2.5 h-3 w-2.5 fill-bubble sm:right-[-10px] sm:h-3.5 sm:w-3">
               <path d="M0 0 C4 4 8 6 12 8 C7 9 3 11 0 14 Z" />
             </svg>
@@ -309,8 +367,13 @@ export function HeroSection() {
               type="button"
               data-mascot
               onClick={handleMascotClick}
-              aria-label="Mascote gato: clique para trocar a mensagem"
-              className="relative -mb-1 h-[62px] w-[100px] shrink-0 origin-bottom cursor-pointer sm:-mb-1.5 sm:h-[76px] sm:w-[122px]"
+              aria-disabled={isGrumpy || undefined}
+              aria-label={
+                isGrumpy
+                  ? 'Mascote gato bravo: aguarde alguns segundos para clicar de novo'
+                  : 'Mascote gato: clique para trocar a mensagem'
+              }
+              className={`relative -mb-1 h-[62px] w-[100px] shrink-0 origin-bottom ${isGrumpy ? 'cursor-not-allowed' : 'cursor-pointer'} sm:-mb-1.5 sm:h-[76px] sm:w-[122px]`}
             >
               <svg
                 data-mascot-body
@@ -345,7 +408,7 @@ export function HeroSection() {
                   strokeLinecap="round"
                 />
                 {/* Olhos abertos */}
-                <g className={isSparkling ? 'opacity-0' : 'mascot-eyes-open'}>
+                <g className={isSparkling || isGrumpy ? 'opacity-0' : 'mascot-eyes-open'}>
                   <path
                     d="M63.6996 67.21C66.3561 67.21 68.5096 64.4745 68.5096 61.1C68.5096 57.7255 66.3561 54.99 63.6996 54.99C61.0432 54.99 58.8896 57.7255 58.8896 61.1C58.8896 64.4745 61.0432 67.21 63.6996 67.21Z"
                     className="fill-white"
@@ -356,9 +419,20 @@ export function HeroSection() {
                   />
                 </g>
                 {/* Piscada */}
-                <g className={isSparkling ? 'opacity-0' : 'mascot-eyes-blink'}>
+                <g className={isSparkling || isGrumpy ? 'opacity-0' : 'mascot-eyes-blink'}>
                   <rect x="57.7" y="59.8" width="12" height="2.8" rx="1.4" className="fill-white" />
                   <rect x="86.3" y="59.8" width="12" height="2.8" rx="1.4" className="fill-white" />
+                </g>
+                {/* Cara de bravo: olhos semicerrados + marca de irritação */}
+                <g className={isGrumpy ? 'opacity-100' : 'opacity-0'}>
+                  <path d="M58.6 57.6L68.6 61.4V63.6C66.6 67 60.8 67 58.6 63.6V57.6Z" className="fill-white" />
+                  <path d="M97.4 57.6L87.4 61.4V63.6C89.4 67 95.2 67 97.4 63.6V57.6Z" className="fill-white" />
+                  <path
+                    d="M111 30.5Q114 31 114.5 34M121.5 30.5Q118.5 31 118 34M111 41.5Q114 41 114.5 38M121.5 41.5Q118.5 41 118 38"
+                    stroke="#e5484d"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                  />
                 </g>
                 {/* Brilho ao clicar */}
                 <g className={isSparkling ? 'opacity-100' : 'opacity-0'}>
