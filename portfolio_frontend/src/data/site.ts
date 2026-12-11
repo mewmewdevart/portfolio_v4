@@ -84,7 +84,7 @@ export const experiences: ExperienceItem[] = [
   {
     id: 'mewmew-frontend',
     period: 'dez 2024 — jun 2025',
-    role: 'Engenheira de Software Frontend Júnior',
+    role: 'Web Designer',
     organization: 'MewMew',
     location: 'São Paulo',
     summary: 'Portfólios, landing pages e plataformas web acessíveis para clientes, da concepção à entrega.',

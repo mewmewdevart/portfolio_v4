@@ -1,16 +1,75 @@
+import { useEffect, useState } from 'react'
 import { getAdjacentProjects, getProjectById, getSectionIdForCategory, sectionBreadcrumbLabels, sectionLabels } from '../../data/content'
 import { getProjectHref, getSectionHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { ProjectKind } from '../../types'
 import { Container } from '../ui/Container'
+import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
+import { getProjectImageSrcSet } from '../../lib/images'
+import { PlaceholderImage } from '../ui/PlaceholderImage'
 
 const DETAIL_BADGE_CLASSES: Record<ProjectKind, string> = {
   Trabalho: 'bg-ink text-white',
   Desafio: 'bg-bubble text-ink',
+  Comunidade: 'bg-accent-soft text-accent-ink',
   Estudo: 'border border-line bg-panel text-ink-soft',
 }
-import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
-import { getProjectImageSrcSet } from '../../lib/images'
-import { PlaceholderImage } from '../ui/PlaceholderImage'
+
+const TOC_LABELS = {
+  sobre: 'Sobre o projeto',
+  desafio: 'O desafio',
+  decisoes: 'Decisões',
+  entregas: 'Entregas',
+  aprendizados: 'O que aprendi',
+} as const
+
+type TocId = keyof typeof TOC_LABELS
+
+/** Tracks which case section is currently being read (the last one whose top passed the reading line). */
+function useActiveSection(ids: readonly string[]): string | null {
+  const [active, setActive] = useState<string | null>(ids[0] ?? null)
+  const key = ids.join('|')
+
+  useEffect(() => {
+    const sectionIds = key ? key.split('|') : []
+    if (sectionIds.length === 0) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const readingLine = window.innerHeight * 0.3
+      let current = sectionIds[0]
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= readingLine) current = id
+      }
+      // At the very bottom, the last section is the one being read even if it is short.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = sectionIds[sectionIds.length - 1]
+      }
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [key])
+
+  return active
+}
+
+function scrollToSection(id: string) {
+  const el = document.getElementById(id)
+  if (!el) return
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  el.focus({ preventScroll: true })
+}
 
 interface ProjectDetailPageProps {
   projectId: string
@@ -19,6 +78,16 @@ interface ProjectDetailPageProps {
 /** Minimalist, focused project detail page with full-width hero image, 2-column editorial layout, and pager. */
 export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const project = getProjectById(projectId)
+  const tocIds: TocId[] = project
+    ? [
+        ...(project.description.length > 0 ? (['sobre'] as const) : []),
+        ...(project.problem ? (['desafio'] as const) : []),
+        ...(project.decisions.length > 0 ? (['decisoes'] as const) : []),
+        ...(project.highlights.length > 0 ? (['entregas'] as const) : []),
+        ...(project.reflection.length > 0 ? (['aprendizados'] as const) : []),
+      ]
+    : []
+  const activeSection = useActiveSection(tocIds)
 
   if (!project) {
     return (
@@ -126,13 +195,32 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 </li>
               ))}
             </ul>
+
+            {project.results.length > 0 && (
+              <dl
+                aria-label="Resultados do projeto"
+                className="grid grid-cols-2 gap-x-6 gap-y-7 border-y border-line py-7 sm:flex sm:flex-wrap sm:gap-x-0"
+              >
+                {project.results.map((result) => (
+                  <div
+                    key={result.rotulo}
+                    className="flex min-w-0 flex-col-reverse sm:flex-auto sm:border-l sm:border-line sm:px-7 sm:first:border-l-0 sm:first:pl-0"
+                  >
+                    <dt className="mt-2.5 max-w-[22ch] text-xs leading-snug font-medium text-ink-soft">{result.rotulo}</dt>
+                    <dd className="text-[30px] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-ink tabular-nums sm:text-[40px] lg:text-[44px]">
+                      {result.valor}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </header>
 
           {/* Corpo editorial em 2 colunas (texto à esquerda + metadados e CTAs à direita) */}
-          <div className="grid grid-cols-1 gap-8 border-t border-line pt-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-12">
-            <div className="space-y-8">
+          <div className="grid grid-cols-1 gap-8 border-t border-line pt-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-16">
+            <div className="max-w-[68ch] space-y-8 [&>section]:scroll-mt-28 [&>section]:outline-none">
               {project.description.length > 0 && (
-                <section aria-labelledby="project-overview-heading">
+                <section id="sobre" tabIndex={-1} aria-labelledby="project-overview-heading">
                   <h2 id="project-overview-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
                     Sobre o projeto
                   </h2>
@@ -144,8 +232,57 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 </section>
               )}
 
+              {project.problem && (
+                <section id="desafio" tabIndex={-1} aria-labelledby="project-problem-heading" className="border-t border-line pt-8">
+                  <h2 id="project-problem-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    O desafio
+                  </h2>
+                  <p className="mt-3.5 text-base leading-relaxed font-medium text-ink sm:text-lg">{project.problem}</p>
+                </section>
+              )}
+
+              {project.decisions.length > 0 && (
+                <section id="decisoes" tabIndex={-1} aria-labelledby="project-decisions-heading" className="border-t border-line pt-8">
+                  <h2 id="project-decisions-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    Decisões
+                  </h2>
+                  <ol className="mt-3.5 space-y-4">
+                    {project.decisions.map((decision, index) => (
+                      <li key={decision.titulo} className="rounded-tile bg-panel p-5 shadow-[0_1px_4px_rgb(0_0_0/0.06)]">
+                        <h3 className="flex items-baseline gap-2.5 text-[15px] leading-snug font-bold text-ink sm:text-base">
+                          <span aria-hidden="true" className="text-xs font-bold text-accent-ink tabular-nums">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          {decision.titulo}
+                        </h3>
+                        {decision.contexto && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{decision.contexto}</p>}
+                        {decision.alternativas && decision.alternativas.length > 0 && (
+                          <div className="mt-3">
+                            <p className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Considerado</p>
+                            <ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-ink-soft">
+                              {decision.alternativas.map((option) => (
+                                <li key={option} className="flex items-start gap-2.5">
+                                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-line" />
+                                  <span>{option}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        <div className="mt-3 rounded-[10px] bg-page px-4 py-3">
+                          <p className="text-xs font-bold tracking-[0.04em] text-accent-ink uppercase">Escolha</p>
+                          <p className="mt-1 text-sm leading-relaxed text-ink">{decision.escolha}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
               {project.highlights.length > 0 && (
                 <section
+                  id="entregas"
+                  tabIndex={-1}
                   aria-labelledby="project-highlights-heading"
                   className={project.description.length > 0 ? 'border-t border-line pt-8' : undefined}
                 >
@@ -162,9 +299,54 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   </ul>
                 </section>
               )}
+
+              {project.reflection.length > 0 && (
+                <section id="aprendizados" tabIndex={-1} aria-labelledby="project-reflection-heading" className="border-t border-line pt-8">
+                  <h2 id="project-reflection-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    O que aprendi
+                  </h2>
+                  <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
+                    {project.reflection.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             <aside aria-label="Informações e links do projeto" className="space-y-6 rounded-tile bg-panel p-6 shadow-[0_1px_4px_rgb(0_0_0/0.06)] lg:sticky lg:top-24">
+              {tocIds.length > 1 && (
+                <nav aria-labelledby="project-toc-heading" className="hidden border-b border-line pb-5 lg:block">
+                  <h2 id="project-toc-heading" className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">
+                    Nesta página
+                  </h2>
+                  <ol className="mt-2.5 space-y-0.5 border-l border-line">
+                    {tocIds.map((id) => {
+                      const isActive = activeSection === id
+                      return (
+                        <li key={id}>
+                          <a
+                            href={`#${id}`}
+                            aria-current={isActive ? 'location' : undefined}
+                            onClick={(event) => {
+                              event.preventDefault()
+                              scrollToSection(id)
+                            }}
+                            className={`-ml-px block border-l-2 py-1 pl-3.5 text-sm transition-colors duration-200 ${
+                              isActive
+                                ? 'border-accent font-bold text-ink'
+                                : 'border-transparent font-medium text-ink-soft hover:text-ink'
+                            }`}
+                          >
+                            {TOC_LABELS[id]}
+                          </a>
+                        </li>
+                      )
+                    })}
+                  </ol>
+                </nav>
+              )}
+
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
                 {project.context && (
                   <div>
@@ -254,17 +436,17 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           </div>
         </article>
 
-        {/* Navegação inferior: anterior / voltar à lista / próximo */}
+        {/* Navegação inferior: próximo projeto em destaque + anterior / voltar à lista */}
         <nav
           aria-label="Navegação entre projetos"
-          className="grid grid-cols-1 items-center gap-4 border-t border-line pt-8 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+          className="grid grid-cols-1 gap-4 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-stretch"
         >
-          <div className="min-w-0">
+          <div className="order-2 flex flex-col justify-center gap-3 md:order-1">
             {prev && (
               <a
                 href={getProjectHref(prev.id)}
                 onClick={handleSpaLinkClick}
-                className="group inline-flex max-w-full items-center gap-3 text-xs font-medium text-ink-soft transition-colors hover:text-ink"
+                className="group flex min-w-0 items-center gap-3 text-xs font-medium text-ink-soft transition-colors hover:text-ink"
               >
                 <span
                   aria-hidden="true"
@@ -272,38 +454,61 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 >
                   ←
                 </span>
-                <span className="truncate">{prev.title}</span>
+                <span className="min-w-0">
+                  <span className="block text-[11px] tracking-[0.08em] text-ink-muted uppercase">Anterior</span>
+                  <span className="block truncate">{prev.title}</span>
+                </span>
               </a>
             )}
-          </div>
-
-          <div className="flex justify-center">
             <a
               href={sectionHref}
               onClick={handleSpaLinkClick}
-              className="inline-flex h-11 items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-colors duration-200 hover:bg-bubble/70"
+              className="inline-flex h-11 w-fit items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-colors duration-200 hover:bg-bubble/70"
             >
               Voltar à lista
             </a>
           </div>
 
-          <div className="flex min-w-0 justify-end">
-            {next && (
-              <a
-                href={getProjectHref(next.id)}
-                onClick={handleSpaLinkClick}
-                className="group inline-flex max-w-full items-center justify-end gap-3 text-right text-xs font-medium text-ink-soft transition-colors hover:text-ink"
-              >
-                <span className="truncate">{next.title}</span>
-                <span
-                  aria-hidden="true"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-panel text-ink shadow-[0_1px_4px_rgb(0_0_0/0.08)] transition-transform duration-200 group-hover:translate-x-0.5"
-                >
-                  →
+          {next && (
+            <a
+              href={getProjectHref(next.id)}
+              onClick={handleSpaLinkClick}
+              className="group order-1 grid overflow-hidden rounded-tile bg-panel shadow-[0_2px_10px_rgb(0_0_0/0.06)] transition-shadow duration-200 hover:shadow-[0_6px_20px_rgb(0_0_0/0.1)] sm:grid-cols-[minmax(0,240px)_1fr] md:order-2"
+            >
+              <span className="block aspect-[1200/543] overflow-hidden bg-placeholder sm:aspect-auto sm:h-full">
+                {next.image ? (
+                  <img
+                    src={next.image}
+                    srcSet={getProjectImageSrcSet(next.image)}
+                    sizes="(max-width: 640px) calc(100vw - 2rem), 240px"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="block size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <PlaceholderImage label="" className="size-full" />
+                )}
+              </span>
+              <span className="flex min-w-0 flex-col justify-center gap-1.5 p-5 sm:p-6">
+                <span className="text-xs font-bold tracking-[0.08em] text-accent-ink uppercase">Próximo projeto</span>
+                <span className="flex items-center justify-between gap-4">
+                  <span className="min-w-0 text-lg leading-snug font-bold text-ink sm:text-xl">{next.title}</span>
+                  <span
+                    aria-hidden="true"
+                    className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
                 </span>
-              </a>
-            )}
-          </div>
+                {next.format && (
+                  <span className="text-xs font-medium text-ink-muted">
+                    {sectionLabels[next.categoria]} · {next.format}
+                  </span>
+                )}
+              </span>
+            </a>
+          )}
         </nav>
       </Container>
     </div>

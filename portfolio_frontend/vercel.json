@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projetos/one-beat-min",
+      "destination": "/projetos/sue-the-real",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/hit-it-back",
+      "destination": "/projetos/sue-the-real",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!assets/|images/|favicon_io/|.*\\..*).*)",

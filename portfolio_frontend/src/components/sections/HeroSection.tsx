@@ -30,6 +30,14 @@ interface BurstIconSpec {
   tilt: number
 }
 
+/** Clicks within the window that make the mascot grumpy. */
+const SPAM_CLICKS = 5
+const SPAM_WINDOW_MS = 2000
+/** How long the mascot ignores clicks while grumpy. */
+const GRUMPY_MS = 4500
+const GRUMPY_MESSAGE = 'Ei, calma! Não precisa apertar tantas vezes seguidas 😾'
+const CALM_MESSAGE = 'Pronto, passou. Pode clicar de novo, mas com calma 😺'
+
 const BURST_ICONS: readonly BurstIconSpec[] = [
   { id: 'code', icon: faCode, left: '20%', top: '26%', spin: 90, tilt: -14 },
   { id: 'terminal', icon: faTerminal, left: '13%', top: '50%', spin: 90, tilt: 10 },
@@ -44,6 +52,10 @@ export function HeroSection() {
   const [messageIndex, setMessageIndex] = useState(0)
   const [isSparkling, setIsSparkling] = useState(false)
   const sparkleTimerRef = useRef<number | undefined>(undefined)
+  const [isGrumpy, setIsGrumpy] = useState(false)
+  const [overrideMessage, setOverrideMessage] = useState<string | null>(null)
+  const clickTimesRef = useRef<number[]>([])
+  const grumpyTimerRef = useRef<number | undefined>(undefined)
   const isTouch = useIsTouchDevice()
 
   useIsomorphicLayoutEffect(() => {
@@ -101,8 +113,8 @@ export function HeroSection() {
             { transform: `translate(${dx}px, ${dy}px) scale(0) rotate(${spin}deg)`, opacity: 0 },
           ],
           {
-            duration: 350,
-            delay: 1020 + index * 25,
+            duration: 300,
+            delay: 600 + index * 20,
             easing: 'cubic-bezier(0.55, 0.055, 0.675, 0.19)',
             fill: 'forwards',
           },
@@ -121,8 +133,8 @@ export function HeroSection() {
             { transform: 'translateY(0px) rotate(0deg)' },
           ],
           {
-            duration: 640,
-            delay: 420 + index * 30,
+            duration: 480,
+            delay: 260 + index * 25,
           },
         ),
       )
@@ -133,8 +145,8 @@ export function HeroSection() {
         logoEl.animate(
           [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }],
           {
-            duration: 950,
-            delay: 1180,
+            duration: 700,
+            delay: 650,
             easing: 'cubic-bezier(0.45, 0.05, 0.55, 0.95)',
             fill: 'backwards',
           },
@@ -148,7 +160,7 @@ export function HeroSection() {
           [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
           {
             duration: 350,
-            delay: 2050,
+            delay: 1250,
             easing: 'cubic-bezier(0.34, 1.9, 0.64, 1)',
             fill: 'backwards',
           },
@@ -164,8 +176,8 @@ export function HeroSection() {
             { transform: 'translateY(0%) scaleX(1) scaleY(1)', opacity: 1 },
           ],
           {
-            duration: 550,
-            delay: 1850,
+            duration: 500,
+            delay: 1050,
             easing: 'cubic-bezier(0.34, 1.65, 0.64, 1)',
             fill: 'backwards',
           },
@@ -182,7 +194,7 @@ export function HeroSection() {
           ],
           {
             duration: 400,
-            delay: 2300,
+            delay: 1350,
             easing: 'cubic-bezier(0.34, 1.72, 0.64, 1)',
             fill: 'backwards',
           },
@@ -199,7 +211,7 @@ export function HeroSection() {
           ],
           {
             duration: 300,
-            delay: 2500,
+            delay: 1500,
             easing: 'ease-out',
             fill: 'backwards',
           },
@@ -215,20 +227,79 @@ export function HeroSection() {
   useEffect(() => {
     return () => {
       if (sparkleTimerRef.current) window.clearTimeout(sparkleTimerRef.current)
+      if (grumpyTimerRef.current) window.clearTimeout(grumpyTimerRef.current)
     }
   }, [])
 
+  const sparkle = (durationMs = 950) => {
+    setIsSparkling(true)
+    if (sparkleTimerRef.current) window.clearTimeout(sparkleTimerRef.current)
+    sparkleTimerRef.current = window.setTimeout(() => setIsSparkling(false), durationMs)
+  }
+
+  const animateBubblePop = (durationMs = 450) => {
+    const bubbleEl = scope.current?.querySelector<HTMLElement>('[data-bubble]')
+    if (prefersReducedMotion() || !bubbleEl || typeof bubbleEl.animate !== 'function') return
+    bubbleEl.animate(
+      [
+        { transform: 'scale(0.82) translate(8px, 4px)' },
+        { transform: 'scale(1) translate(0, 0)' },
+      ],
+      { duration: durationMs, easing: 'cubic-bezier(0.34, 1.9, 0.64, 1)' },
+    )
+  }
+
+  const becomeGrumpy = () => {
+    clickTimesRef.current = []
+    setIsGrumpy(true)
+    setIsSparkling(false)
+    setOverrideMessage(GRUMPY_MESSAGE)
+    animateBubblePop(550)
+
+    const mascotEl = scope.current?.querySelector<HTMLElement>('[data-mascot]')
+    if (!prefersReducedMotion() && mascotEl && typeof mascotEl.animate === 'function') {
+      mascotEl.animate(
+        [
+          { transform: 'rotate(0deg)' },
+          { transform: 'rotate(-7deg)' },
+          { transform: 'rotate(6deg)' },
+          { transform: 'rotate(-5deg)' },
+          { transform: 'rotate(3deg)' },
+          { transform: 'rotate(0deg)' },
+        ],
+        { duration: 760, easing: 'ease-in-out' },
+      )
+    }
+
+    grumpyTimerRef.current = window.setTimeout(() => {
+      setIsGrumpy(false)
+      setOverrideMessage(CALM_MESSAGE)
+      animateBubblePop(550)
+      if (!prefersReducedMotion()) sparkle(1200)
+    }, GRUMPY_MS)
+  }
+
   const handleMascotClick = () => {
+    // While grumpy the button stays focusable but ignores presses (aria-disabled).
+    if (isGrumpy) return
+
+    const now = performance.now()
+    const recent = clickTimesRef.current.filter((t) => now - t < SPAM_WINDOW_MS)
+    recent.push(now)
+    clickTimesRef.current = recent
+    if (recent.length >= SPAM_CLICKS) {
+      becomeGrumpy()
+      return
+    }
+
+    setOverrideMessage(null)
     setMessageIndex((index) => (index + 1) % mascotMessages.length)
     if (prefersReducedMotion()) return
 
-    setIsSparkling(true)
-    if (sparkleTimerRef.current) window.clearTimeout(sparkleTimerRef.current)
-    sparkleTimerRef.current = window.setTimeout(() => setIsSparkling(false), 750)
+    sparkle()
 
     const root = scope.current
     const mascotEl = root?.querySelector<HTMLElement>('[data-mascot]')
-    const bubbleEl = root?.querySelector<HTMLElement>('[data-bubble]')
 
     if (mascotEl && typeof mascotEl.animate === 'function') {
       mascotEl.animate(
@@ -244,15 +315,7 @@ export function HeroSection() {
       )
     }
 
-    if (bubbleEl && typeof bubbleEl.animate === 'function') {
-      bubbleEl.animate(
-        [
-          { transform: 'scale(0.82) translate(8px, 4px)' },
-          { transform: 'scale(1) translate(0, 0)' },
-        ],
-        { duration: 450, easing: 'cubic-bezier(0.34, 1.9, 0.64, 1)' },
-      )
-    }
+    animateBubblePop(450)
   }
 
   return (
@@ -292,7 +355,7 @@ export function HeroSection() {
             role="status"
             className="relative mb-6 min-w-0 max-w-[240px] origin-bottom-right rounded-control bg-bubble px-3 py-1.5 text-xs leading-snug font-bold text-ink sm:mb-8 sm:max-w-[270px] sm:px-4 sm:py-2.5 sm:leading-relaxed"
           >
-            {mascotMessages[messageIndex]}
+            {overrideMessage ?? mascotMessages[messageIndex]}
             <svg aria-hidden="true" viewBox="0 0 12 14" className="absolute right-[-9px] bottom-2.5 h-3 w-2.5 fill-bubble sm:right-[-10px] sm:h-3.5 sm:w-3">
               <path d="M0 0 C4 4 8 6 12 8 C7 9 3 11 0 14 Z" />
             </svg>
@@ -309,8 +372,13 @@ export function HeroSection() {
               type="button"
               data-mascot
               onClick={handleMascotClick}
-              aria-label="Mascote gato: clique para trocar a mensagem"
-              className="relative -mb-1 h-[62px] w-[100px] shrink-0 origin-bottom cursor-pointer sm:-mb-1.5 sm:h-[76px] sm:w-[122px]"
+              aria-disabled={isGrumpy || undefined}
+              aria-label={
+                isGrumpy
+                  ? 'Mascote gato bravo: aguarde alguns segundos para clicar de novo'
+                  : 'Mascote gato: clique para trocar a mensagem'
+              }
+              className={`relative -mb-1 h-[62px] w-[100px] shrink-0 origin-bottom ${isGrumpy ? 'cursor-not-allowed' : 'cursor-pointer'} sm:-mb-1.5 sm:h-[76px] sm:w-[122px]`}
             >
               <svg
                 data-mascot-body
@@ -345,7 +413,7 @@ export function HeroSection() {
                   strokeLinecap="round"
                 />
                 {/* Olhos abertos */}
-                <g className={isSparkling ? 'opacity-0' : 'mascot-eyes-open'}>
+                <g className={isSparkling || isGrumpy ? 'opacity-0' : 'mascot-eyes-open'}>
                   <path
                     d="M63.6996 67.21C66.3561 67.21 68.5096 64.4745 68.5096 61.1C68.5096 57.7255 66.3561 54.99 63.6996 54.99C61.0432 54.99 58.8896 57.7255 58.8896 61.1C58.8896 64.4745 61.0432 67.21 63.6996 67.21Z"
                     className="fill-white"
@@ -356,9 +424,20 @@ export function HeroSection() {
                   />
                 </g>
                 {/* Piscada */}
-                <g className={isSparkling ? 'opacity-0' : 'mascot-eyes-blink'}>
+                <g className={isSparkling || isGrumpy ? 'opacity-0' : 'mascot-eyes-blink'}>
                   <rect x="57.7" y="59.8" width="12" height="2.8" rx="1.4" className="fill-white" />
                   <rect x="86.3" y="59.8" width="12" height="2.8" rx="1.4" className="fill-white" />
+                </g>
+                {/* Cara de bravo: olhos semicerrados + marca de irritação */}
+                <g className={isGrumpy ? 'opacity-100' : 'opacity-0'}>
+                  <path d="M58.6 57.6L68.6 61.4V63.6C66.6 67 60.8 67 58.6 63.6V57.6Z" className="fill-white" />
+                  <path d="M97.4 57.6L87.4 61.4V63.6C89.4 67 95.2 67 97.4 63.6V57.6Z" className="fill-white" />
+                  <path
+                    d="M111 30.5Q114 31 114.5 34M121.5 30.5Q118.5 31 118 34M111 41.5Q114 41 114.5 38M121.5 41.5Q118.5 41 118 38"
+                    stroke="#e5484d"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                  />
                 </g>
                 {/* Brilho ao clicar */}
                 <g className={isSparkling ? 'opacity-100' : 'opacity-0'}>

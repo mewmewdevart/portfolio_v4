@@ -50,7 +50,7 @@ export type ProjectCategory = 'web' | 'design' | 'sistemas' | 'oss' | 'blog'
 
 export type ShowcaseSectionId = 'desenvolvimento' | 'design' | 'oss' | 'blog'
 
-export type ProjectKind = 'Trabalho' | 'Desafio' | 'Estudo'
+export type ProjectKind = 'Trabalho' | 'Desafio' | 'Comunidade' | 'Estudo'
 
 export type MoodboardSpan = 'full' | 'large' | 'wide' | 'medium' | 'compact'
 
@@ -58,6 +58,20 @@ export interface ProjectGalleryItem {
   src: string
   alt: string
   span?: MoodboardSpan
+}
+
+/** Número de destaque exibido na ficha do case (ex.: { valor: "300+", rotulo: "projetos inscritos" }). */
+export interface ProjectResult {
+  valor: string
+  rotulo: string
+}
+
+/** Uma decisão do case: o que estava em jogo, o que foi considerado e o que foi escolhido. */
+export interface ProjectDecision {
+  titulo: string
+  contexto?: string
+  alternativas?: string[]
+  escolha: string
 }
 
 export interface ProjectJsonEntry {
@@ -85,6 +99,14 @@ export interface ProjectJsonEntry {
   ano?: string
   descricao?: string[]
   destaques?: string[]
+  /** Case: o problema ou desafio que o projeto resolve. */
+  problema?: string
+  /** Case: decisões tomadas, com alternativas consideradas e a escolha final. */
+  decisoes?: ProjectDecision[]
+  /** Case: números de resultado exibidos em destaque na página do projeto. */
+  resultados?: ProjectResult[]
+  /** Case: aprendizados e o que faria diferente. */
+  reflexao?: string[]
   skills: string[]
   linkCodigo: string
   linkProjeto: string
@@ -108,6 +130,10 @@ export interface ShowcaseItem {
   year?: string
   description: string[]
   highlights: string[]
+  problem?: string
+  decisions: ProjectDecision[]
+  results: ProjectResult[]
+  reflection: string[]
   skills: string[]
   caption: string
   url: string

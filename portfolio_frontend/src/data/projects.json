@@ -1,6 +1,129 @@
 {
   "web": [
     {
+      "id": "web-f1rst-santander",
+      "slug": "santander-portal-desenvolvedor",
+      "categoria": "web",
+      "tipo": "Trabalho",
+      "destaque": true,
+      "formato": "Portal Institucional & Aplicações Web",
+      "banner": "",
+      "bannerAlt": "Imagem ilustrativa do Portal do Desenvolvedor BaaS do Santander (em breve)",
+      "titulo": "Portal do Desenvolvedor BaaS - F1RST (Santander)",
+      "subtitulo": "Arquitetura, acessibilidade e SEO/AEO no Portal do Desenvolvedor de Banking as a Service do Santander, incluindo a primeira documentação oficial de SEO/AEO do Santander Global.",
+      "contexto": "F1RST Digital Services · Santander",
+      "papel": "Engenheira de Software Frontend Pleno",
+      "ano": "2025–hoje",
+      "resultados": [
+        {
+          "valor": "1ª",
+          "rotulo": "documentação oficial de SEO/AEO do Santander Global"
+        },
+        {
+          "valor": "00",
+          "rotulo": "Lorem ipsum dolor sit amet (ex.: páginas auditadas)"
+        },
+        {
+          "valor": "00",
+          "rotulo": "Lorem ipsum dolor sit amet (ex.: ganho em Core Web Vitals)"
+        }
+      ],
+      "problema": "O Portal do Desenvolvedor precisava ser encontrado por pessoas e por mecanismos de busca e respostas com IA, e atender às normas de acessibilidade em todas as páginas. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "descricao": [
+        "Trabalho na evolução do Portal do Desenvolvedor de Banking as a Service (BaaS) do Santander, com foco em arquitetura front-end, acessibilidade e SEO/AEO técnico.",
+        "Por se tratar de um projeto corporativo, telas, números internos e detalhes de implementação não são exibidos aqui. Mais detalhes podem ser compartilhados em conversa."
+      ],
+      "decisoes": [
+        {
+          "titulo": "Auditoria de acessibilidade como microfrontend",
+          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "escolha": "Microfrontends com Module Federation para auditoria de acessibilidade (WCAG / ABNT NBR 17225) e validações Pixel Perfect. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        {
+          "titulo": "SEO/AEO documentado para o grupo",
+          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "escolha": "A primeira documentação técnica oficial de SEO/AEO do Santander Global. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        }
+      ],
+      "destaques": [
+        "Aplicações modulares em Angular e TypeScript alinhadas ao Design System corporativo, com Secure by Design e Core Web Vitals.",
+        "Programa Gravity: migração de fluxos legados de Mainframe com Control-M, ESCWA e ALMA."
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ],
+      "skills": [
+        "Angular",
+        "TypeScript",
+        "Module Federation",
+        "WCAG"
+      ],
+      "linkCodigo": "",
+      "linkProjeto": ""
+    },
+    {
+      "id": "web-clarke-energia",
+      "slug": "clarke-energia",
+      "categoria": "web",
+      "tipo": "Trabalho",
+      "destaque": true,
+      "formato": "Site Institucional",
+      "banner": "/images/projects/clarke-energia.webp",
+      "bannerAlt": "Home do site institucional da Clarke Energia com o título Compre energia até 40% mais barata para sua empresa e um celular mostrando a Área do cliente",
+      "titulo": "Site Institucional - Clarke Energia",
+      "subtitulo": "Novo site institucional da Clarke Energia em React, lançado em setembro de 2024, seguindo o Design System definido no Figma.",
+      "contexto": "Clarke Energia · Equipe remota",
+      "papel": "Engenheira de Software Júnior",
+      "ano": "2024",
+      "resultados": [
+        {
+          "valor": "2024",
+          "rotulo": "novo site no ar em setembro"
+        },
+        {
+          "valor": "00",
+          "rotulo": "Lorem ipsum dolor sit amet (ex.: páginas entregues)"
+        },
+        {
+          "valor": "00",
+          "rotulo": "Lorem ipsum dolor sit amet (ex.: nota Lighthouse)"
+        }
+      ],
+      "problema": "O site da Clarke, uma gestora de energia no mercado livre, rodava em WordPress. A empresa precisava de um site novo, alinhado ao Design System, para explicar o mercado livre de energia e levar empresas ao simulador de economia. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "descricao": [
+        "Desenvolvimento do novo site institucional da Clarke Energia, que substituiu a versão em WordPress em setembro de 2024. O site apresenta o mercado livre de energia, as soluções da Clarke e leva o visitante ao simulador de economia e à área do cliente.",
+        "Na mesma época, também trabalhei no Marketplace e na FotonUI, a biblioteca de componentes (Design System) da Clarke. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      ],
+      "decisoes": [
+        {
+          "titulo": "Seguir o Design System à risca",
+          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "escolha": "Implementação em React, Radix UI e Tailwind CSS a partir do Design System definido no Figma. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        {
+          "titulo": "Qualidade em equipe remota",
+          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "escolha": "Testes end-to-end com Cypress, pair programming e revisões de código. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        }
+      ],
+      "destaques": [
+        "Interfaces e funcionalidades para o Marketplace, a biblioteca FotonUI (Design System) e o site institucional 2024.",
+        "Implementações com React, Radix UI e Tailwind CSS seguindo o Design System definido no Figma.",
+        "Testes end-to-end com Cypress, pair programming e revisões de código."
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ],
+      "skills": [
+        "React",
+        "Tailwind CSS",
+        "Radix UI",
+        "Cypress"
+      ],
+      "linkCodigo": "",
+      "linkProjeto": ""
+    },
+    {
       "id": "web-retro-portfolio",
       "slug": "retro-os",
       "categoria": "web",
@@ -11,17 +134,17 @@
       "bannerAlt": "Portfólio WebXP gamificado retrô com sala RPG em pixel art e acessibilidade WCAG",
       "titulo": "Retrô OS & RPG - Google AI x DEV",
       "formato": "Portfólio Interativo",
-      "subtitulo": "Portfólio vencedor do desafio Google AI x DEV combinando sistema retrô e RPG 2D acessível.",
-      "contexto": "Vencedor · New Year, New You Challenge",
+      "subtitulo": "Portfólio jogável que une um sistema operacional retrô a uma sala em pixel art 2D, vencedor do desafio global do Google AI com a DEV Community.",
+      "contexto": "Google AI × DEV · New Year, New You Portfolio Challenge",
       "ano": "2026",
       "descricao": [
-        "Projeto vencedor do desafio 'New Year, New You Portfolio Challenge' promovido pelo Google AI em parceria com a DEV Community.",
-        "A aplicação une uma área de trabalho inspirada em sistemas operacionais clássicos (com janelas arrastáveis, bloco de notas, paint e calculadora) a uma sala em pixel art 2D navegável, mantendo conformidade com WCAG."
+        "Projeto vencedor do 'New Year, New You Portfolio Challenge', promovido pelo Google AI em parceria com a DEV Community, que recebeu mais de 300 inscrições do mundo todo.",
+        "A aplicação une uma área de trabalho inspirada no Windows 95 (janelas arrastáveis, bloco de notas, Paint e calculadora) a uma sala em pixel art 2D, onde o visitante anda com um personagem e abre os projetos numa tela inspirada no Memory Card do PlayStation 2."
       ],
       "destaques": [
-        "Arquitetura em React 19, Vite, TypeScript, Tailwind CSS e máquinas de estado com XState.",
-        "Acessibilidade de ponta a ponta: navegação por teclado, suporte a leitores de tela, alto contraste e redução de movimento.",
-        "Suporte completo a três idiomas: Português, Inglês e Espanhol."
+        "React 19, Vite, TypeScript, Tailwind CSS v4 e XState, com testes em Vitest.",
+        "Gerenciador de janelas próprio: arrastar, redimensionar, minimizar, empilhamento e foco.",
+        "Internacionalização com i18next (PT-BR, EN, ES), SEO com JSON-LD e PWA com suporte offline."
       ],
       "skills": [
         "React",
@@ -30,7 +153,56 @@
         "XState"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/DevCommunityPortfolioChallenge2026",
-      "linkProjeto": ""
+      "linkProjeto": "https://devcommunityportfoliochallenge2026-574008284484.us-central1.run.app/",
+      "papel": "Projeto autoral: conceito, pixel art e desenvolvimento",
+      "resultados": [
+        {
+          "valor": "1º lugar",
+          "rotulo": "entre 300+ portfólios inscritos"
+        },
+        {
+          "valor": "3",
+          "rotulo": "idiomas: PT-BR, EN e ES"
+        },
+        {
+          "valor": "< 200 kB",
+          "rotulo": "carregamento inicial (gzip)"
+        },
+        {
+          "valor": "WCAG 2.1",
+          "rotulo": "AA/AAA, teclado e leitor de tela"
+        }
+      ],
+      "problema": "A maioria dos portfólios é uma lista estática de links. A pergunta do projeto foi \"para onde foi a diversão?\": criar algo que o visitante explora em vez de só ler, sem abrir mão de acessibilidade.",
+      "decisoes": [
+        {
+          "titulo": "Máquinas de estado para o sistema operacional",
+          "contexto": "Janelas abrem, minimizam, ganham foco e se sobrepõem, e ainda há a sequência de boot. Muitos estados combinados viram bugs difíceis de rastrear.",
+          "alternativas": [
+            "Estado local com useState/useReducer em cada janela",
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          "escolha": "XState com Context: o boot e cada janela viram estados explícitos, com transições previsíveis e testáveis com Vitest."
+        },
+        {
+          "titulo": "Interativo não pode significar inacessível",
+          "contexto": "Um desktop de arrastar e soltar e uma sala de RPG são, por natureza, pensados para mouse e visão.",
+          "escolha": "Navegação completa por teclado na grade do desktop, nos menus e nos jogos, gerenciamento de foco, suporte a leitor de tela, modos de alto contraste e respeito ao prefers-reduced-motion."
+        },
+        {
+          "titulo": "Leve mesmo com muitos assets",
+          "contexto": "Calculadora, Paint, jogo, sons e pixel art pesariam no primeiro carregamento.",
+          "escolha": "Code-splitting com React.lazy em cada aplicativo e PWA instalável: o carregamento inicial fica abaixo de 200 kB (gzip)."
+        },
+        {
+          "titulo": "Adicionar projetos sem mexer no código",
+          "escolha": "Arquitetura por features e projetos escritos em Markdown com frontmatter: um case novo é só um arquivo novo, renderizado automaticamente na tela de Memory Card."
+        }
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      ]
     },
     {
       "id": "web-mutirao-gs-2026",
@@ -49,18 +221,20 @@
       "formato": "Landing Page & Dashboard",
       "subtitulo": "O cuidar fica mais leve quando formamos um mutirão — plataforma web colaborativa, desenvolvida em equipe, para organizar rotinas, dividir turnos e registrar o cuidado compartilhado.",
       "contexto": "FIAP · Global Solution · Ctrl + People",
-      "papel": "Desenvolvimento em equipe",
-      "relacionados": ["design-mutirao"],
+      "papel": "Equipe Ctrl + People (3 pessoas)",
+      "relacionados": [
+        "design-mutirao"
+      ],
       "ano": "2026",
       "descricao": [
-        "Desenvolvido para a Global Solution 2026 da FIAP (desafio Citizen Tech, equipe Ctrl + People), o Mutirão resolve uma dor real do cuidado compartilhado: evitar que horários, doses de remédios, receitas e recados fiquem dispersos entre mensagens e anotações soltas, alinhando-se aos ODS 5 (meta 5.4), ODS 3 e ODS 10 da ONU.",
-        "O protótipo reúne 14 páginas HTML5 semânticas em CSS3 e JavaScript nativo (ES Modules), conectando Início, Agenda (com exportação .ics), Porta-remédios com estoque, Ficha com sigilo de dados, Diário de turno e Direitos e serviços integrados às APIs do IBGE e ViaCEP — tudo sincronizado na sessão (sessionStorage) e validado por 33 testes automatizados em Node.js."
+        "Desenvolvido para a Global Solution 2026 da FIAP (desafio Citizen Tech), o Mutirão conecta familiares e cuidadores para organizar a rotina, dividir responsabilidades e passar adiante o que aconteceu em cada turno. O projeto se alinha aos ODS 5 (meta 5.4), 3 e 10 da ONU.",
+        "Minha parte no projeto: Lorem ipsum dolor sit amet, consectetur adipiscing elit."
       ],
       "destaques": [
-        "14 telas em HTML5, CSS3 e JavaScript nativo (ES Modules) com passagem de cuidado integrada entre Início, Agenda, Medicamentos e Diário de turno.",
-        "Acessibilidade WCAG 2.2 / ABNT NBR 17225:2025: temas Neutro, Acolhedor e Alto Contraste, painel de Ajustes de leitura (fonte 80%–140%), VLibras e navegação por teclado.",
-        "Assistente PontoBOT em Web Component (Shadow DOM) conectado a backend Express + Gemini com fallback local automático, além de busca territorial via IBGE e ViaCEP.",
-        "Qualidade garantida por 33 testes automatizados passando no executor nativo do Node.js (26 no Mutirão e 7 no repositório PontoBOT)."
+        "14 páginas em HTML5 semântico, CSS3 e JavaScript nativo, com agenda exportável em .ics e porta-remédios com controle de estoque.",
+        "WCAG 2.2 / ABNT NBR 17225:2025: temas Neutro, Acolhedor e Alto Contraste, ajustes de leitura (fonte de 80% a 140%), VLibras e navegação por teclado.",
+        "Busca de direitos e serviços públicos por território, integrada às APIs do IBGE e ViaCEP.",
+        "33 testes automatizados com o executor nativo do Node.js (26 no Mutirão e 7 no PontoBOT)."
       ],
       "skills": [
         "HTML5/CSS3",
@@ -68,7 +242,54 @@
         "Node.js"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
-      "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/"
+      "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/",
+      "resultados": [
+        {
+          "valor": "1º lugar",
+          "rotulo": "Global Solution 2026 · FIAP"
+        },
+        {
+          "valor": "14",
+          "rotulo": "telas integradas"
+        },
+        {
+          "valor": "33",
+          "rotulo": "testes automatizados"
+        },
+        {
+          "valor": "3",
+          "rotulo": "temas, incluindo alto contraste"
+        }
+      ],
+      "problema": "Quando horários, doses de remédio, receitas e recados ficam espalhados em conversas e anotações soltas, quem assume o próximo turno de cuidado precisa reconstruir o combinado do zero.",
+      "decisoes": [
+        {
+          "titulo": "Uma ação, todas as telas atualizadas",
+          "contexto": "Assumir um turno, registrar uma dose ou anotar no diário precisa aparecer ao mesmo tempo no Início, na Agenda, em Medicamentos e na Ficha.",
+          "escolha": "Um núcleo de estado compartilhado em JavaScript nativo (ES Modules) que dispara o evento mutirao:cuidado-atualizado, com fichas isoladas para cada pessoa acompanhada."
+        },
+        {
+          "titulo": "Diferenciar \"vazio\" de \"lacuna\" na escala",
+          "contexto": "Nem todo horário sem ninguém é um problema: alguns são livres, outros são cuidado descoberto.",
+          "escolha": "Uma escala que distingue acompanhamento integral, rotinas recorrentes, exceções por data e pedidos de cobertura com proteção contra conflito."
+        },
+        {
+          "titulo": "Dados sensíveis num protótipo",
+          "contexto": "A ficha guarda CPF, RG e carteirinha da pessoa acompanhada.",
+          "alternativas": [
+            "Salvar tudo em localStorage",
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          "escolha": "Mascaramento opcional dos documentos e rotina salva só em sessionStorage, que some ao fechar a aba. Apenas tema e ajustes de leitura ficam em localStorage."
+        },
+        {
+          "titulo": "Um assistente que não quebra",
+          "escolha": "PontoBOT como Web Component (Shadow DOM) ligado a um backend Express + Gemini, com origem obrigatória e rate limit. Se a API falhar, uma base de perguntas frequentes local responde sozinha."
+        }
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ]
     },
     {
       "id": "web-khipu-guaraci",
@@ -81,8 +302,8 @@
       "bannerAlt": "Miniatura do Portal Institucional Khipu - Guaraci, VR Code Arena",
       "titulo": "Khipu - VR Code Arena, FIAP",
       "formato": "Portal Institucional",
-      "subtitulo": "Portal narrativo e acessível para a cidade submarina de Guaraci com assistente conversacional.",
-      "contexto": "FIAP · VR Code Arena",
+      "subtitulo": "Portal narrativo para Guaraci, uma cidade fictícia no fundo do mar, com idioma próprio, rádio comunal e o assistente ChasquiBOT.",
+      "contexto": "FIAP · VR Code Arena (NEXT 2026)",
       "ano": "2026",
       "descricao": [
         "Khipu é um portal institucional e narrativo ambientado na cidade submarina fictícia de Guaraci, explorando estética autoral e experiência interativa logo na primeira dobra.",
@@ -98,8 +319,38 @@
         "JavaScript",
         "WCAG"
       ],
-      "linkCodigo": "https://github.com/mewmewdevart",
-      "linkProjeto": ""
+      "linkCodigo": "https://github.com/mewmewdevart/AtlantidaFIAPChallenge",
+      "linkProjeto": "https://khipu-ctrl-people.vercel.app/",
+      "papel": "Equipe Ctrl + People (3 pessoas)",
+      "resultados": [
+        {
+          "valor": "1º lugar",
+          "rotulo": "VR Code Arena · NEXT FIAP 2026"
+        },
+        {
+          "valor": "2",
+          "rotulo": "idiomas: português e Atlante"
+        },
+        {
+          "valor": "4",
+          "rotulo": "conferências automatizadas em Node.js"
+        }
+      ],
+      "problema": "Criar o portal que mantém conectada uma cidade inteira no fundo do mar, aproximando moradores espalhados entre cúpulas, túneis e estruturas pressurizadas.",
+      "decisoes": [
+        {
+          "titulo": "Um idioma inventado como parte da experiência",
+          "escolha": "Atlante, um dialeto de Guaraci com vocabulário e regras documentados, e troca de idioma em toda a interface."
+        },
+        {
+          "titulo": "Conteúdo conferido por scripts",
+          "contexto": "Com dois idiomas e um assistente, era fácil esquecer uma tradução ou quebrar uma resposta.",
+          "escolha": "Scripts em Node.js que conferem se todas as seções têm versão em Atlante, se o menu e o rodapé estão traduzidos e se o ChasquiBOT acerta as frases de exemplo."
+        }
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ]
     },
     {
       "id": "web-aurora-fiap",
@@ -112,78 +363,125 @@
       "bannerAlt": "Miniatura da Landing Page do projeto Aurora - People Analytics, FIAP",
       "titulo": "Aurora - Enterprise Challenge, FIAP",
       "formato": "Landing Page",
-      "subtitulo": "Landing page institucional de People Analytics com recursos de acessibilidade e VLibras.",
-      "contexto": "FIAP · Enterprise Challenge",
+      "subtitulo": "Plataforma web B2B de People Analytics com simulador de ROI, assistente IRIS com IA e acessibilidade WCAG 2.1 AAA.",
+      "contexto": "FIAP × Aurora × Google · Enterprise Challenge",
       "ano": "2026",
       "descricao": [
-        "Aurora é uma proposta de plataforma de People Analytics voltada para apoiar lideranças no cruzamento de dados de performance, cultura e engajamento.",
-        "A landing page apresenta a solução, fluxo de funcionamento, simulação de impacto e prévia do dashboard, incorporando VLibras e aviso de privacidade e cookies."
+        "Aurora é uma plataforma HR Tech de People Analytics e gestão de performance, criada para a entrega final do Enterprise Challenge (People First Cup), parceria da FIAP com a Aurora e o Google.",
+        "A página conta a proposta em formato Problema → Agitação → Solução, com simulador de ROI do turnover, formulário de conversão, portal de privacidade (LGPD) e o assistente IRIS."
       ],
       "destaques": [
-        "Estrutura completa de landing page SaaS com seções de solução, depoimentos, simulação de impacto e FAQ.",
-        "Integração com VLibras para tradução em Língua Brasileira de Sinais e boas práticas de acessibilidade.",
-        "Interface responsiva com prévia visual do painel analítico da plataforma."
+        "HTML5 semântico, CSS3 puro e JavaScript vanilla, sem frameworks.",
+        "WCAG 2.1 AAA: teclado, foco visível, aria-live, skip links, prefers-reduced-motion e VLibras.",
+        "Portal de privacidade com busca, protocolo de direitos do titular (Art. 18 da LGPD) e gestão de cookies."
       ],
       "skills": [
         "HTML5/CSS3",
         "JavaScript",
         "VLibras"
       ],
-      "linkCodigo": "https://github.com/mewmewdevart",
-      "linkProjeto": ""
+      "linkCodigo": "https://github.com/mewmewdevart/AuroraFIAPChallenge",
+      "linkProjeto": "https://aurora-ctrl-people-2026.vercel.app/",
+      "papel": "Equipe Ctrl + People",
+      "resultados": [
+        {
+          "valor": "1º lugar",
+          "rotulo": "Enterprise Challenge · People First Cup"
+        },
+        {
+          "valor": "-94%",
+          "rotulo": "no peso da imagem principal (LCP)"
+        },
+        {
+          "valor": "AAA",
+          "rotulo": "WCAG 2.1"
+        },
+        {
+          "valor": "3",
+          "rotulo": "sprints até a entrega final"
+        }
+      ],
+      "problema": "Mostrar para líderes e RH que decisões sobre pessoas podem ser baseadas em dados de desempenho, cultura e engajamento, e não em achismo.",
+      "decisoes": [
+        {
+          "titulo": "Tornar o impacto mensurável",
+          "escolha": "Um simulador de ROI interativo com gráfico SVG dinâmico, que mostra quanto a empresa economiza ao reduzir desligamentos."
+        },
+        {
+          "titulo": "IA sem custo nem risco no deploy",
+          "contexto": "A IRIS usa a API do Google Gemini, mas o projeto é acadêmico e público.",
+          "escolha": "Backend completo (Express local e Serverless Function na Vercel) no código, com o deploy rodando em modo de demonstração para não gerar custos nem expor credenciais."
+        },
+        {
+          "titulo": "Performance e descoberta",
+          "escolha": "Dados estruturados JSON-LD (Organization, WebSite, SoftwareApplication, VideoObject, FAQPage) e otimização da imagem hero, que reduziu 94% do peso do LCP."
+        }
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ]
     },
     {
-      "id": "web-one-beat-min",
-      "slug": "one-beat-min",
+      "id": "web-sue-the-real",
+      "slug": "sue-the-real",
       "categoria": "web",
       "tipo": "Trabalho",
-      "banner": "/images/projects/one-beat-min.webp",
-      "bannerAlt": "Miniatura da Landing Page do jogo One Beat Min - Sue The Real",
-      "titulo": "One Beat Min - Sue The Real",
-      "formato": "Landing Page",
-      "subtitulo": "Landing page acessível e multilíngue desenvolvida em React para o jogo One Beat Min.",
-      "contexto": "Sue The Real · Estúdio Independente",
+      "destaque": true,
+      "formato": "Site Institucional & Blog",
+      "banner": "/images/projects/sue-the-real.webp",
+      "bannerAlt": "Logo branco da Sue The Real sobre o fundo rosa da identidade do estúdio",
+      "titulo": "Website - Sue The Real",
+      "subtitulo": "Site do estúdio de afrogames Sue The Real e as páginas dos jogos Hit It Back e One Beat Min, em React, com acessibilidade, i18n e SEO técnico.",
+      "contexto": "Sue The Real · Estúdio independente de afrogames",
+      "papel": "Desenvolvimento front-end",
       "ano": "2025",
+      "resultados": [
+        {
+          "valor": "3",
+          "rotulo": "jogos apresentados: Hit It Back, One Beat Min e Algo"
+        },
+        {
+          "valor": "00",
+          "rotulo": "Lorem ipsum dolor sit amet (ex.: idiomas)"
+        },
+        {
+          "valor": "00",
+          "rotulo": "Lorem ipsum dolor sit amet (ex.: nota Lighthouse)"
+        }
+      ],
+      "problema": "A Sue The Real é um estúdio independente que cria afrogames a partir da cultura negra e periférica brasileira. O site precisava apresentar o estúdio e cada jogo com uma identidade visual forte, ser encontrado nas buscas e continuar acessível para qualquer pessoa. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
       "descricao": [
-        "Página desenvolvida em React para apresentar o jogo One Beat Min, título de luta e ritmo centrado em batalhas de beatbox do estúdio paulistano Sue The Real.",
-        "O projeto priorizou fidelidade visual à direção de arte vibrante do jogo aliada a controles de acessibilidade no cabeçalho e suporte a internacionalização (i18n)."
+        "Desenvolvimento do site da Sue The Real, estúdio paulistano de jogos independentes, e das páginas dos seus jogos: Hit It Back, jogo 2D isométrico de taco de rua lançado na Steam, e One Beat Min, jogo 2D de ritmo e luta sobre batalhas de beatbox.",
+        "Cada página traduz a direção de arte do jogo (a cultura das ruas em Hit It Back, o hip-hop e o beatbox em One Beat Min) sem abrir mão de acessibilidade, internacionalização e SEO técnico. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      ],
+      "decisoes": [
+        {
+          "titulo": "Identidade forte sem perder acessibilidade",
+          "contexto": "A direção de arte dos jogos é vibrante e cheia de contraste, cor e movimento.",
+          "escolha": "Controles de acessibilidade sempre visíveis no topo (tamanho do texto e alto contraste) e links para pular direto ao conteúdo ou ao rodapé. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        {
+          "titulo": "Um site para vários idiomas",
+          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "escolha": "Internacionalização (i18n) com seletor de idioma no cabeçalho. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        {
+          "titulo": "SEO técnico para os lançamentos",
+          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "escolha": "Estrutura semântica preparada para indexação, para ajudar a descoberta orgânica dos jogos. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        }
       ],
       "destaques": [
-        "Desenvolvimento frontend em React com componentes reutilizáveis e carregamento otimizado.",
-        "Controles de acessibilidade visíveis na barra superior e suporte multilíngue (i18n).",
-        "Preservação da identidade visual de rua, hip-hop e beatbox em layout responsivo."
+        "Desenvolvimento em React com componentes reutilizáveis e carregamento otimizado.",
+        "Controles de acessibilidade visíveis na barra superior, skip links e navegação responsiva.",
+        "Suporte multilíngue (i18n) e estrutura semântica para SEO técnico."
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
       ],
       "skills": [
         "React",
         "i18n",
-        "Acessibilidade"
-      ],
-      "linkCodigo": "",
-      "linkProjeto": "https://suethereal.com.br/"
-    },
-    {
-      "id": "web-hit-it-back",
-      "slug": "hit-it-back",
-      "categoria": "web",
-      "tipo": "Trabalho",
-      "banner": "/images/projects/hit-it-back.webp",
-      "bannerAlt": "Miniatura da Landing Page do jogo Hit It Back - Sue The Real",
-      "titulo": "Hit It Back - Sue The Real",
-      "formato": "Landing Page",
-      "subtitulo": "Landing page desenvolvida em React com foco em acessibilidade e SEO técnico para Hit It Back.",
-      "contexto": "Sue The Real · Lançamento Steam",
-      "ano": "2025",
-      "descricao": [
-        "Landing page em React criada para divulgar o afrogame docuficcional Hit It Back, inspirado no taco bets e na cultura das ruas periféricas brasileiras, lançado para PC via Steam.",
-        "A construção seguiu boas práticas de acessibilidade web (W3C/WCAG), performance e SEO técnico para impulsionar a descoberta orgânica do título."
-      ],
-      "destaques": [
-        "Implementação em React alinhada à identidade visual ilustrada do jogo.",
-        "Estrutura semântica preparada para SEO técnico e indexação de lançamento.",
-        "Navegação acessível e responsiva entre desktop e dispositivos móveis."
-      ],
-      "skills": [
-        "React",
         "WCAG",
         "SEO"
       ],
@@ -194,17 +492,17 @@
       "id": "web-tirar-visto",
       "slug": "tirar-visto",
       "categoria": "web",
-      "tipo": "Trabalho",
+      "tipo": "Desafio",
       "banner": "/images/projects/desafio-tiravisto.webp",
       "bannerAlt": "Miniatura da Landing Page Tirar Visto com hero em destaque, contadores de clientes e botão Tirar meu visto agora!",
       "titulo": "Tirar Visto - NoWeb Challenge",
       "formato": "Landing Page",
       "subtitulo": "Landing page para consultoria de vistos desenvolvida em React 19, TypeScript e Tailwind CSS com arquitetura Atomic Design.",
-      "contexto": "NoWeb Publicidade · Caso Real de Agência",
+      "contexto": "Desafio técnico · vaga Front-End na NoWeb Publicidade",
       "ano": "2025",
       "descricao": [
-        "Aplicação SPA desenvolvida como entrega prática de front-end em 48 horas para reproduzir com fidelidade de layout no Figma a landing page institucional de consultoria para obtenção de vistos e passaportes (Tirar Visto).",
-        "Além da conversão responsiva do design — contemplando hero com indicadores de atendimento, prévia em vídeo, acordeões e carrosséis de destinos e pacotes — o projeto foi estruturado em Atomic Design com foco adicional em acessibilidade (skip links, semântica HTML5, ARIA) e SEO técnico com dados estruturados JSON-LD."
+        "SPA desenvolvida como desafio técnico para a vaga de Desenvolvedora Front-End na NoWeb Publicidade: a landing page de uma consultoria de vistos e passaportes, reproduzida a partir do Figma.",
+        "Além do que foi pedido (hero com indicadores, prévia em vídeo, acordeões e carrosséis de destinos e pacotes), o projeto ganhou estrutura em Atomic Design, acessibilidade e SEO técnico com JSON-LD."
       ],
       "destaques": [
         "Reprodução fiel ao layout do Figma em React 19, TypeScript, Vite e Tailwind CSS 4.1 com componentes MUI.",
@@ -218,7 +516,32 @@
         "Atomic Design"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/NoWebChallenge",
-      "linkProjeto": "https://tirar-visto-noweb-challenge.vercel.app/"
+      "linkProjeto": "https://tirar-visto-noweb-challenge.vercel.app/",
+      "resultados": [
+        {
+          "valor": "48h",
+          "rotulo": "do layout no Figma ao site publicado"
+        },
+        {
+          "valor": "4",
+          "rotulo": "camadas de Atomic Design"
+        }
+      ],
+      "problema": "Desafio técnico para uma vaga de front-end: reproduzir com fidelidade um layout do Figma, com código limpo, responsivo e publicado, em apenas dois dias.",
+      "decisoes": [
+        {
+          "titulo": "Organizar o código mesmo com pouco tempo",
+          "contexto": "Com dois dias de prazo, seria mais rápido escrever a página em poucos componentes grandes.",
+          "escolha": "Atomic Design (atoms, molecules, organisms e pages). Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        },
+        {
+          "titulo": "Ir além do que foi pedido",
+          "escolha": "Skip links, semântica HTML5, ARIA, navegação por teclado e dados estruturados, mesmo sem constarem nos critérios do desafio."
+        }
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ]
     },
     {
       "id": "web-css-drawings-4-fun",
@@ -291,7 +614,9 @@
       "subtitulo": "Sistema de design autoral no Figma — acessível, multi-tema e responsivo — criado para unificar as 14 interfaces do projeto Mutirão.",
       "contexto": "FIAP · Global Solution · Ctrl + People",
       "papel": "Design autoral no Figma",
-      "relacionados": ["web-mutirao-gs-2026"],
+      "relacionados": [
+        "web-mutirao-gs-2026"
+      ],
       "ano": "2026",
       "descricao": [
         "Sistema de design e identidade visual desenvolvido para o Mutirão (Global Solution 2026 da FIAP, desafio Citizen Tech), estruturado em tokens CSS semânticos (variaveis.css) para cores de marca, superfícies, estados de alerta, tipografia, espaçamentos, raios de borda e camadas de elevação.",
@@ -308,7 +633,48 @@
         "WCAG"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
-      "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/"
+      "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/",
+      "resultados": [
+        {
+          "valor": "3",
+          "rotulo": "temas: Neutro, Acolhedor e Alto Contraste"
+        },
+        {
+          "valor": "14",
+          "rotulo": "telas cobertas pelo sistema"
+        },
+        {
+          "valor": "44px",
+          "rotulo": "alvo de toque mínimo"
+        },
+        {
+          "valor": "80–140%",
+          "rotulo": "ajuste de tamanho de fonte"
+        }
+      ],
+      "problema": "14 telas feitas por uma equipe precisavam parecer um produto só, e continuar legíveis para quem precisa de mais contraste, letras maiores ou menos movimento.",
+      "decisoes": [
+        {
+          "titulo": "Tokens semânticos antes dos componentes",
+          "escolha": "Cores, superfícies, alertas, tipografia, espaçamentos, raios e elevação definidos como CSS Custom Properties em variaveis.css. Trocar de tema é trocar só os valores."
+        },
+        {
+          "titulo": "Duas identidades e uma camada de contraste",
+          "contexto": "Neutro (Inter, azul #4B5DA9) para quem quer uma interface discreta; Acolhedor (Onest, Gloock e Gochi Hand, verde #146A3A, neobrutalismo suave) para uma experiência mais calorosa.",
+          "alternativas": [
+            "Um único tema com variações de cor",
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          ],
+          "escolha": "Alto Contraste como camada que se sobrepõe aos dois temas: fundo preto, texto branco e foco em amarelo #FFE600."
+        },
+        {
+          "titulo": "Controles fáceis de tocar",
+          "escolha": "Mínimo de 44px em botões, cartões, avisos e controles do porta-remédios, com foco sempre visível."
+        }
+      ],
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ]
     }
   ],
   "sistemas": [
@@ -348,13 +714,13 @@
       "id": "oss-42csstober",
       "slug": "42csstober",
       "categoria": "oss",
-      "tipo": "Estudo",
+      "tipo": "Comunidade",
       "banner": "/images/projects/42csstober-github.webp",
       "bannerAlt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/42CSSTober com 34 estrelas, 7 forks e 8 contribuidores",
-      "titulo": "42CSSTober - GitHub",
+      "titulo": "42CSSTober - Desafio comunitário",
       "formato": "Open Source",
-      "subtitulo": "Desafio anual de 42 ilustrações em CSS puro criado para a comunidade da 42 e desenvolvedores front-end.",
-      "contexto": "GitHub · 42CSSTober · 34 Stars",
+      "subtitulo": "Desafio criado por mim para a comunidade da 42: uma ilustração em CSS puro por dia de outubro, 42 ao todo.",
+      "contexto": "Iniciativa autoral para a comunidade da 42",
       "ano": "2023",
       "descricao": [
         "Iniciativa open source inspirada no Inktober e criada por Larissa Cristina (mewmewdevart) para a comunidade da 42 e desenvolvedores praticarem HTML5 e CSS3 criando uma mini-ilustração por dia em outubro.",
@@ -370,13 +736,36 @@
         "CSS Art"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/42CSSTober",
-      "linkProjeto": "https://mewmewdevart.github.io/42CSSTober/"
+      "linkProjeto": "https://mewmewdevart.github.io/42CSSTober/",
+      "papel": "Criadora e organizadora",
+      "resultados": [
+        {
+          "valor": "42",
+          "rotulo": "desafios (31 diários + 11 bônus)"
+        },
+        {
+          "valor": "34",
+          "rotulo": "estrelas no GitHub"
+        },
+        {
+          "valor": "8",
+          "rotulo": "contribuidores"
+        },
+        {
+          "valor": "7",
+          "rotulo": "forks"
+        }
+      ],
+      "problema": "Fazer só páginas web não basta para dominar CSS. Inspirado no Inktober, o desafio propõe praticar HTML e CSS de um jeito leve e criativo: uma mini-ilustração por dia, aberta a qualquer pessoa, estudante da 42 ou não.",
+      "reflexao": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      ]
     },
     {
       "id": "oss-42sp-dojos-gatinho",
       "slug": "dojo-css-gatinho",
       "categoria": "oss",
-      "tipo": "Estudo",
+      "tipo": "Comunidade",
       "banner": "/images/projects/42sp-dojos-gatinho.webp",
       "bannerAlt": "Banner de compartilhamento do GitHub de 42sp/dojos para o desafio CSSDesafios/00_Gatinho com 39 estrelas, 12 forks e 14 contribuidores",
       "titulo": "CSSDesafios: 00_Gatinho - GitHub",
@@ -389,16 +778,17 @@
         "O material fornece estrutura inicial organizada (HTML base, paleta de variáveis em variables.css e guia visual no Figma), orientando estudantes a construir formas orgânicas com border-radius, posicionamentos e sobreposições sem depender de SVG, PNG ou JPG."
       ],
       "destaques": [
-        "Dojo publicado no repositório oficial 42sp/dojos com documentação completa, guia no Figma e arquivos iniciais para prática.",
-        "Foco em fundamentos puros de CSS (arredondamento de bordas, posicionamento, responsividade e interações em :hover/:focus).",
-        "Repositório comunitário da 42 São Paulo com 39 estrelas, 12 forks e 14 contribuidores no GitHub."
+        "Dojo publicado no repositório oficial 42sp/dojos, com documentação, guia no Figma e arquivos iniciais para prática.",
+        "Foco em fundamentos de CSS: arredondamento de bordas, posicionamento, responsividade e interações em :hover/:focus.",
+        "O repositório 42sp/dojos, que reúne os dojos da comunidade, tem 39 estrelas e 12 forks no GitHub."
       ],
       "skills": [
         "HTML5/CSS3",
         "Figma"
       ],
       "linkCodigo": "https://github.com/42sp/dojos/tree/main/CSSDesafios/00_Gatinho",
-      "linkProjeto": ""
+      "linkProjeto": "",
+      "papel": "Autora do Dojo"
     }
   ],
   "blog": [

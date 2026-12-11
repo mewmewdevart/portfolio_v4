@@ -114,11 +114,12 @@ export function Header({ initialPath }: HeaderProps) {
                   <li key={item.href}>
                     <a
                       href={item.href}
+                      data-label={item.label}
                       onClick={handleNavClick}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`relative whitespace-nowrap text-xs font-medium tracking-[0.18em] text-ink uppercase after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${isActive
-                          ? 'after:origin-left after:scale-x-100'
-                          : 'after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100'
+                      className={`relative inline-flex flex-col items-center whitespace-nowrap text-xs tracking-[0.18em] text-ink uppercase before:block before:h-0 before:overflow-hidden before:font-bold before:invisible before:content-[attr(data-label)] after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:w-full after:bg-ink after:transition-transform after:duration-300 ${isActive
+                          ? 'font-bold after:origin-left after:scale-x-100'
+                          : 'font-medium after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100'
                         }`}
                     >
                       {item.label}
@@ -131,7 +132,7 @@ export function Header({ initialPath }: HeaderProps) {
 
           <div className="flex items-center gap-2">
             <span className="hidden lg:inline-flex">
-              <ResumeButton label="Baixar curriculo" />
+              <ResumeButton label="Baixar currículo" />
             </span>
             <button
               type="button"
@@ -180,7 +181,7 @@ export function Header({ initialPath }: HeaderProps) {
               onClick={closeMenu}
               className="block rounded-full px-8 py-3 text-base font-medium tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page"
             >
-              Baixar curriculo
+              Baixar currículo
             </a>
           </li>
         </ul>

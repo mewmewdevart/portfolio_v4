@@ -11,12 +11,13 @@ import rawProjects from './projects.json'
 
 const projectsData = rawProjects as ProjectsJson
 
-export const PROJECT_KINDS: readonly ProjectKind[] = ['Trabalho', 'Desafio', 'Estudo']
+export const PROJECT_KINDS: readonly ProjectKind[] = ['Trabalho', 'Desafio', 'Comunidade', 'Estudo']
 
 const KIND_PRIORITY: Record<ProjectKind, number> = {
   Trabalho: 0,
   Desafio: 1,
-  Estudo: 2,
+  Comunidade: 2,
+  Estudo: 3,
 }
 
 function toSlug(value: string): string {
@@ -48,6 +49,10 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
     year: entry.ano,
     description: entry.descricao ?? [],
     highlights: entry.destaques ?? [],
+    problem: entry.problema || undefined,
+    decisions: entry.decisoes ?? [],
+    results: entry.resultados ?? [],
+    reflection: entry.reflexao ?? [],
     skills: entry.skills,
     caption: entry.skills.length > 0 ? entry.skills.join(', ') : entry.subtitulo,
     url: entry.linkProjeto || entry.linkCodigo || '#',
@@ -128,9 +133,12 @@ export function getRelatedProjects(project: ShowcaseItem, limit = 3): ShowcaseIt
 export function getAdjacentProjects(id: string): { prev: ShowcaseItem | null; next: ShowcaseItem | null } {
   const index = allProjects.findIndex((project) => project.id === id)
   if (index === -1) return { prev: null, next: null }
+  if (allProjects.length < 2) return { prev: null, next: null }
+  // Circular, so the last case still points readers to another project instead of a dead end.
+  const count = allProjects.length
   return {
-    prev: index > 0 ? allProjects[index - 1] : null,
-    next: index < allProjects.length - 1 ? allProjects[index + 1] : null,
+    prev: allProjects[(index - 1 + count) % count],
+    next: allProjects[(index + 1) % count],
   }
 }
 

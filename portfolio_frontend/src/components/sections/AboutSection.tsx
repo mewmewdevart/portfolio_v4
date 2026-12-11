@@ -6,9 +6,9 @@ import { SocialLinks } from '../ui/SocialLinks'
 const QUICK_HIGHLIGHTS = [
   {
     id: 'web-retro-portfolio',
-    tag: '1º Lugar',
+    tag: '1º lugar · 300+',
     title: 'Google AI x DEV',
-    ariaLabel: 'Ver projeto: Retrô OS, 1º lugar Google AI x DEV',
+    ariaLabel: 'Ver projeto: Retrô OS, 1º lugar entre mais de 300 portfólios no desafio Google AI x DEV',
   },
   {
     id: 'web-mutirao-gs-2026',
@@ -18,9 +18,9 @@ const QUICK_HIGHLIGHTS = [
   },
   {
     id: 'oss-42csstober',
-    tag: 'Open Source',
+    tag: 'Criadora · OSS',
     title: '42CSSTober',
-    ariaLabel: 'Ver projeto: 42CSSTober, Open Source',
+    ariaLabel: 'Ver projeto: 42CSSTober, desafio open source criado por Larissa',
   },
   {
     id: 'oss-42sp-dojos-gatinho',
