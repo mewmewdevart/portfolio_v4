@@ -1,4 +1,12 @@
-import type { ProjectCategory, ProjectJsonEntry, ProjectKind, ProjectsJson, ShowcaseItem, ShowcaseSectionConfig } from '../types'
+import type {
+  ProjectCategory,
+  ProjectJsonEntry,
+  ProjectKind,
+  ProjectsJson,
+  ShowcaseItem,
+  ShowcaseSectionConfig,
+  ShowcaseSectionId,
+} from '../types'
 import rawProjects from './projects.json'
 
 const projectsData = rawProjects as ProjectsJson
@@ -60,19 +68,35 @@ export const allProjects: ShowcaseItem[] = (['web', 'design', 'sistemas', 'oss' 
 )
 
 export const sectionLabels: Record<ProjectCategory, string> = {
-  web: 'Projetos Web',
+  web: 'Web',
   design: 'Design',
   sistemas: 'Sistemas',
   oss: 'OSS',
   blog: 'Blog',
 }
 
-export const sectionBreadcrumbLabels: Record<ProjectCategory, string> = {
-  web: 'Projetos Web',
+export const sectionBreadcrumbLabels: Record<ShowcaseSectionId, string> = {
+  desenvolvimento: 'Projetos Desenvolvidos',
   design: 'Projetos de Design',
-  sistemas: 'Projetos de Sistemas',
   oss: 'Projetos OSS',
   blog: 'Blog',
+}
+
+/** Maps a project's underlying category to its public showcase section ID. */
+export function getSectionIdForCategory(category: ProjectCategory): ShowcaseSectionId {
+  if (category === 'web' || category === 'sistemas') {
+    return 'desenvolvimento'
+  }
+  return category
+}
+
+/** Resolves a section route ID, keeping legacy `/secoes/web` and `/secoes/sistemas` working. */
+export function resolveSectionTarget(id: string): { sectionId: ShowcaseSectionId; defaultCategory?: ProjectCategory } | null {
+  if (id === 'web' || id === 'sistemas') {
+    return { sectionId: 'desenvolvimento', defaultCategory: id }
+  }
+  const section = showcaseSections.find((item) => item.id === id)
+  return section ? { sectionId: section.id } : null
 }
 
 export function getProjectById(id: string): ShowcaseItem | undefined {
@@ -84,7 +108,9 @@ export function getProjectBySlugOrId(slugOrId: string): ShowcaseItem | undefined
 }
 
 export function getSectionById(id: string): ShowcaseSectionConfig | undefined {
-  return showcaseSections.find((section) => section.id === id)
+  const target = resolveSectionTarget(id)
+  if (!target) return undefined
+  return showcaseSections.find((section) => section.id === target.sectionId)
 }
 
 export function prioritizeShowcaseItems(items: ShowcaseItem[]): ShowcaseItem[] {
@@ -110,35 +136,30 @@ export function getAdjacentProjects(id: string): { prev: ShowcaseItem | null; ne
 
 export const showcaseSections: ShowcaseSectionConfig[] = [
   {
-    id: 'web',
-    title: 'Projetos Web',
-    subtitle: 'Produtos digitais, portais e landing pages',
+    id: 'desenvolvimento',
+    title: 'Desenvolvimento',
+    subtitle: 'Aplicações web, softwares e scripts',
     effect: 'wipe',
     tone: 'muted',
-    items: projectsData.web.map(mapProjectToShowcaseItem),
+    categories: ['web', 'sistemas'],
+    items: [...projectsData.web, ...projectsData.sistemas].map(mapProjectToShowcaseItem),
   },
   {
     id: 'design',
     title: 'Design',
-    subtitle: 'Design Systems, interfaces e jogos',
+    subtitle: 'Interfaces, Pixelart e Identidade visual',
     effect: 'wipe',
     tone: 'white',
+    categories: ['design'],
     items: projectsData.design.map(mapProjectToShowcaseItem),
-  },
-  {
-    id: 'sistemas',
-    title: 'Sistemas',
-    subtitle: 'Linguagem C, Unix, CLI e engenharia de software',
-    effect: 'wipe',
-    tone: 'muted',
-    items: projectsData.sistemas.map(mapProjectToShowcaseItem),
   },
   {
     id: 'oss',
     title: 'OSS',
     subtitle: 'Projetos de código aberto',
     effect: 'wipe',
-    tone: 'white',
+    tone: 'muted',
+    categories: ['oss'],
     items: projectsData.oss.map(mapProjectToShowcaseItem),
   },
   // Pausado temporariamente: manutenção da seção de Blog suspensa

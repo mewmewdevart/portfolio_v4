@@ -10,6 +10,7 @@ import { HeroSection } from './components/sections/HeroSection'
 import { ShowcaseGrid } from './components/sections/ShowcaseGrid'
 import { BackToTop } from './components/ui/BackToTop'
 import { ClickStamp } from './components/ui/ClickStamp'
+import { ResumeButton } from './components/ui/ResumeButton'
 import { useAppRoute } from './hooks/useProjectRoute'
 
 interface AppProps {
@@ -27,7 +28,11 @@ export default function App({ initialPath }: AppProps) {
         {activeRoute?.type === 'project' ? (
           <ProjectDetailPage key={activeRoute.id} projectId={activeRoute.id} />
         ) : activeRoute?.type === 'section' ? (
-          <SectionProjectsPage key={activeRoute.id} sectionId={activeRoute.id} />
+          <SectionProjectsPage
+            key={activeRoute.id}
+            sectionId={activeRoute.id}
+            initialCategory={activeRoute.defaultCategory}
+          />
         ) : (
           <>
             <TopPanel>
@@ -35,6 +40,9 @@ export default function App({ initialPath }: AppProps) {
               <AboutSection />
               <ExperienceSection />
               <EducationSection />
+              <div className="flex justify-center">
+                <ResumeButton />
+              </div>
             </TopPanel>
             <ShowcaseGrid />
           </>

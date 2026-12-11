@@ -1,4 +1,4 @@
-import { getAdjacentProjects, getProjectById, sectionBreadcrumbLabels, sectionLabels } from '../../data/content'
+import { getAdjacentProjects, getProjectById, getSectionIdForCategory, sectionBreadcrumbLabels, sectionLabels } from '../../data/content'
 import { getProjectHref, getSectionHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { ProjectKind } from '../../types'
 import { Container } from '../ui/Container'
@@ -30,7 +30,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             O identificador informado não corresponde a nenhum item publicado no portfólio.
           </p>
           <a
-            href="/#web"
+            href="/#desenvolvimento"
             onClick={handleSpaLinkClick}
             className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-soft transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:bg-ink/85 hover:shadow-[0_4px_12px_rgb(0_0_0/0.18)] active:translate-y-0"
           >
@@ -42,9 +42,10 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
     )
   }
 
+  const sectionId = getSectionIdForCategory(project.categoria)
   const categoryLabel = sectionLabels[project.categoria]
-  const breadcrumbSectionLabel = sectionBreadcrumbLabels[project.categoria]
-  const sectionHref = getSectionHref(project.categoria)
+  const breadcrumbSectionLabel = sectionBreadcrumbLabels[sectionId]
+  const sectionHref = getSectionHref(sectionId)
   const { prev, next } = getAdjacentProjects(project.id)
   const relatedVersions = project.relatedIds
     .map((id) => getProjectById(id))

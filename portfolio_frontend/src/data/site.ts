@@ -16,13 +16,13 @@ export const siteConfig = {
   email: 'mewmewdevart@gmail.com',
   url: SITE_URL,
   defaultOgImage: '/image_profile.png',
+  resumeUrl: '/curriculo.pdf',
 } as const
 
 export const navItems: NavItem[] = [
   { label: 'Sobre mim', href: '/#inicio' },
-  { label: 'Web', href: '/#web' },
+  { label: 'Desenvolvimento', href: '/#desenvolvimento' },
   { label: 'Design', href: '/#design' },
-  { label: 'Sistemas', href: '/#sistemas' },
   { label: 'OSS', href: '/#oss' },
   // { label: 'Blog', href: '/#blog' }, // Pausado temporariamente
 ]
