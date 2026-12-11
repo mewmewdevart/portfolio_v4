@@ -345,7 +345,7 @@ export function HeroSection() {
         <p className="-mt-8 font-script text-[44px] leading-none font-semibold text-ink min-[420px]:text-[54px] sm:text-[80px] md:text-[92px]">
           <span data-hero-logo className="inline-block px-4">
             {siteConfig.shortName}
-            <span data-hero-dot className="inline-block text-accent">.</span>
+            <span data-hero-dot className="inline-block text-primary">.</span>
           </span>
         </p>
 

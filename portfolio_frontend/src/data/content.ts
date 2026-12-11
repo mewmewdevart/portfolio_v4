@@ -103,7 +103,7 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
   {
     id: 'desenvolvimento',
     title: 'Desenvolvimento',
-    subtitle: 'Aplicações web, softwares e scripts',
+    subtitle: 'Projetos web e de software',
     effect: 'wipe',
     tone: 'muted',
     items: prioritizeShowcaseItems([...projectsData.web, ...projectsData.sistemas].map(mapProjectToShowcaseItem)).slice(
@@ -114,7 +114,7 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
   {
     id: 'design',
     title: 'Design',
-    subtitle: 'Interfaces, Pixelart e Identidade visual',
+    subtitle: 'Interfaces e identidade visual',
     effect: 'wipe',
     tone: 'white',
     items: prioritizeShowcaseItems(projectsData.design.map(mapProjectToShowcaseItem)).slice(0, MAX_SECTION_ITEMS),
@@ -122,7 +122,7 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
   {
     id: 'oss',
     title: 'OSS',
-    subtitle: 'Projetos de código aberto',
+    subtitle: 'Código aberto e comunidade',
     effect: 'wipe',
     tone: 'muted',
     items: prioritizeShowcaseItems(projectsData.oss.map(mapProjectToShowcaseItem)).slice(0, MAX_SECTION_ITEMS),

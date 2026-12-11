@@ -14,29 +14,43 @@
 }
 
 /*
- * Design tokens
- * Neutral, soft palette (off-white surfaces, charcoal ink) with a small
- * purple accent reserved for details. Change the accent tokens here only.
+ * Design tokens · paleta "Lavanda e pink" (Brand Guideline, Figma)
+ * Meta: AAA (7:1) em todo texto; AA (3:1) em elementos não textuais.
+ *
+ *   primary         #645cbb  marca: logo, bullets, bordas ativas, foco.
+ *                            Elemento gráfico (5.54:1 no branco). Não use em texto pequeno.
+ *   primary-text    #4b4596  texto roxo e links. 8.1:1 no branco, 7.7:1 no page (AAA).
+ *   secondary       #bface2  lilás de marca: ilustração, estados abertos, decoração.
+ *   secondary-soft  #d2c6ec  fundo de chips e seleção. Texto ink 7.84:1 (AAA).
+ *   accent          #ff6fae  pink de marca: confete e detalhes, sem texto por cima.
+ *   accent-soft     #ffb3d4  fundo de selos ("Atual"). Texto ink 7.61:1 (AAA).
+ *   ink             #333333  texto principal (12.63:1).
+ *   ink-soft        #525252  texto secundário (7.81:1).
+ *   ink-muted       #555555  legendas e datas (7.46:1 no branco, 7.08:1 no page).
+ *   page            #f9f9f9  fundo cinza claro.
  */
 @theme {
   --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-script: 'Caveat', 'Segoe Script', cursive;
 
-  --color-page: #f9f9f9;
-  --color-panel: #ffffff;
-  --color-bubble: #ebebeb;
+  /* Brand */
+  --color-primary: #645cbb;
+  --color-primary-text: #4b4596;
+  --color-secondary: #bface2;
+  --color-secondary-soft: #d2c6ec;
+  --color-accent: #ff6fae;
+  --color-accent-soft: #ffb3d4;
 
+  /* Neutral */
   --color-ink: #333333;
   --color-ink-soft: #525252;
-  --color-ink-muted: #636363;
-  --color-line: #e6e6e6;
-
-  --color-placeholder: #d9d9d9;
+  --color-ink-muted: #555555;
   --color-mascot: #777777;
-
-  --color-accent: #bc46f0;
-  --color-accent-ink: #7b16a6;
-  --color-accent-soft: #ead7ef;
+  --color-placeholder: #d9d9d9;
+  --color-line: #e6e6e6;
+  --color-bubble: #ebebeb;
+  --color-page: #f9f9f9;
+  --color-panel: #ffffff;
 
   --radius-card: 1.5rem;
   --radius-tile: 1rem;
@@ -84,11 +98,11 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-2 outline-offset-2 outline-primary;
   }
 
   ::selection {
-    @apply bg-accent-soft text-ink;
+    @apply bg-secondary-soft text-ink;
   }
 
   /* Tailwind v4 resets buttons to cursor: default; restore the pointer affordance. */
