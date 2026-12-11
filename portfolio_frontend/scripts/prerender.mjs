@@ -91,7 +91,7 @@ function buildLlmsTxt({ siteUrl, siteConfig, profile, showcaseSections, prioriti
     `- [Página inicial](${siteUrl}/): Visão geral, destaques, resumo profissional e vitrine de projetos.`,
     ...showcaseSections.map(
       (section) =>
-        `- [${section.title}](${siteUrl}/secoes/${encodeURIComponent(section.id)}): ${section.subtitle} (${section.items.length} ${section.items.length === 1 ? 'item' : 'itens'}).`,
+        `- [${section.title}](${siteUrl}/#${encodeURIComponent(section.id)}): ${section.subtitle} (${section.items.length} ${section.items.length === 1 ? 'item' : 'itens'}).`,
     ),
     '',
     '## Cases e Projetos',

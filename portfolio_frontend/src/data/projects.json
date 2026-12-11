@@ -7,10 +7,10 @@
       "tipo": "Trabalho",
       "destaque": true,
       "formato": "Portal Institucional & Aplicações Web",
-      "banner": "",
-      "bannerAlt": "Imagem ilustrativa do Portal do Desenvolvedor BaaS do Santander (em breve)",
+      "banner": "/images/projects/santander-portal-desenvolvedor.webp",
+      "bannerAlt": "Logo branco do Santander sobre o fundo vermelho da identidade da marca",
       "titulo": "Portal do Desenvolvedor BaaS - F1RST (Santander)",
-      "subtitulo": "Arquitetura, acessibilidade e SEO/AEO no Portal do Desenvolvedor de Banking as a Service do Santander, incluindo a primeira documentação oficial de SEO/AEO do Santander Global.",
+      "subtitulo": "A primeira documentação oficial de SEO/AEO do Santander Global e auditoria de acessibilidade em microfrontends no Portal do Desenvolvedor BaaS.",
       "contexto": "F1RST Digital Services · Santander",
       "papel": "Engenheira de Software Frontend Pleno",
       "ano": "2025–hoje",
@@ -18,17 +18,9 @@
         {
           "valor": "1ª",
           "rotulo": "documentação oficial de SEO/AEO do Santander Global"
-        },
-        {
-          "valor": "00",
-          "rotulo": "Lorem ipsum dolor sit amet (ex.: páginas auditadas)"
-        },
-        {
-          "valor": "00",
-          "rotulo": "Lorem ipsum dolor sit amet (ex.: ganho em Core Web Vitals)"
         }
       ],
-      "problema": "O Portal do Desenvolvedor precisava ser encontrado por pessoas e por mecanismos de busca e respostas com IA, e atender às normas de acessibilidade em todas as páginas. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "problema": "O Portal do Desenvolvedor precisava ser encontrado por pessoas e por mecanismos de busca e respostas com IA, e atender às normas de acessibilidade em todas as páginas.",
       "descricao": [
         "Trabalho na evolução do Portal do Desenvolvedor de Banking as a Service (BaaS) do Santander, com foco em arquitetura front-end, acessibilidade e SEO/AEO técnico.",
         "Por se tratar de um projeto corporativo, telas, números internos e detalhes de implementação não são exibidos aqui. Mais detalhes podem ser compartilhados em conversa."
@@ -36,21 +28,18 @@
       "decisoes": [
         {
           "titulo": "Auditoria de acessibilidade como microfrontend",
-          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "escolha": "Microfrontends com Module Federation para auditoria de acessibilidade (WCAG / ABNT NBR 17225) e validações Pixel Perfect. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          "contexto": "Cada página do portal precisava seguir a WCAG e a ABNT NBR 17225 e ficar fiel ao Design System em todas as entregas.",
+          "escolha": "Microfrontends com Module Federation para auditoria de acessibilidade (WCAG / ABNT NBR 17225) e validações Pixel Perfect."
         },
         {
           "titulo": "SEO/AEO documentado para o grupo",
-          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "escolha": "A primeira documentação técnica oficial de SEO/AEO do Santander Global. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          "contexto": "O grupo ainda não tinha uma referência técnica oficial de SEO/AEO para indexação, semântica e performance.",
+          "escolha": "A primeira documentação técnica oficial de SEO/AEO do Santander Global."
         }
       ],
       "destaques": [
         "Aplicações modulares em Angular e TypeScript alinhadas ao Design System corporativo, com Secure by Design e Core Web Vitals.",
         "Programa Gravity: migração de fluxos legados de Mainframe com Control-M, ESCWA e ALMA."
-      ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
       ],
       "skills": [
         "Angular",
@@ -69,9 +58,9 @@
       "destaque": true,
       "formato": "Site Institucional",
       "banner": "/images/projects/clarke-energia.webp",
-      "bannerAlt": "Home do site institucional da Clarke Energia com o título Compre energia até 40% mais barata para sua empresa e um celular mostrando a Área do cliente",
+      "bannerAlt": "Logo verde neon da Clarke Energia sobre o fundo verde da identidade da marca",
       "titulo": "Site Institucional - Clarke Energia",
-      "subtitulo": "Novo site institucional da Clarke Energia em React, lançado em setembro de 2024, seguindo o Design System definido no Figma.",
+      "subtitulo": "O novo site institucional da Clarke Energia em React, lançado em setembro de 2024 e construído sobre o Design System FotonUI.",
       "contexto": "Clarke Energia · Equipe remota",
       "papel": "Engenheira de Software Júnior",
       "ano": "2024",
@@ -79,40 +68,27 @@
         {
           "valor": "2024",
           "rotulo": "novo site no ar em setembro"
-        },
-        {
-          "valor": "00",
-          "rotulo": "Lorem ipsum dolor sit amet (ex.: páginas entregues)"
-        },
-        {
-          "valor": "00",
-          "rotulo": "Lorem ipsum dolor sit amet (ex.: nota Lighthouse)"
         }
       ],
-      "problema": "O site da Clarke, uma gestora de energia no mercado livre, rodava em WordPress. A empresa precisava de um site novo, alinhado ao Design System, para explicar o mercado livre de energia e levar empresas ao simulador de economia. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "problema": "O site da Clarke, uma gestora de energia no mercado livre, rodava em WordPress. A empresa precisava de um site novo, alinhado ao Design System, para explicar o mercado livre de energia e levar empresas ao simulador de economia.",
       "descricao": [
         "Desenvolvimento do novo site institucional da Clarke Energia, que substituiu a versão em WordPress em setembro de 2024. O site apresenta o mercado livre de energia, as soluções da Clarke e leva o visitante ao simulador de economia e à área do cliente.",
-        "Na mesma época, também trabalhei no Marketplace e na FotonUI, a biblioteca de componentes (Design System) da Clarke. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        "Na mesma época, também trabalhei no Marketplace e na FotonUI, a biblioteca de componentes (Design System) da Clarke."
       ],
       "decisoes": [
         {
           "titulo": "Seguir o Design System à risca",
-          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "escolha": "Implementação em React, Radix UI e Tailwind CSS a partir do Design System definido no Figma. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          "escolha": "Implementação em React, Radix UI e Tailwind CSS a partir do Design System definido no Figma."
         },
         {
           "titulo": "Qualidade em equipe remota",
-          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "escolha": "Testes end-to-end com Cypress, pair programming e revisões de código. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          "escolha": "Testes end-to-end com Cypress, pair programming e revisões de código."
         }
       ],
       "destaques": [
         "Interfaces e funcionalidades para o Marketplace, a biblioteca FotonUI (Design System) e o site institucional 2024.",
         "Implementações com React, Radix UI e Tailwind CSS seguindo o Design System definido no Figma.",
         "Testes end-to-end com Cypress, pair programming e revisões de código."
-      ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
       ],
       "skills": [
         "React",
@@ -121,7 +97,17 @@
         "Cypress"
       ],
       "linkCodigo": "",
-      "linkProjeto": ""
+      "linkProjeto": "",
+      "galeria": [
+        {
+          "src": "/images/projects/clarke-energia.webp",
+          "alt": "Logo verde neon da Clarke Energia sobre o fundo verde da identidade da marca"
+        },
+        {
+          "src": "/images/projects/clarke-energia-site.webp",
+          "alt": "Home do site institucional da Clarke Energia em 2024, com o título Compre energia até 40% mais barata para sua empresa e um celular mostrando a Área do cliente"
+        }
+      ]
     },
     {
       "id": "web-retro-portfolio",
@@ -179,8 +165,7 @@
           "titulo": "Máquinas de estado para o sistema operacional",
           "contexto": "Janelas abrem, minimizam, ganham foco e se sobrepõem, e ainda há a sequência de boot. Muitos estados combinados viram bugs difíceis de rastrear.",
           "alternativas": [
-            "Estado local com useState/useReducer em cada janela",
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+            "Estado local com useState/useReducer em cada janela"
           ],
           "escolha": "XState com Context: o boot e cada janela viram estados explícitos, com transições previsíveis e testáveis com Vitest."
         },
@@ -199,9 +184,15 @@
           "escolha": "Arquitetura por features e projetos escritos em Markdown com frontmatter: um case novo é só um arquivo novo, renderizado automaticamente na tela de Memory Card."
         }
       ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      "galeria": [
+        {
+          "src": "/images/projects/gamefield.webp",
+          "alt": "Portfólio WebXP gamificado retrô com sala RPG em pixel art e acessibilidade WCAG"
+        },
+        {
+          "src": "/images/projects/retro-os-hover.webp",
+          "alt": "Tela inicial do Portfolio WebXP com o título em pixel art e o convite para pressionar qualquer tecla"
+        }
       ]
     },
     {
@@ -227,8 +218,7 @@
       ],
       "ano": "2026",
       "descricao": [
-        "Desenvolvido para a Global Solution 2026 da FIAP (desafio Citizen Tech), o Mutirão conecta familiares e cuidadores para organizar a rotina, dividir responsabilidades e passar adiante o que aconteceu em cada turno. O projeto se alinha aos ODS 5 (meta 5.4), 3 e 10 da ONU.",
-        "Minha parte no projeto: Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        "Desenvolvido para a Global Solution 2026 da FIAP (desafio Citizen Tech), o Mutirão conecta familiares e cuidadores para organizar a rotina, dividir responsabilidades e passar adiante o que aconteceu em cada turno. O projeto se alinha aos ODS 5 (meta 5.4), 3 e 10 da ONU."
       ],
       "destaques": [
         "14 páginas em HTML5 semântico, CSS3 e JavaScript nativo, com agenda exportável em .ics e porta-remédios com controle de estoque.",
@@ -277,8 +267,7 @@
           "titulo": "Dados sensíveis num protótipo",
           "contexto": "A ficha guarda CPF, RG e carteirinha da pessoa acompanhada.",
           "alternativas": [
-            "Salvar tudo em localStorage",
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+            "Salvar tudo em localStorage"
           ],
           "escolha": "Mascaramento opcional dos documentos e rotina salva só em sessionStorage, que some ao fechar a aba. Apenas tema e ajustes de leitura ficam em localStorage."
         },
@@ -286,9 +275,6 @@
           "titulo": "Um assistente que não quebra",
           "escolha": "PontoBOT como Web Component (Shadow DOM) ligado a um backend Express + Gemini, com origem obrigatória e rate limit. Se a API falhar, uma base de perguntas frequentes local responde sozinha."
         }
-      ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
       ]
     },
     {
@@ -348,8 +334,15 @@
           "escolha": "Scripts em Node.js que conferem se todas as seções têm versão em Atlante, se o menu e o rodapé estão traduzidos e se o ChasquiBOT acerta as frases de exemplo."
         }
       ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      "galeria": [
+        {
+          "src": "/images/projects/khipu.webp",
+          "alt": "Miniatura do Portal Institucional Khipu - Guaraci, VR Code Arena"
+        },
+        {
+          "src": "/images/projects/khipu-guaraci-hover.webp",
+          "alt": "Abertura do portal Khipu com o sol andino, a cidade ao fundo e o botão Pular introdução"
+        }
       ]
     },
     {
@@ -417,8 +410,15 @@
           "escolha": "Dados estruturados JSON-LD (Organization, WebSite, SoftwareApplication, VideoObject, FAQPage) e otimização da imagem hero, que reduziu 94% do peso do LCP."
         }
       ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      "galeria": [
+        {
+          "src": "/images/projects/aurora.webp",
+          "alt": "Miniatura da Landing Page do projeto Aurora - People Analytics, FIAP"
+        },
+        {
+          "src": "/images/projects/aurora-people-analytics-hover.webp",
+          "alt": "Home da Aurora com o título Transforme dados de pessoas em resultados para a sua empresa"
+        }
       ]
     },
     {
@@ -439,45 +439,32 @@
         {
           "valor": "3",
           "rotulo": "jogos apresentados: Hit It Back, One Beat Min e Algo"
-        },
-        {
-          "valor": "00",
-          "rotulo": "Lorem ipsum dolor sit amet (ex.: idiomas)"
-        },
-        {
-          "valor": "00",
-          "rotulo": "Lorem ipsum dolor sit amet (ex.: nota Lighthouse)"
         }
       ],
-      "problema": "A Sue The Real é um estúdio independente que cria afrogames a partir da cultura negra e periférica brasileira. O site precisava apresentar o estúdio e cada jogo com uma identidade visual forte, ser encontrado nas buscas e continuar acessível para qualquer pessoa. Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "problema": "A Sue The Real é um estúdio independente que cria afrogames a partir da cultura negra e periférica brasileira. O site precisava apresentar o estúdio e cada jogo com uma identidade visual forte, ser encontrado nas buscas e continuar acessível para qualquer pessoa.",
       "descricao": [
         "Desenvolvimento do site da Sue The Real, estúdio paulistano de jogos independentes, e das páginas dos seus jogos: Hit It Back, jogo 2D isométrico de taco de rua lançado na Steam, e One Beat Min, jogo 2D de ritmo e luta sobre batalhas de beatbox.",
-        "Cada página traduz a direção de arte do jogo (a cultura das ruas em Hit It Back, o hip-hop e o beatbox em One Beat Min) sem abrir mão de acessibilidade, internacionalização e SEO técnico. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        "Cada página traduz a direção de arte do jogo (a cultura das ruas em Hit It Back, o hip-hop e o beatbox em One Beat Min) sem abrir mão de acessibilidade, internacionalização e SEO técnico."
       ],
       "decisoes": [
         {
           "titulo": "Identidade forte sem perder acessibilidade",
           "contexto": "A direção de arte dos jogos é vibrante e cheia de contraste, cor e movimento.",
-          "escolha": "Controles de acessibilidade sempre visíveis no topo (tamanho do texto e alto contraste) e links para pular direto ao conteúdo ou ao rodapé. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          "escolha": "Controles de acessibilidade sempre visíveis no topo (tamanho do texto e alto contraste) e links para pular direto ao conteúdo ou ao rodapé."
         },
         {
           "titulo": "Um site para vários idiomas",
-          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "escolha": "Internacionalização (i18n) com seletor de idioma no cabeçalho. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          "escolha": "Internacionalização (i18n) com seletor de idioma no cabeçalho."
         },
         {
           "titulo": "SEO técnico para os lançamentos",
-          "contexto": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "escolha": "Estrutura semântica preparada para indexação, para ajudar a descoberta orgânica dos jogos. Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          "escolha": "Estrutura semântica preparada para indexação, para ajudar a descoberta orgânica dos jogos."
         }
       ],
       "destaques": [
         "Desenvolvimento em React com componentes reutilizáveis e carregamento otimizado.",
         "Controles de acessibilidade visíveis na barra superior, skip links e navegação responsiva.",
         "Suporte multilíngue (i18n) e estrutura semântica para SEO técnico."
-      ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
       ],
       "skills": [
         "React",
@@ -486,7 +473,17 @@
         "SEO"
       ],
       "linkCodigo": "",
-      "linkProjeto": "https://suethereal.com.br/"
+      "linkProjeto": "https://suethereal.com.br/",
+      "galeria": [
+        {
+          "src": "/images/projects/sue-the-real.webp",
+          "alt": "Logo branco da Sue The Real sobre o fundo rosa da identidade do estúdio"
+        },
+        {
+          "src": "/images/projects/sue-the-real-site.webp",
+          "alt": "Home do site da Sue The Real com o logo sobre a arte do jogo Hit It Back e a frase Jogos são universos, nós somos as estrelas!"
+        }
+      ]
     },
     {
       "id": "web-tirar-visto",
@@ -532,15 +529,22 @@
         {
           "titulo": "Organizar o código mesmo com pouco tempo",
           "contexto": "Com dois dias de prazo, seria mais rápido escrever a página em poucos componentes grandes.",
-          "escolha": "Atomic Design (atoms, molecules, organisms e pages). Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+          "escolha": "Atomic Design (atoms, molecules, organisms e pages)."
         },
         {
           "titulo": "Ir além do que foi pedido",
           "escolha": "Skip links, semântica HTML5, ARIA, navegação por teclado e dados estruturados, mesmo sem constarem nos critérios do desafio."
         }
       ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      "galeria": [
+        {
+          "src": "/images/projects/desafio-tiravisto.webp",
+          "alt": "Miniatura da Landing Page Tirar Visto com hero em destaque, contadores de clientes e botão Tirar meu visto agora!"
+        },
+        {
+          "src": "/images/projects/tirar-visto-hover.webp",
+          "alt": "Home da Tirar Visto com o título Tire seu Visto conosco e não tenha nenhuma surpresa negativa e números de vistos tirados"
+        }
       ]
     },
     {
@@ -569,7 +573,17 @@
         "JavaScript"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CSSDrawings4Fun",
-      "linkProjeto": "https://mewmewdevart.github.io/CSSDrawings4Fun/"
+      "linkProjeto": "https://mewmewdevart.github.io/CSSDrawings4Fun/",
+      "galeria": [
+        {
+          "src": "/images/projects/css-drawing.webp",
+          "alt": "Ilustração geométrica minimalista em CSS puro de um tucano estilizado sobre fundo amarelo claro"
+        },
+        {
+          "src": "/images/projects/css-drawings-4-fun-hover.webp",
+          "alt": "Galeria do CSS Drawings 4 Fun com desenhos em CSS de batalhas e do 42CSSTober"
+        }
+      ]
     },
     {
       "id": "web-double-vision-game",
@@ -598,7 +612,17 @@
         "Bootstrap 5"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/DoubleVisionGame",
-      "linkProjeto": "https://mewmewdevart.github.io/DoubleVisionGame/"
+      "linkProjeto": "https://mewmewdevart.github.io/DoubleVisionGame/",
+      "galeria": [
+        {
+          "src": "/images/projects/game-double-vision-game.webp",
+          "alt": "Tela inicial do minigame DoubleVision com dois olhos ilustrados sobre fundo azul e instrução Tap any part of the screen to begin"
+        },
+        {
+          "src": "/images/projects/double-vision-game-hover.webp",
+          "alt": "Tela do DoubleVision com dois grandes olhos ilustrados sobre fundo azul"
+        }
+      ]
     }
   ],
   "design": [
@@ -662,8 +686,7 @@
           "titulo": "Duas identidades e uma camada de contraste",
           "contexto": "Neutro (Inter, azul #4B5DA9) para quem quer uma interface discreta; Acolhedor (Onest, Gloock e Gochi Hand, verde #146A3A, neobrutalismo suave) para uma experiência mais calorosa.",
           "alternativas": [
-            "Um único tema com variações de cor",
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+            "Um único tema com variações de cor"
           ],
           "escolha": "Alto Contraste como camada que se sobrepõe aos dois temas: fundo preto, texto branco e foco em amarelo #FFE600."
         },
@@ -672,8 +695,15 @@
           "escolha": "Mínimo de 44px em botões, cartões, avisos e controles do porta-remédios, com foco sempre visível."
         }
       ],
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      "galeria": [
+        {
+          "src": "/images/projects/mutirao-design-system.webp",
+          "alt": "Capa do Design System do Mutirão com mascote da comunidade, seleção em estilo Figma e pilares de Design System, Responsividade, Acessibilidade e Chatbot"
+        },
+        {
+          "src": "/images/projects/mutirao-design-system-hover.webp",
+          "alt": "Painel Ajustes de leitura do Mutirão com tamanho do texto, alto contraste, destaque de links e redução de animações"
+        }
       ]
     }
   ],
@@ -757,8 +787,15 @@
         }
       ],
       "problema": "Fazer só páginas web não basta para dominar CSS. Inspirado no Inktober, o desafio propõe praticar HTML e CSS de um jeito leve e criativo: uma mini-ilustração por dia, aberta a qualquer pessoa, estudante da 42 ou não.",
-      "reflexao": [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      "galeria": [
+        {
+          "src": "/images/projects/42csstober-github.webp",
+          "alt": "Banner de compartilhamento do GitHub do repositório mewmewdevart/42CSSTober com 34 estrelas, 7 forks e 8 contribuidores"
+        },
+        {
+          "src": "/images/projects/42csstober-hover.webp",
+          "alt": "Página do desafio 42CSSTober com a descrição e a vitrine de participantes"
+        }
       ]
     },
     {
@@ -788,7 +825,17 @@
       ],
       "linkCodigo": "https://github.com/42sp/dojos/tree/main/CSSDesafios/00_Gatinho",
       "linkProjeto": "",
-      "papel": "Autora do Dojo"
+      "papel": "Autora do Dojo",
+      "galeria": [
+        {
+          "src": "/images/projects/42sp-dojos-gatinho.webp",
+          "alt": "Banner de compartilhamento do GitHub de 42sp/dojos para o desafio CSSDesafios/00_Gatinho com 39 estrelas, 12 forks e 14 contribuidores"
+        },
+        {
+          "src": "/images/projects/dojo-css-gatinho-hover.webp",
+          "alt": "Gatinho laranja montado com formas geométricas em CSS, resultado esperado do desafio"
+        }
+      ]
     }
   ],
   "blog": [

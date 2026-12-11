@@ -29,14 +29,15 @@ export const navItems: NavItem[] = [
 
 export const mascotMessages = [
   'Olá! Sou a Larissa, Dev Frontend na F1RST (Santander).',
-  'Construo interfaces acessíveis (WCAG) e de alta performance.',
-  'React, Angular, TypeScript, Design Systems e IA aplicada!',
-  'De Design de Jogos e Pixel Art à arquitetura web escalável.',
+  'Construo interfaces que funcionam para todo mundo.',
+  'Escrevi o 1º guia oficial de SEO/AEO do Santander Global!',
+  'Vim do Design de Jogos, então penso em interfaces como experiências.',
 ] as const
 
 export const profile = {
   bio: [
-    'Frontend Software Developer na F1RST (Santander), construindo interfaces web acessíveis (WCAG), rápidas e escaláveis para o Portal do Desenvolvedor (BaaS) com foco em Design Systems e SEO/AEO técnico.',
+    'Construo aplicações web acessíveis, rápidas e escaláveis para produtos bancários e corporativos, do componente do Design System aos Core Web Vitals.',
+    'Hoje evoluo o Portal do Desenvolvedor BaaS do Santander na F1RST. Amo criar e transformar ideias em experiências interativas e acessíveis.',
   ],
 }
 
@@ -71,7 +72,8 @@ export const experiences: ExperienceItem[] = [
     role: 'Engenheira de Software Frontend Pleno',
     organization: 'F1RST Digital Services (Santander)',
     location: 'São Paulo',
-    summary: 'Evolução do Portal do Desenvolvedor BaaS com foco em arquitetura, acessibilidade e SEO/AEO.',
+    workMode: 'Híbrido',
+    summary: 'Evoluo o Portal do Desenvolvedor BaaS com microfrontends em Angular. Escrevi a primeira documentação de SEO/AEO do Santander Global e criei ferramentas de auditoria de acessibilidade.',
     details: [
       'Criação da primeira documentação técnica oficial de SEO/AEO do Santander Global.',
       'Microfrontends com Module Federation para auditoria de acessibilidade (WCAG / ABNT NBR 17225) e validações Pixel Perfect.',
@@ -87,7 +89,8 @@ export const experiences: ExperienceItem[] = [
     role: 'Web Designer',
     organization: 'MewMew',
     location: 'São Paulo',
-    summary: 'Portfólios, landing pages e plataformas web acessíveis para clientes, da concepção à entrega.',
+    workMode: 'Remoto',
+    summary: 'Desenhei no Figma e construí landing pages, portfólios e plataformas web para clientes, da concepção à entrega, com SEO e WCAG desde o início.',
     details: [
       'Interfaces interativas, acessíveis (W3C / WCAG) e otimizadas para performance e SEO.',
       'Wireframes e protótipos no Figma alinhando UX/UI aos objetivos de cada projeto.',
@@ -102,7 +105,8 @@ export const experiences: ExperienceItem[] = [
     role: 'Engenheira de Software Júnior',
     organization: 'Clarke Energia',
     location: 'São Paulo',
-    summary: 'Marketplace, Design System FotonUI e novo site institucional em equipe remota.',
+    workMode: 'Remoto',
+    summary: 'Entreguei o novo site institucional, componentes da FotonUI e telas do Marketplace, com testes e2e em Cypress e revisão de código em equipe remota.',
     details: [
       'Interfaces e funcionalidades para o Marketplace, a biblioteca FotonUI (Design System) e o site institucional 2024.',
       'Implementações com React, Radix UI e Tailwind CSS seguindo o Design System definido no Figma.',

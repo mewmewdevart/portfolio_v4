@@ -10,6 +10,8 @@ export interface ExperienceItem {
   role: string
   organization: string
   location?: string
+  /** Formato de trabalho, exibido como selo ao lado da empresa. */
+  workMode?: 'Híbrido' | 'Remoto' | 'Presencial'
   /** Frase curta sempre visível, mesmo com o item fechado. */
   summary: string
   details: string[]
@@ -154,7 +156,6 @@ export interface ShowcaseSectionConfig {
   subtitle: string
   effect: TitleEffect
   tone: SectionTone
-  categories: ProjectCategory[]
   items: ShowcaseItem[]
 }
 
