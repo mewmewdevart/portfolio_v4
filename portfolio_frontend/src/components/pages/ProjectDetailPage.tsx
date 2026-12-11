@@ -9,6 +9,7 @@ import { PlaceholderImage } from '../ui/PlaceholderImage'
 const DETAIL_BADGE_CLASSES: Record<ProjectKind, string> = {
   Trabalho: 'bg-ink text-white',
   Desafio: 'bg-bubble text-ink',
+  Comunidade: 'bg-accent-soft text-accent-ink',
   Estudo: 'border border-line bg-panel text-ink-soft',
 }
 
@@ -126,6 +127,17 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 </li>
               ))}
             </ul>
+
+            {project.results.length > 0 && (
+              <dl aria-label="Resultados do projeto" className="grid grid-cols-2 gap-2.5 pt-3 sm:grid-cols-4">
+                {project.results.map((result) => (
+                  <div key={result.rotulo} className="flex flex-col-reverse rounded-tile bg-panel px-4 py-3.5 shadow-[0_1px_4px_rgb(0_0_0/0.06)]">
+                    <dt className="mt-1 text-xs leading-snug font-medium text-ink-soft">{result.rotulo}</dt>
+                    <dd className="text-2xl leading-none font-bold tracking-tight text-ink sm:text-[28px]">{result.valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </header>
 
           {/* Corpo editorial em 2 colunas (texto à esquerda + metadados e CTAs à direita) */}
@@ -141,6 +153,53 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                   </div>
+                </section>
+              )}
+
+              {project.problem && (
+                <section aria-labelledby="project-problem-heading" className="border-t border-line pt-8">
+                  <h2 id="project-problem-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    O desafio
+                  </h2>
+                  <p className="mt-3.5 text-base leading-relaxed font-medium text-ink sm:text-lg">{project.problem}</p>
+                </section>
+              )}
+
+              {project.decisions.length > 0 && (
+                <section aria-labelledby="project-decisions-heading" className="border-t border-line pt-8">
+                  <h2 id="project-decisions-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    Decisões
+                  </h2>
+                  <ol className="mt-3.5 space-y-4">
+                    {project.decisions.map((decision, index) => (
+                      <li key={decision.titulo} className="rounded-tile bg-panel p-5 shadow-[0_1px_4px_rgb(0_0_0/0.06)]">
+                        <h3 className="flex items-baseline gap-2.5 text-[15px] leading-snug font-bold text-ink sm:text-base">
+                          <span aria-hidden="true" className="text-xs font-bold text-accent-ink tabular-nums">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          {decision.titulo}
+                        </h3>
+                        {decision.contexto && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{decision.contexto}</p>}
+                        {decision.alternativas && decision.alternativas.length > 0 && (
+                          <div className="mt-3">
+                            <p className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Considerado</p>
+                            <ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-ink-soft">
+                              {decision.alternativas.map((option) => (
+                                <li key={option} className="flex items-start gap-2.5">
+                                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-line" />
+                                  <span>{option}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        <div className="mt-3 rounded-[10px] bg-page px-4 py-3">
+                          <p className="text-xs font-bold tracking-[0.04em] text-accent-ink uppercase">Escolha</p>
+                          <p className="mt-1 text-sm leading-relaxed text-ink">{decision.escolha}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
                 </section>
               )}
 
@@ -160,6 +219,19 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                       </li>
                     ))}
                   </ul>
+                </section>
+              )}
+
+              {project.reflection.length > 0 && (
+                <section aria-labelledby="project-reflection-heading" className="border-t border-line pt-8">
+                  <h2 id="project-reflection-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    O que aprendi
+                  </h2>
+                  <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
+                    {project.reflection.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
                 </section>
               )}
             </div>
