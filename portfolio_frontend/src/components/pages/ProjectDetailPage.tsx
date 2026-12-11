@@ -2,15 +2,15 @@ import { getAdjacentProjects, getProjectById, getSectionIdForCategory, sectionBr
 import { getProjectHref, getSectionHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { ProjectKind } from '../../types'
 import { Container } from '../ui/Container'
+import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
+import { getProjectImageSrcSet } from '../../lib/images'
+import { PlaceholderImage } from '../ui/PlaceholderImage'
 
 const DETAIL_BADGE_CLASSES: Record<ProjectKind, string> = {
   Trabalho: 'bg-ink text-white',
   Desafio: 'bg-bubble text-ink',
   Estudo: 'border border-line bg-panel text-ink-soft',
 }
-import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
-import { getProjectImageSrcSet } from '../../lib/images'
-import { PlaceholderImage } from '../ui/PlaceholderImage'
 
 interface ProjectDetailPageProps {
   projectId: string
