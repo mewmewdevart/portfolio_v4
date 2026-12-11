@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type FocusEvent, type ReactNode } from 'react'
 import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { ProjectKind } from '../../types'
 import { ExternalIcon, ExternalLink } from './ExternalLink'
@@ -20,6 +20,37 @@ interface ShowcaseCardProps {
   skills?: string[]
   /** Fallback text line under the title when skills are omitted */
   meta?: ReactNode
+  /** Second image revealed with a crossfade while the card is hovered or focused (a "spoiler" of the project). */
+  previewImage?: string
+}
+
+/**
+ * Reveals the preview image while the card is hovered (mouse) or focused (keyboard).
+ * Ignored on touch-only devices; the image only loads on the first hover. Reduced motion is handled by the global CSS rule.
+ */
+function useHoverPreview(enabled: boolean) {
+  const [showing, setShowing] = useState(false)
+  const [armed, setArmed] = useState(false)
+
+  const show = () => {
+    if (!enabled) return
+    setArmed(true)
+    setShowing(true)
+  }
+  const hide = () => setShowing(false)
+
+  const handlers = {
+    onMouseEnter: () => {
+      if (window.matchMedia('(hover: hover)').matches) show()
+    },
+    onMouseLeave: hide,
+    onFocus: show,
+    onBlur: (event: FocusEvent<HTMLElement>) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) hide()
+    },
+  }
+
+  return { showing, armed, handlers }
 }
 
 const MAX_BADGE_BUDGET = 42
@@ -56,14 +87,41 @@ const BADGE_VARIANT_CLASSES: Record<ProjectKind, string> = {
  * Showcase card with a clean 1.9:1 banner on top and an editorial caption strip below (max 3 lines).
  * Clicking the card opens the internal project page; the external icon opens the live/hosted URL in a new tab.
  */
-export function ShowcaseCard({ id, title, format, externalUrl, imageLabel = title, image, badge, awardBadge, skills, meta }: ShowcaseCardProps) {
+export function ShowcaseCard({
+  id,
+  title,
+  format,
+  externalUrl,
+  imageLabel = title,
+  image,
+  badge,
+  awardBadge,
+  skills,
+  meta,
+  previewImage,
+}: ShowcaseCardProps) {
   const visibleSkills = selectCardSkills(skills, badge, awardBadge)
   const hasSkills = visibleSkills.length > 0
+  const preview = image && previewImage && previewImage !== image ? previewImage : undefined
+  const { showing, armed, handlers } = useHoverPreview(Boolean(preview))
 
   return (
-    <article className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-tile border border-line/70 bg-panel shadow-[0_1px_4px_rgb(0_0_0/0.06)] transition-shadow duration-200 hover:shadow-[0_4px_14px_rgb(0_0_0/0.09)]">
+    <article
+      {...handlers}
+      className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-tile border border-line/70 bg-panel shadow-card transition-shadow duration-200 hover:shadow-card-hover">
       <div className="relative aspect-[1200/630] w-full shrink-0 overflow-hidden bg-placeholder">
         <PlaceholderImage src={image} label={imageLabel} loading="lazy" className="size-full object-top" />
+        {armed && preview && (
+          <img
+            src={preview}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ease-out ${
+              showing ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/[0.06] transition-opacity duration-200 group-hover:opacity-0" />
       </div>
 
