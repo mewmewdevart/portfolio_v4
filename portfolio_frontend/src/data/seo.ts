@@ -64,12 +64,12 @@ function buildProjectSchema(project: ShowcaseItem): Record<string, unknown> {
 }
 
 export const HOME_SEO: PageSeoMetadata = {
-  title: `${siteConfig.name} · ${siteConfig.role} & Web Designer`,
+  title: `${siteConfig.role} & Web Designer · ${siteConfig.name}`,
   description: `Portfólio de ${siteConfig.name} (${siteConfig.brandName}), ${siteConfig.role} e Web Designer. Aplicações web acessíveis (WCAG), escaláveis e de alta performance.`,
   canonicalUrl: `${SITE_URL}/`,
   robots: 'index, follow',
   ogType: 'website',
-  ogTitle: `${siteConfig.name} · ${siteConfig.role}`,
+  ogTitle: `${siteConfig.role} & Web Designer · ${siteConfig.name}`,
   ogDescription:
     'Aplicações web acessíveis, escaláveis e de alta performance. React, Angular, TypeScript, Design Systems, WCAG e IA aplicada.',
   ogUrl: `${SITE_URL}/`,
