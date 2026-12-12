@@ -2,6 +2,7 @@ import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { SkipLink } from './components/layout/SkipLink'
 import { TopPanel } from './components/layout/TopPanel'
+import { LinksPage } from './components/pages/LinksPage'
 import { ProjectDetailPage } from './components/pages/ProjectDetailPage'
 import { AboutSection } from './components/sections/AboutSection'
 import { EducationSection, ExperienceSection } from './components/sections/ExperienceSection'
@@ -18,6 +19,17 @@ interface AppProps {
 
 export default function App({ initialPath }: AppProps) {
   const activeRoute = useAppRoute(initialPath)
+
+  if (activeRoute?.type === 'links') {
+    return (
+      <div className="relative overflow-x-clip">
+        <main id="conteudo" tabIndex={-1} className="outline-none">
+          <LinksPage />
+        </main>
+        <ClickStamp />
+      </div>
+    )
+  }
 
   return (
     <div className="relative overflow-x-clip">

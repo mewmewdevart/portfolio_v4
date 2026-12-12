@@ -22,7 +22,7 @@ interface ParticleSpec {
   hollow?: boolean
 }
 
-const INTERACTIVE_SELECTOR = 'a, button, input, textarea, select, label, [role="button"], [role="link"]'
+const INTERACTIVE_SELECTOR = 'a, button, input, textarea, select, label, [role="button"], [role="link"], [data-no-stamp]'
 const MAX_ACTIVE_STAMPS = 15
 const STAMP_VARIANTS: readonly StampVariant[] = ['stars', 'dots']
 

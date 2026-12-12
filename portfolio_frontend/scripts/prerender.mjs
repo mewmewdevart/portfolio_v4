@@ -171,7 +171,10 @@ async function main() {
     fs.writeFileSync(outFile, html, 'utf-8')
   }
 
-  const sitemapXml = buildSitemapXml(routes, SITE_URL)
+  const sitemapXml = buildSitemapXml(
+    routes.filter((route) => route.sitemap !== false),
+    SITE_URL,
+  )
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8')
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8')
 
