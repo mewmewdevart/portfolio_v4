@@ -59,7 +59,7 @@ export function ResumeSection({
                         </span>
                       )}
                       {item.current && (
-                        <span className="rounded-[6px] bg-accent-soft px-2 py-px text-[11px] font-bold tracking-wide text-ink uppercase">
+                        <span className="rounded-[6px] bg-secondary-soft px-2 py-px text-[11px] font-bold tracking-wide text-ink uppercase">
                           {currentLabel}
                         </span>
                       )}
