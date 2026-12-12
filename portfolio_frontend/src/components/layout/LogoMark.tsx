@@ -79,6 +79,7 @@ export function LogoMark({ className = '' }: { className?: string }) {
       viewBox="0 -20 288 278"
       fill="none"
       aria-hidden="true"
+      data-no-stamp
       onClick={handleClick}
       className={className}
     >

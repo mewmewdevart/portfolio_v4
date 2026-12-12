@@ -187,8 +187,27 @@ export function getNotFoundSeo(pathname: string): PageSeoMetadata {
   }
 }
 
-export function resolveSeoForRoute(route: { type: 'project'; id: string } | null, pathname = '/'): PageSeoMetadata {
+const LINKS_SEO: PageSeoMetadata = {
+  title: `Links · ${siteConfig.brandName}`,
+  description: `Portfólio, LinkedIn, GitHub, arte e contato de ${siteConfig.name} em um só lugar.`,
+  canonicalUrl: `${SITE_URL}/links`,
+  // A shortcut page for social bios: reachable, but kept out of search results.
+  robots: 'noindex, follow',
+  ogType: 'website',
+  ogTitle: `Links · ${siteConfig.brandName}`,
+  ogDescription: `Portfólio, LinkedIn, GitHub, arte e contato de ${siteConfig.name}.`,
+  ogUrl: `${SITE_URL}/links`,
+  ogImage: `${SITE_URL}${siteConfig.defaultOgImage}`,
+  ogImageAlt: HOME_SEO.ogImageAlt,
+  jsonLd: [],
+}
+
+export function resolveSeoForRoute(
+  route: { type: 'project'; id: string } | { type: 'links' } | null,
+  pathname = '/',
+): PageSeoMetadata {
   if (!route) return HOME_SEO
+  if (route.type === 'links') return LINKS_SEO
   const project = getProjectBySlugOrId(route.id)
   return project ? getProjectSeo(project) : getNotFoundSeo(pathname)
 }

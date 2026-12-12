@@ -11,11 +11,14 @@ export interface PrerenderRouteSpec {
   path: string
   priority: string
   changefreq: string
+  /** Set to false to prerender the route without listing it in sitemap.xml. */
+  sitemap?: boolean
 }
 
 export function getPrerenderRoutes(): PrerenderRouteSpec[] {
   return [
     { path: '/', priority: '1.0', changefreq: 'monthly' },
+    { path: '/links', priority: '0.5', changefreq: 'monthly', sitemap: false },
     ...allProjects.map((project) => ({
       path: `/projetos/${encodeURIComponent(project.slug)}`,
       priority: '0.9',

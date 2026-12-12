@@ -1,6 +1,6 @@
 import type { ExperienceItem, NavItem, SkillGroup, SocialLink } from '../types'
 
-const DEFAULT_SITE_URL = 'https://portfolio-mewmew-v4.vercel.app'
+const DEFAULT_SITE_URL = 'https://mewmewdevart.com'
 const envSiteUrl = typeof import.meta !== 'undefined' ? import.meta.env?.VITE_SITE_URL : undefined
 
 /** Canonical public origin (without trailing slash). */

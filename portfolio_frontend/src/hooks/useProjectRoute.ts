@@ -8,7 +8,13 @@ const LEGACY_PATH_PROJECT_PREFIX = '/projeto/'
 
 const NAVIGATE_EVENT = 'app:navigate'
 
-export type AppRoute = { type: 'project'; id: string; slug: string; canonicalPath: string } | null
+/** Link-in-bio page, rendered without the site header and footer. */
+export const LINKS_PATH = '/links'
+
+export type AppRoute =
+  | { type: 'project'; id: string; slug: string; canonicalPath: string }
+  | { type: 'links'; canonicalPath: string }
+  | null
 
 /** Returns the canonical pathname used to open a project detail page. */
 export function getProjectHref(slugOrId: string): string {
@@ -39,6 +45,10 @@ export function parseAppRoute(pathname?: string, hash?: string): AppRoute {
   const currentPath = pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
   const currentHash = hash ?? (typeof window !== 'undefined' ? window.location.hash : '')
 
+  if (currentPath.replace(/\/+$/, '') === LINKS_PATH) {
+    return { type: 'links', canonicalPath: LINKS_PATH }
+  }
+
   const projectSlugOrId =
     extractSegment(currentPath, CANONICAL_PROJECT_PREFIX) ??
     extractSegment(currentPath, LEGACY_PATH_PROJECT_PREFIX) ??
@@ -54,10 +64,12 @@ export function parseAppRoute(pathname?: string, hash?: string): AppRoute {
 function getRouteSnapshotKey(pathname?: string, hash?: string): string {
   const route = parseAppRoute(pathname, hash)
   if (!route) return ''
+  if (route.type === 'links') return 'links'
   return `project|${route.id}|${route.slug}`
 }
 
 function parseSnapshotKey(key: string): AppRoute {
+  if (key === 'links') return { type: 'links', canonicalPath: LINKS_PATH }
   if (!key || !key.startsWith('project|')) return null
   const [, id, slug] = key.split('|')
   return {
@@ -162,7 +174,8 @@ export function useAppRoute(initialPath?: string): AppRoute {
   const routeKey = useSyncExternalStore(
     subscribe,
     () => getRouteSnapshotKey(),
-    () => getRouteSnapshotKey(initialPath ?? '/', ''),
+    // On the client, hydrate with the real URL so prerendered routes (/links, /projetos/...) match the server HTML.
+    () => (initialPath !== undefined ? getRouteSnapshotKey(initialPath, '') : getRouteSnapshotKey()),
   )
   const activeRoute = parseSnapshotKey(routeKey)
 
