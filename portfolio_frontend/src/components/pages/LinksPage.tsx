@@ -5,10 +5,12 @@ import { handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { SocialNetwork } from '../../types'
 import { LogoMark } from '../layout/LogoMark'
 import { ContactCallout } from '../ui/ContactCallout'
+import { Container } from '../ui/Container'
 import { Copyright } from '../ui/Copyright'
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
 import { FaIcon, ShareLinksModal } from '../ui/ShareLinksModal'
 import { SocialIcon } from '../ui/SocialIcon'
+import { TileField } from '../ui/TileField'
 
 /** Simplified line glyphs for destinations that are not in SocialIcon (not official brand marks). */
 const extraGlyphs: Record<Exclude<BioLinkIcon, SocialNetwork | 'portfolio'>, string> = {
@@ -107,68 +109,90 @@ export function LinksPage() {
   const closeShare = useCallback(() => setIsShareOpen(false), [])
 
   return (
-    <div className="flex min-h-dvh bg-page px-4 py-6 sm:py-8">
-      <div className="relative m-auto flex w-full max-w-md flex-col gap-3">
-        <header className="flex flex-col items-center gap-2 pt-5 text-ink">
-          <LogoMark className="w-24 shrink-0 overflow-visible text-ink" />
-          <div className="min-w-0 text-center">
-            <h1 className="text-2xl leading-tight font-bold">{linksProfile.name}</h1>
-            <p className="text-sm font-medium text-ink-soft">{linksProfile.handle}</p>
-            <p className="mt-1 text-sm text-ink-soft text-center">{linksProfile.tagline}</p>
-          </div>
-        </header>
+    <div className="relative flex min-h-dvh overflow-hidden bg-panel py-0">
+      <Container className="relative mx-auto my-0 lg:grid lg:grid-cols-[1fr_minmax(0,28rem)_1fr] lg:items-start lg:gap-6 xl:gap-8">
+        <TileField
+          side="left"
+          rows={11}
+          minWidth={1024}
+          variantOffset={0}
+          animated={false}
+          monochrome
+          className="mt-0 hidden pt-0 lg:col-start-1 lg:row-start-1 lg:block"
+        />
 
-        {/* After the header in reading order (name first), pinned top-right visually. */}
-        <button
-          ref={shareButtonRef}
-          type="button"
-          onClick={() => setIsShareOpen(true)}
-          aria-label="Compartilhar página de links"
-          aria-haspopup="dialog"
-          aria-expanded={isShareOpen}
-          className="absolute top-0 right-0 grid size-11 place-items-center rounded-full border border-line bg-panel text-ink shadow-xs transition-[translate,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-card"
-        >
-          <FaIcon icon={faArrowUpFromBracket} className="size-4" />
-        </button>
+        <div className="mt-4 relative z-10 mx-auto flex w-full max-w-md flex-col gap-3 py-6 sm:py-8 lg:col-start-2 lg:row-start-1">
+          <header className="flex flex-col items-center gap-2 pt-5 text-ink">
+            <LogoMark className="cursor-pointer w-24 shrink-0 overflow-visible text-ink" />
+            <div className="min-w-0 text-center">
+              <h1 className="text-2xl leading-tight font-bold">{linksProfile.name}</h1>
+              <p className="text-sm font-medium text-ink-soft">{linksProfile.handle}</p>
+              <p className="mt-1 text-sm text-ink-soft text-center">{linksProfile.tagline}</p>
+            </div>
+          </header>
 
-        <nav aria-label="Links de Larissa Cristina Benedito" className="flex flex-col gap-3">
-          {featuredLink && (
-            <ul className="grid grid-cols-2 gap-3">
-              <li className={featuredLink.wide ? 'col-span-2' : undefined}>
-                <LinkTile link={featuredLink} />
-              </li>
+          {/* After the header in reading order (name first), pinned top-right visually. */}
+          <button
+            ref={shareButtonRef}
+            type="button"
+            onClick={() => setIsShareOpen(true)}
+            aria-label="Compartilhar página de links"
+            aria-haspopup="dialog"
+            aria-expanded={isShareOpen}
+            className="absolute top-0 right-0 grid size-11 place-items-center rounded-full border border-line bg-panel text-ink shadow-xs transition-[translate,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-card"
+          >
+            <FaIcon icon={faArrowUpFromBracket} className="size-4" />
+          </button>
+
+          <nav aria-label="Links de Larissa Cristina Benedito" className="flex flex-col gap-3">
+            {featuredLink && (
+              <ul className="grid grid-cols-2 gap-3">
+                <li className={featuredLink.wide ? 'col-span-2' : undefined}>
+                  <LinkTile link={featuredLink} />
+                </li>
+              </ul>
+            )}
+
+            <h2 id="links-onde-encontrar" className="pt-1 text-center text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+              Onde me encontrar
+            </h2>
+
+            <ul aria-labelledby="links-onde-encontrar" className="grid grid-cols-2 gap-3">
+              {otherLinks.map((link) => (
+                <li key={link.id} className={link.wide ? 'col-span-2' : undefined}>
+                  <LinkTile link={link} />
+                </li>
+              ))}
             </ul>
-          )}
+          </nav>
 
-          <h2 id="links-onde-encontrar" className="pt-1 text-center text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-            Onde me encontrar
-          </h2>
+          <section aria-labelledby="links-contact-title" className="mt-4 flex flex-col items-center px-2 text-center">
+            <ContactCallout
+              titleId="links-contact-title"
+              title={
+                <>
+                  Prefere um <span className="text-primary">e-mail</span>?
+                </>
+              }
+              description="Para oportunidades, parcerias ou só um oi."
+            />
+          </section>
 
-          <ul aria-labelledby="links-onde-encontrar" className="grid grid-cols-2 gap-3">
-            {otherLinks.map((link) => (
-              <li key={link.id} className={link.wide ? 'col-span-2' : undefined}>
-                <LinkTile link={link} />
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <footer className="mt-4 text-center">
+            <Copyright />
+          </footer>
+        </div>
 
-        <section aria-labelledby="links-contact-title" className="mt-4 flex flex-col items-center px-2 text-center">
-          <ContactCallout
-            titleId="links-contact-title"
-            title={
-              <>
-                Prefere um <span className="text-primary">e-mail</span>?
-              </>
-            }
-            description="Para oportunidades, parcerias ou só um oi."
-          />
-        </section>
-
-        <footer className="mt-4 text-center">
-          <Copyright />
-        </footer>
-      </div>
+        <TileField
+          side="right"
+          rows={11}
+          minWidth={1024}
+          variantOffset={6}
+          animated={false}
+          monochrome
+          className="mt-0 hidden pt-0 lg:col-start-3 lg:row-start-1 lg:block"
+        />
+      </Container>
 
       <ShareLinksModal
         isOpen={isShareOpen}

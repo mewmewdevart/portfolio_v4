@@ -34,6 +34,10 @@ interface TileFieldProps {
   minWidth?: number
   /** Starting variant offset so left, right, and footer fields show different animations */
   variantOffset?: number
+  /** Disable entrance and motif animations. */
+  animated?: boolean
+  /** Render all motif elements in dark gray instead of brand-tinted accents. */
+  monochrome?: boolean
   className?: string
 }
 
@@ -41,7 +45,7 @@ function useMinWidth(minWidth?: number) {
   const query = minWidth ? `(min-width: ${minWidth}px)` : null
   return useSyncExternalStore(
     (onStoreChange) => {
-      if (!query) return () => {}
+      if (!query) return () => { }
       const mq = window.matchMedia(query)
       mq.addEventListener('change', onStoreChange)
       return () => mq.removeEventListener('change', onStoreChange)
@@ -55,19 +59,43 @@ function useMinWidth(minWidth?: number) {
  * 3-column grid of decorative motion tiles flanking a central column.
  * Tiles stay visible by default and play a subtle scale pop when entering the viewport.
  */
-export function TileField({ side, rows = 6, minWidth, variantOffset = 0, className = '' }: TileFieldProps) {
+export function TileField({
+  side,
+  rows = 6,
+  minWidth,
+  variantOffset = 0,
+  animated = true,
+  monochrome = false,
+  className = '',
+}: TileFieldProps) {
   const isVisible = useMinWidth(minWidth)
   if (!isVisible) return null
 
-  return <TileFieldGrid side={side} rows={rows} variantOffset={variantOffset} className={className} />
+  return (
+    <TileFieldGrid
+      side={side}
+      rows={rows}
+      variantOffset={variantOffset}
+      animated={animated}
+      monochrome={monochrome}
+      className={className}
+    />
+  )
 }
 
-function TileFieldGrid({ side, rows, variantOffset, className }: Required<Pick<TileFieldProps, 'side' | 'rows' | 'variantOffset' | 'className'>>) {
+function TileFieldGrid({
+  side,
+  rows,
+  variantOffset,
+  animated,
+  monochrome,
+  className,
+}: Required<Pick<TileFieldProps, 'side' | 'rows' | 'variantOffset' | 'animated' | 'monochrome' | 'className'>>) {
   const scope = useRef<HTMLDivElement>(null)
 
   useIsomorphicLayoutEffect(() => {
     const root = scope.current
-    if (!root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return
+    if (!animated || !root || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return
     if (root.getBoundingClientRect().top < window.innerHeight) return
 
     const tiles = Array.from(root.querySelectorAll<HTMLElement>('[data-tile]'))
@@ -104,7 +132,7 @@ function TileFieldGrid({ side, rows, variantOffset, className }: Required<Pick<T
 
     observer.observe(root)
     return () => observer.disconnect()
-  }, [side])
+  }, [animated, side])
 
   const pattern = ROW_PATTERNS[side]
   const tiles = Array.from({ length: rows }, (_, rowIndex) => pattern[rowIndex % pattern.length])
@@ -118,10 +146,10 @@ function TileFieldGrid({ side, rows, variantOffset, className }: Required<Pick<T
 
   return (
     <div ref={scope} aria-hidden="true" className={className}>
-      <div className="grid auto-rows-[68px] grid-cols-3 gap-2.5 lg:auto-rows-[72px]">
+      <div className="mt-4 grid auto-rows-[68px] grid-cols-3 gap-2.5 lg:auto-rows-[72px]">
         {tiles.map((tile) => (
           <div key={tile.key} data-tile className={tile.span === 2 ? 'col-span-2' : ''}>
-            <MiniTile variant={variantOffset + tile.index} className="size-full" />
+            <MiniTile variant={variantOffset + tile.index} animated={animated} monochrome={monochrome} className="size-full" />
           </div>
         ))}
       </div>
