@@ -210,29 +210,103 @@
       "bannerMobileAlt": "Tela mobile do painel Início do Mutirão com cuidados de hoje da Mari",
       "titulo": "Mutirão Web - Citizen Tech, FIAP",
       "formato": "Landing Page & Dashboard",
-      "subtitulo": "O cuidar fica mais leve quando formamos um mutirão — plataforma web colaborativa, desenvolvida em equipe, para organizar rotinas, dividir turnos e registrar o cuidado compartilhado.",
-      "contexto": "FIAP · Global Solution · Ctrl + People",
-      "papel": "Equipe Ctrl + People (3 pessoas)",
+      "subtitulo": "Plataforma web colaborativa de cuidado compartilhado, 1º lugar na Global Solution 2026 da FIAP (Citizen Tech), criada para conectar familiares e cuidadores, organizar turnos, registrar medicamentos e facilitar a continuidade do cuidado.",
+      "contexto": "FIAP · Global Solution 2026 · Citizen Tech",
+      "papel": "UX/UI Design & Desenvolvedora FrontEnd (e do Chatbot)",
       "relacionados": [
         "design-mutirao"
       ],
       "ano": "2026",
       "descricao": [
-        "Desenvolvido para a Global Solution 2026 da FIAP (desafio Citizen Tech), o Mutirão conecta familiares e cuidadores para organizar a rotina, dividir responsabilidades e passar adiante o que aconteceu em cada turno. O projeto se alinha aos ODS 5 (meta 5.4), 3 e 10 da ONU."
+        "Nem todo problema que pode ser resolvido com tecnologia começa com uma ideia de aplicativo. Às vezes, começa com uma situação cotidiana que, quando observada de perto, revela uma série de atritos acumulados. Foi a partir dessa perspectiva que desenvolvemos o Mutirão: uma plataforma web colaborativa pensada para conectar familiares e cuidadores, organizar turnos, registrar medicamentos e facilitar a continuidade do cuidado.",
+        "Desenvolvido em equipe para a Global Solution 2026 da FIAP (desafio Citizen Tech), o projeto conquistou o 1º lugar e se relaciona aos ODS 3 (Saúde e Bem-Estar), ODS 5 (Igualdade de Gênero, meta 5.4) e ODS 10 (Redução das Desigualdades). Minha participação envolveu a prototipação de interfaces no Figma e o desenvolvimento front-end (e o chatbot), com atenção especial à arquitetura das informações, acessibilidade, testes automatizados e documentação."
+      ],
+      "ferramentas": [
+        {
+          "grupo": "Plataforma web, prototipação e brainstorming",
+          "itens": [
+            {
+              "icone": "figma",
+              "nome": "Figma",
+              "detalhe": "Prototipação, fluxos e brainstorming"
+            },
+            {
+              "icone": "html5",
+              "nome": "HTML5",
+              "detalhe": "Estrutura semântica e acessibilidade"
+            },
+            {
+              "icone": "css3",
+              "nome": "CSS3",
+              "detalhe": "Tokens, temas e ajustes de leitura"
+            },
+            {
+              "icone": "javascript",
+              "nome": "JavaScript",
+              "detalhe": "ES Modules e estado compartilhado"
+            }
+          ]
+        },
+        {
+          "grupo": "Chatbot PontoBOT e testes automatizados",
+          "itens": [
+            {
+              "icone": "webcomponents",
+              "nome": "Web Components",
+              "detalhe": "Widget encapsulado com Shadow DOM"
+            },
+            {
+              "icone": "nodejs",
+              "nome": "Node.js",
+              "detalhe": "Back-end e 33 testes nativos"
+            },
+            {
+              "icone": "express",
+              "nome": "Express",
+              "detalhe": "API, validação de origem e rate limit"
+            },
+            {
+              "icone": "gemini",
+              "nome": "Google Gemini",
+              "detalhe": "IA com contingência em FAQ local"
+            }
+          ]
+        }
+      ],
+      "problema": [
+        "O problema não era a falta de ferramentas, mas a falta de continuidade entre elas. Ele aparece quando uma pessoa assume a responsabilidade e não encontra tudo o que precisa saber.",
+        "Quando várias pessoas participam do cuidado de alguém, horários combinados em conversas, medicamentos anotados em papéis, receitas guardadas em diferentes lugares e orientações passadas informalmente na troca de turnos acabam se perdendo.",
+        "Por isso, o desafio não era apenas criar uma agenda ou um painel, mas construir um espaço compartilhado em que cada funcionalidade fizesse sentido dentro de um fluxo maior, sem funcionar como uma tela isolada."
       ],
       "destaques": [
-        "14 páginas em HTML5 semântico, CSS3 e JavaScript nativo, com agenda exportável em .ics e porta-remédios com controle de estoque.",
-        "WCAG 2.2 / ABNT NBR 17225:2025: temas Neutro, Acolhedor e Alto Contraste, ajustes de leitura (fonte de 80% a 140%), VLibras e navegação por teclado.",
-        "Busca de direitos e serviços públicos por território, integrada às APIs do IBGE e ViaCEP.",
-        "33 testes automatizados com o executor nativo do Node.js (26 no Mutirão e 7 no PontoBOT)."
+        "14 páginas integradas entre landing page de apresentação, painel de cuidado compartilhado e páginas de apoio.",
+        "Agenda de turnos com regras de cobertura, prevenção de conflitos e exportação de eventos para calendário no formato .ics.",
+        "Porta-remédios com registro de doses, controle de estoque baixo, alertas de alergia e diário de passagem de turno.",
+        "Ficha da pessoa acompanhada isolada por perfil, com impressão formatada, compartilhamento seletivo e mascaramento opcional de documentos.",
+        "Busca territorial de direitos e serviços públicos (UBS, CRAS e Farmácia Popular) integrada às APIs do IBGE e ViaCEP.",
+        "33 testes automatizados com o test runner nativo do Node.js (26 no Mutirão e 7 no PontoBOT), protegendo áreas sensíveis como Agenda, estado compartilhado e fluxos do chatbot contra regressões.",
+        "Projeto alinhado aos ODS 3 (Saúde e Bem-Estar), 5 (Igualdade de Gênero, meta 5.4) e 10 (Redução das Desigualdades)."
       ],
       "skills": [
         "HTML5/CSS3",
         "JavaScript",
-        "Node.js"
+        "Node.js",
+        "WCAG 2.2"
       ],
       "linkCodigo": "https://github.com/mewmewdevart/CitizenTechFIAPChallenge",
       "linkProjeto": "https://mutirao-ctrlpeople-citizen-tech-26.vercel.app/",
+      "linksExtras": [
+        {
+          "label": "Demonstração do PontoBOT",
+          "url": "https://mutirao-pontobot-frontend.vercel.app/",
+          "tipo": "demo"
+        },
+        {
+          "label": "PontoBOT no GitHub",
+          "url": "https://github.com/mewmewdevart/PontoBOT",
+          "tipo": "codigo"
+        }
+      ],
       "resultados": [
         {
           "valor": "1º lugar",
@@ -240,41 +314,106 @@
         },
         {
           "valor": "14",
-          "rotulo": "telas integradas"
+          "rotulo": "páginas integradas"
         },
         {
           "valor": "33",
-          "rotulo": "testes automatizados"
+          "rotulo": "testes automatizados (26 + 7)"
         },
         {
           "valor": "3",
           "rotulo": "temas, incluindo alto contraste"
         }
       ],
-      "problema": "Quando horários, doses de remédio, receitas e recados ficam espalhados em conversas e anotações soltas, quem assume o próximo turno de cuidado precisa reconstruir o combinado do zero.",
       "decisoes": [
         {
-          "titulo": "Uma ação, todas as telas atualizadas",
-          "contexto": "Assumir um turno, registrar uma dose ou anotar no diário precisa aparecer ao mesmo tempo no Início, na Agenda, em Medicamentos e na Ficha.",
-          "escolha": "Um núcleo de estado compartilhado em JavaScript nativo (ES Modules) que dispara o evento mutirao:cuidado-atualizado, com fichas isoladas para cada pessoa acompanhada."
+          "titulo": "Da prototipação à implementação: núcleo de estado compartilhado",
+          "contexto": "Não fazia sentido ter uma Agenda visualmente organizada se assumir um turno não atualizasse o restante da plataforma. Registrar um medicamento também precisava refletir no histórico e nas informações de quem assume o próximo turno.",
+          "escolha": "Núcleo de estado compartilhado em JavaScript nativo (ES Modules) que dispara o evento personalizado mutirao:cuidado-atualizado. Assim, uma ação repercute no Início, Agenda, Medicamentos e Ficha sem duplicar estado, mantendo fichas isoladas para cada pessoa acompanhada.",
+          "imagem": {
+            "src": "/images/projects/mutirao-home.webp",
+            "alt": "Painel Início do Mutirão mostrando Cuidados de hoje de Maria das Dores (Mari), com alerta de horário sem ninguém das 12h às 13h, estoque baixo de Metformina, porta-remédios e recado do turno anterior",
+            "legenda": "Painel Início refletindo em tempo real alertas de cobertura, estoque baixo de medicamentos, próximo compromisso e recado de quem cuidou antes."
+          }
         },
         {
-          "titulo": "Diferenciar \"vazio\" de \"lacuna\" na escala",
-          "contexto": "Nem todo horário sem ninguém é um problema: alguns são livres, outros são cuidado descoberto.",
-          "escolha": "Uma escala que distingue acompanhamento integral, rotinas recorrentes, exceções por data e pedidos de cobertura com proteção contra conflito."
+          "titulo": "Quando uma escala precisa representar mais do que horários",
+          "contexto": "Na rotina real, um horário sem responsável pode ser um período livre por escolha, parte de uma rotina recorrente ou uma lacuna real de cobertura que precisa ser resolvida. Tratar tudo igual geraria interpretações equivocadas.",
+          "escolha": "Lógica de escala que diferencia acompanhamento integral, rotinas recorrentes, exceções por data, turnos pontuais e pedidos de cobertura, com proteção contra conflitos de horário, cancelamentos futuros que preservam registros anteriores e exportação .ics.",
+          "imagem": {
+            "src": "/images/projects/mutirao-agenda.webp",
+            "alt": "Tela da Agenda do Mutirão exibindo calendário mensal com indicadores visuais de cobertura completa, parcial e descoberta, tarefas do dia e botões de exportar e compartilhar",
+            "legenda": "Agenda diferenciando visualmente dias completos, parciais e lacunas descobertas, com tarefas do dia e exportação em .ics."
+          }
         },
         {
-          "titulo": "Dados sensíveis num protótipo",
-          "contexto": "A ficha guarda CPF, RG e carteirinha da pessoa acompanhada.",
+          "titulo": "Acessibilidade como parte da arquitetura",
+          "contexto": "Acessibilidade não deveria ser uma etapa final. Familiares e cuidadores podem ter diferentes necessidades de leitura e navegação, e não bastava oferecer um ajuste de contraste em uma página e deixar esse recurso de fora das demais.",
+          "escolha": "Referências da WCAG 2.2 e da ABNT NBR 17225:2025 aplicadas em todas as 14 páginas com CSS modular e sistema de design (tokens CSS, componentes reutilizáveis e regras compartilhadas). São três configurações visuais (Neutro, mais discreto; Acolhedor, mais caloroso; e Alto Contraste, com contraste reforçado), fonte de 80% a 140%, espaçamento entre linhas, destaque de links, redução de animações, navegação por teclado, indicadores de foco, skip links e VLibras.",
+          "imagem": {
+            "src": "/images/projects/mutirao-design-system-hover.webp",
+            "alt": "Painel Ajustes de leitura do Mutirão aberto sobre o tema Acolhedor, com controles de tamanho do texto, alto contraste, destaque de links, redução de animações e espaçamento entre linhas",
+            "legenda": "Painel de Ajustes de leitura aplicado de forma consistente sobre as 14 páginas, aqui exibido no tema Acolhedor junto ao botão do VLibras."
+          }
+        },
+        {
+          "titulo": "Privacidade também faz parte da experiência",
+          "contexto": "A ficha reúne documentos, dados de saúde, alergias e registros de cuidado. Mesmo usando dados fictícios (mockados) em um ambiente de demonstração, privacidade e experiência do usuário estão conectadas: não basta oferecer um compartilhamento, é preciso dar controle sobre o que será exposto.",
           "alternativas": [
-            "Salvar tudo em localStorage"
+            "Armazenar todas as informações no localStorage, mantendo os registros disponíveis após fechar e reabrir o navegador"
           ],
-          "escolha": "Mascaramento opcional dos documentos e rotina salva só em sessionStorage, que some ao fechar a aba. Apenas tema e ajustes de leitura ficam em localStorage."
+          "escolha": "Dados da rotina de cuidado mantidos em sessionStorage (vinculados à sessão da aba e descartados ao encerrá-la), mascaramento opcional de documentos, fichas isoladas por pessoa e compartilhamento seletivo de resumos. Apenas preferências visuais e ajustes de leitura permanecem no localStorage.",
+          "imagem": {
+            "src": "/images/projects/mutirao-ficha.webp",
+            "alt": "Ficha de quem recebe cuidado exibindo Maria das Dores (Mari), alerta destacado de alergia à dipirona, último relato do diário com aviso para o próximo turno, compartilhamento e impressão",
+            "legenda": "Ficha isolada por pessoa acompanhada com alerta crítico de alergia, histórico do diário de passagem, impressão e compartilhamento."
+          }
         },
         {
-          "titulo": "Um assistente que não quebra",
-          "escolha": "PontoBOT como Web Component (Shadow DOM) ligado a um backend Express + Gemini, com origem obrigatória e rate limit. Se a API falhar, uma base de perguntas frequentes local responde sozinha."
+          "titulo": "PontoBOT: um assistente que também precisa saber lidar com falhas",
+          "contexto": "O PontoBOT nasceu para ajudar familiares e cuidadores a navegar pela plataforma e evoluiu para um projeto independente com repositório próprio. Integrar IA, porém, não podia significar depender dela para tudo funcionar.",
+          "escolha": "Web Component com Shadow DOM no front-end (encapsulando estrutura e estilos sem interferir nas páginas) conectado a um back-end em Node.js, Express e Google Gemini. Conta com comunicação acolhedora, respostas curtas, base restrita ao contexto do Mutirão, validação de origem, rate limit, limite de histórico e FAQ local que assume automaticamente quando a API falha ou atinge seus limites.",
+          "imagem": {
+            "src": "/images/projects/mutirao-pontobot.webp",
+            "alt": "Interface do PontoBOT exibindo apresentação do assistente do Mutirão, aviso para não incluir dados pessoais ou de saúde e botões de perguntas frequentes",
+            "legenda": "PontoBOT como Web Component independente em Shadow DOM, com sugestões rápidas, aviso de privacidade e contingência local em caso de falha da API."
+          }
         }
+      ],
+      "galeria": [
+        {
+          "src": "/images/projects/mutirao.webp",
+          "alt": "Miniatura da Landing Page e Dashboard do projeto Mutirão - Citizen Tech, FIAP"
+        },
+        {
+          "src": "/images/projects/mutirao-medicamentos.webp",
+          "titulo": "Porta-remédios e controle de estoque",
+          "alt": "Tela de Remédios e materiais do Mutirão com alerta de alergia à Dipirona, estoque baixo de Metformina, porta-remédios por horário e confirmação de dose dada",
+          "legenda": "Marcação de doses por horário, alerta de alergia vindo da Ficha, controle de estoque baixo e toast com opção de desfazer."
+        },
+        {
+          "src": "/images/projects/mutirao-direitos.webp",
+          "titulo": "Busca territorial de direitos e serviços",
+          "alt": "Tela Direitos e serviços do Mutirão com questionário de benefícios e busca por CEP, estado e cidade usando dados públicos do IBGE e ViaCEP",
+          "legenda": "Questionário orientativo de benefícios e busca de serviços públicos próximos (UBS, CRAS e Farmácia Popular) via IBGE e ViaCEP."
+        },
+        {
+          "src": "/images/projects/mutirao-compartilhar.webp",
+          "titulo": "Compartilhamento seletivo da ficha",
+          "alt": "Modal Compartilhar resumo da Ficha permitindo marcar consultas, informações de saúde ou remédios para copiar ou enviar por WhatsApp e e-mail",
+          "legenda": "Seleção granular dos dados da ficha para gerar um resumo pronto para médicos ou familiares via WhatsApp, e-mail ou cópia."
+        },
+        {
+          "src": "/images/projects/mutirao-tablet.webp",
+          "titulo": "Responsividade para uso em campo",
+          "alt": "Tela do painel Início do Mutirão no tablet com cuidados de hoje da Mari",
+          "legenda": "Layout adaptado para tablet e celular, facilitando consultas rápidas durante a rotina de acompanhamento."
+        }
+      ],
+      "reflexao": [
+        "O Mutirão me fez olhar para o desenvolvimento front-end de maneira ainda mais integrada. Desenvolver uma interface significa entender o que acontece fora da tela: compreender o contexto de uso, antecipar situações, definir comportamentos e garantir que o que aparece na interface reflita com precisão as regras de negócio por trás dela.",
+        "Também foi uma oportunidade prática de aprofundar conhecimentos em JavaScript nativo, organização modular, gerenciamento de estado compartilhado, integração com APIs externas, componentes reutilizáveis com Shadow DOM e testes automatizados.",
+        "Principalmente, reforçou algo que considero importante na área de tecnologia: uma solução não se torna relevante pela quantidade de funcionalidades que oferece, mas pela maneira como responde a uma necessidade real. Por trás de cada decisão técnica, existe alguém que precisa que a informação certa esteja disponível na hora certa, para que o cuidado possa continuar."
       ]
     },
     {
@@ -560,7 +699,7 @@
       "contexto": "Projeto Autoral · CSS Art & Creative Coding",
       "ano": "2024",
       "descricao": [
-        "CSSDrawings4Fun é uma vitrine web interativa criada para praticar desenvolvimento frontend e explorar o potencial gráfico do CSS puro — reunindo ilustrações autorais (como Cute Home, Car Art, Toucan, Single DIV CSS e 42CSSTober) e soluções de desafios do CSSBattle.",
+        "CSSDrawings4Fun é uma vitrine web interativa criada para praticar desenvolvimento frontend e explorar o potencial gráfico do CSS puro, reunindo ilustrações autorais (como Cute Home, Car Art, Toucan, Single DIV CSS e 42CSSTober) e soluções de desafios do CSSBattle.",
         "Construída com HTML5, CSS3 e JavaScript nativo, a página oferece filtragem dinâmica por categoria (Abstract e Draws) e dá acesso direto a cada experimento e animação em código aberto."
       ],
       "destaques": [
@@ -599,7 +738,7 @@
       "ano": "2023",
       "descricao": [
         "DoubleVision é um minigame de ritmo rápido desenvolvido com HTML5, CSS3, Bootstrap 5 e JavaScript puro para desafiar atenção, foco e memória visual diretamente no navegador.",
-        "A mecânica central exige identificar rapidamente qual ícone aparece repetido dentro dos dois olhos na tela antes que o cronômetro de 60 segundos termine — somando +10 pontos a cada acerto, penalizando -10 nos erros e encerrando a partida se a pontuação cair abaixo de -30."
+        "A mecânica central exige identificar rapidamente qual ícone aparece repetido dentro dos dois olhos na tela antes que o cronômetro de 60 segundos termine, somando +10 pontos a cada acerto, penalizando -10 nos erros e encerrando a partida se a pontuação cair abaixo de -30."
       ],
       "destaques": [
         "Dois níveis de dificuldade: Fácil (3 imagens por olho) e Difícil (5 imagens por olho) com geração dinâmica de combinações.",
@@ -635,7 +774,7 @@
       "bannerAlt": "Capa do Design System do Mutirão com mascote da comunidade, seleção em estilo Figma e pilares de Design System, Responsividade, Acessibilidade e Chatbot",
       "titulo": "Mutirão Design System - Citizen Tech, FIAP",
       "formato": "Design System",
-      "subtitulo": "Sistema de design autoral no Figma — acessível, multi-tema e responsivo — criado para unificar as 14 interfaces do projeto Mutirão.",
+      "subtitulo": "Sistema de design autoral no Figma, acessível, multi-tema e responsivo, criado para unificar as 14 interfaces do projeto Mutirão.",
       "contexto": "FIAP · Global Solution · Ctrl + People",
       "papel": "Design autoral no Figma",
       "relacionados": [
@@ -644,7 +783,7 @@
       "ano": "2026",
       "descricao": [
         "Sistema de design e identidade visual desenvolvido para o Mutirão (Global Solution 2026 da FIAP, desafio Citizen Tech), estruturado em tokens CSS semânticos (variaveis.css) para cores de marca, superfícies, estados de alerta, tipografia, espaçamentos, raios de borda e camadas de elevação.",
-        "A arquitetura visual suporta troca dinâmica entre três temas completos — Neutro (Inter), Acolhedor (Onest, Gloock e Gochi Hand com bordas e sombras marcadas) e Alto Contraste — mantendo consistência em componentes reutilizáveis (componentes.css), ilustrações em CSS puro e diretrizes WCAG 2.2 / ABNT NBR 17225:2025."
+        "A arquitetura visual suporta troca dinâmica entre três temas completos: Neutro (Inter), Acolhedor (Onest, Gloock e Gochi Hand com bordas e sombras marcadas) e Alto Contraste, mantendo consistência em componentes reutilizáveis (componentes.css), ilustrações em CSS puro e diretrizes WCAG 2.2 / ABNT NBR 17225:2025."
       ],
       "destaques": [
         "Tokens semânticos em CSS Custom Properties com suporte simultâneo aos temas Neutro, Acolhedor e Alto Contraste.",
@@ -783,7 +922,7 @@
       "contexto": "42 São Paulo · Common Core",
       "ano": "2022–2023",
       "descricao": [
-        "Coleção consolidada dos projetos desenvolvidos durante o Common Core da 42 São Paulo — incluindo Libft (biblioteca padrão própria em C), get_next_line (leitura incremental por file descriptors), ft_printf (formatação variádica), Born2beRoot (administração e hardening Debian Linux com LVM), so_long (jogo 2D com sprites em MiniLibX) e Pipex (pipelines Unix e IPC com fork, pipe e dup2).",
+        "Coleção consolidada dos projetos desenvolvidos durante o Common Core da 42 São Paulo, incluindo Libft (biblioteca padrão própria em C), get_next_line (leitura incremental por file descriptors), ft_printf (formatação variádica), Born2beRoot (administração e hardening Debian Linux com LVM), so_long (jogo 2D com sprites em MiniLibX) e Pipex (pipelines Unix e IPC com fork, pipe e dup2).",
         "O conjunto explora programação de baixo nível sem dependências externas, gerenciamento manual de memória sem vazamentos, chamadas de sistema POSIX e compilação automatizada com Makefile sob as regras da Norminette."
       ],
       "destaques": [
@@ -816,7 +955,7 @@
       "ano": "2023",
       "descricao": [
         "Iniciativa open source inspirada no Inktober e criada por Larissa Cristina (mewmewdevart) para a comunidade da 42 e desenvolvedores praticarem HTML5 e CSS3 criando uma mini-ilustração por dia em outubro.",
-        "O desafio reúne 31 temas diários mais 11 desafios bônus inspirados no universo da 42 — desenvolvidos com uma única <div> e pseudo-elementos ::before, ::after e clip-path — sem depender de imagens externas."
+        "O desafio reúne 31 temas diários mais 11 desafios bônus inspirados no universo da 42, desenvolvidos com uma única <div> e pseudo-elementos ::before, ::after e clip-path, sem depender de imagens externas."
       ],
       "destaques": [
         "42 desafios documentados em português e inglês com vitrine comunitária publicada no GitHub Pages.",

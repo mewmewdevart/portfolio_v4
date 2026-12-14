@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getAdjacentProjects, getProjectById, getSectionIdForCategory, sectionLabels, showcaseSectionTitles } from '../../data/content'
 import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { ProjectKind } from '../../types'
@@ -6,6 +6,7 @@ import { Container } from '../ui/Container'
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
 import { getProjectImageSrcSet } from '../../lib/images'
 import { PlaceholderImage } from '../ui/PlaceholderImage'
+import { ProjectToolIcon } from '../ui/ProjectToolIcon'
 
 const DETAIL_BADGE_CLASSES: Record<ProjectKind, string> = {
   Trabalho: 'bg-ink text-white',
@@ -18,11 +19,93 @@ const TOC_LABELS = {
   sobre: 'Sobre o projeto',
   desafio: 'O desafio',
   decisoes: 'Decisões',
+  telas: 'Telas & recursos',
   entregas: 'Entregas',
   aprendizados: 'O que aprendi',
 } as const
 
 type TocId = keyof typeof TOC_LABELS
+
+interface LightboxImage {
+  src: string
+  alt: string
+  titulo?: string
+  legenda?: string
+}
+
+/** Accessible full-size image lightbox backed by native <dialog>. */
+function ProjectImageLightbox({
+  image,
+  onClose,
+  returnFocusTo,
+}: {
+  image: LightboxImage | null
+  onClose: () => void
+  returnFocusTo: HTMLElement | null
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!image || !dialog) return
+
+    if (!dialog.open) dialog.showModal()
+    closeButtonRef.current?.focus()
+
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = prevOverflow
+      if (dialog.open) dialog.close()
+      returnFocusTo?.focus()
+    }
+  }, [image, returnFocusTo])
+
+  if (!image) return null
+
+  return (
+    <dialog
+      ref={dialogRef}
+      data-no-stamp
+      aria-labelledby="project-lightbox-title"
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+      className="m-auto max-h-[92vh] w-[calc(100%-2rem)] max-w-5xl overflow-hidden rounded-card border border-line bg-panel p-0 text-ink shadow-raised backdrop:bg-ink/60 backdrop:backdrop-blur-[2px]"
+    >
+      <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
+        <div className="min-w-0">
+          <h2 id="project-lightbox-title" className="text-sm font-bold text-ink sm:text-base">
+            {image.titulo || 'Prévia da interface'}
+          </h2>
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{image.legenda || image.alt}</p>
+        </div>
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Fechar visualização ampliada"
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-page text-sm font-bold text-ink transition-colors hover:border-ink/25 hover:bg-bubble/70"
+        >
+          ✕
+        </button>
+      </div>
+      <div className="max-h-[calc(92vh-5.5rem)] overflow-auto bg-page p-3 sm:p-5">
+        <img
+          src={image.src}
+          alt={image.alt}
+          className="mx-auto block h-auto max-h-[75vh] w-auto max-w-full rounded-[10px] border border-line/70 bg-panel shadow-card"
+        />
+      </div>
+    </dialog>
+  )
+}
 
 /** Tracks which case section is currently being read (the last one whose top passed the reading line). */
 function useActiveSection(ids: readonly string[]): string | null {
@@ -78,16 +161,32 @@ interface ProjectDetailPageProps {
 /** Minimalist, focused project detail page with full-width hero image, 2-column editorial layout, and pager. */
 export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const project = getProjectById(projectId)
+  const [lightboxState, setLightboxState] = useState<{ image: LightboxImage; trigger: HTMLElement | null } | null>(null)
+  const heroImageSrc = project?.image || project?.tabletImage
+  const showcaseScreens = project ? project.gallery.filter((item) => item.src !== heroImageSrc) : []
+  const problemParagraphs = project
+    ? Array.isArray(project.problem)
+      ? project.problem
+      : project.problem
+        ? [project.problem]
+        : []
+    : []
+
   const tocIds: TocId[] = project
     ? [
         ...(project.description.length > 0 ? (['sobre'] as const) : []),
-        ...(project.problem ? (['desafio'] as const) : []),
+        ...(problemParagraphs.length > 0 ? (['desafio'] as const) : []),
         ...(project.decisions.length > 0 ? (['decisoes'] as const) : []),
+        ...(showcaseScreens.length > 0 ? (['telas'] as const) : []),
         ...(project.highlights.length > 0 ? (['entregas'] as const) : []),
         ...(project.reflection.length > 0 ? (['aprendizados'] as const) : []),
       ]
     : []
   const activeSection = useActiveSection(tocIds)
+
+  const openLightbox = (image: LightboxImage, trigger: HTMLElement) => {
+    setLightboxState({ image, trigger })
+  }
 
   if (!project) {
     return (
@@ -119,7 +218,6 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   const relatedVersions = project.relatedIds
     .map((id) => getProjectById(id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
-  const heroImageSrc = project.image || project.tabletImage
   const heroImageAlt = project.imageLabel || project.tabletImageLabel || project.title
   const eyebrow = project.format ? `${categoryLabel} · ${project.format}` : categoryLabel
 
@@ -229,15 +327,56 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                   </div>
+                  {project.toolGroups.length > 0 && (
+                    <div className="mt-6 space-y-4 rounded-tile bg-panel p-5 shadow-card">
+                      <h3 className="text-xs font-bold tracking-[0.12em] text-ink-muted uppercase">
+                        Ferramentas utilizadas
+                      </h3>
+                      <div className="space-y-4">
+                        {project.toolGroups.map((group) => (
+                          <div key={group.grupo} className="space-y-2.5">
+                            <p className="text-xs font-semibold text-ink-soft">{group.grupo}</p>
+                            <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                              {group.itens.map((tool) => (
+                                <li
+                                  key={`${group.grupo}-${tool.nome}`}
+                                  className="flex items-center gap-3 rounded-[10px] bg-page px-3.5 py-2.5"
+                                >
+                                  <span className="grid size-9 shrink-0 place-items-center rounded-[8px] bg-panel text-primary-text shadow-xs">
+                                    <ProjectToolIcon icon={tool.icone} className="size-[18px]" />
+                                  </span>
+                                  <span className="min-w-0">
+                                    <span className="block text-xs font-bold text-ink">{tool.nome}</span>
+                                    {tool.detalhe && (
+                                      <span className="block truncate text-[11px] leading-snug text-ink-muted">
+                                        {tool.detalhe}
+                                      </span>
+                                    )}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </section>
               )}
 
-              {project.problem && (
+              {problemParagraphs.length > 0 && (
                 <section id="desafio" tabIndex={-1} aria-labelledby="project-problem-heading" className="border-t border-line pt-8">
                   <h2 id="project-problem-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
                     O desafio
                   </h2>
-                  <p className="mt-3.5 text-base leading-relaxed font-medium text-ink sm:text-lg">{project.problem}</p>
+                  <p className="mt-3.5 text-base leading-relaxed font-medium text-ink sm:text-lg">{problemParagraphs[0]}</p>
+                  {problemParagraphs.length > 1 && (
+                    <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-ink-soft sm:text-[15px]">
+                      {problemParagraphs.slice(1).map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                  )}
                 </section>
               )}
 
@@ -273,9 +412,90 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                           <p className="text-xs font-bold tracking-[0.04em] text-primary-text uppercase">Escolha</p>
                           <p className="mt-1 text-sm leading-relaxed text-ink">{decision.escolha}</p>
                         </div>
+                        {decision.imagem && (
+                          <figure className="mt-4">
+                            <button
+                              type="button"
+                              onClick={(event) =>
+                                openLightbox(
+                                  {
+                                    src: decision.imagem!.src,
+                                    alt: decision.imagem!.alt,
+                                    titulo: decision.titulo,
+                                    legenda: decision.imagem!.legenda,
+                                  },
+                                  event.currentTarget,
+                                )
+                              }
+                              aria-label={`Ampliar imagem: ${decision.imagem.alt}`}
+                              className="group block w-full overflow-hidden rounded-[10px] border border-line/80 bg-page text-left transition-shadow duration-200 hover:shadow-card"
+                            >
+                              <img
+                                src={decision.imagem.src}
+                                alt={decision.imagem.alt}
+                                loading="lazy"
+                                decoding="async"
+                                className="block h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.01]"
+                              />
+                            </button>
+                            <figcaption className="mt-2 flex items-start justify-between gap-3 text-xs leading-relaxed text-ink-muted">
+                              <span>{decision.imagem.legenda || decision.imagem.alt}</span>
+                            </figcaption>
+                          </figure>
+                        )}
                       </li>
                     ))}
                   </ol>
+                </section>
+              )}
+
+              {showcaseScreens.length > 0 && (
+                <section id="telas" tabIndex={-1} aria-labelledby="project-screens-heading" className="border-t border-line pt-8">
+                  <h2 id="project-screens-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
+                    Telas & recursos em destaque
+                  </h2>
+                  <div
+                    className={`mt-3.5 grid grid-cols-1 gap-4 ${
+                      showcaseScreens.length > 1 ? 'sm:grid-cols-2' : ''
+                    }`}
+                  >
+                    {showcaseScreens.map((screen) => (
+                      <figure key={screen.src} className="flex flex-col rounded-tile bg-panel p-3.5 shadow-card">
+                        <button
+                          type="button"
+                          onClick={(event) =>
+                            openLightbox(
+                              {
+                                src: screen.src,
+                                alt: screen.alt,
+                                titulo: screen.titulo,
+                                legenda: screen.legenda,
+                              },
+                              event.currentTarget,
+                            )
+                          }
+                          aria-label={`Ampliar imagem: ${screen.titulo || screen.alt}`}
+                          className="group relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line/80 bg-page text-left"
+                        >
+                          <img
+                            src={screen.src}
+                            alt={screen.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="block size-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                          />
+                        </button>
+                        <figcaption className="mt-3 flex flex-1 flex-col justify-between gap-1.5 px-1">
+                          <div>
+                            {screen.titulo && <p className="text-sm leading-snug font-bold text-ink">{screen.titulo}</p>}
+                            <p className={`${screen.titulo ? 'mt-1' : ''} text-xs leading-relaxed text-ink-soft`}>
+                              {screen.legenda || screen.alt}
+                            </p>
+                          </div>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
                 </section>
               )}
 
@@ -401,6 +621,25 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 </div>
               )}
 
+              {project.extraLinks.length > 0 && (
+                <div className="border-t border-line pt-5">
+                  <h2 className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Projetos & demos</h2>
+                  <ul className="mt-2.5 space-y-2">
+                    {project.extraLinks.map((extra) => (
+                      <li key={extra.url}>
+                        <ExternalLink
+                          href={extra.url}
+                          className="flex items-center justify-between gap-2 rounded-[10px] bg-page px-4 py-2.5 text-xs font-bold text-ink transition-colors hover:bg-bubble/70"
+                        >
+                          <span className="min-w-0 truncate">{extra.label}</span>
+                          <ExternalIcon className="size-3 shrink-0 text-ink-soft" />
+                        </ExternalLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {relatedVersions.length > 0 && (
                 <nav aria-labelledby="project-related-heading" className="border-t border-line pt-5">
                   <h2 id="project-related-heading" className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">
@@ -511,6 +750,11 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
           )}
         </nav>
       </Container>
+      <ProjectImageLightbox
+        image={lightboxState?.image ?? null}
+        returnFocusTo={lightboxState?.trigger ?? null}
+        onClose={() => setLightboxState(null)}
+      />
     </div>
   )
 }

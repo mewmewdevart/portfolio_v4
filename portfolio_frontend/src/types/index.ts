@@ -59,6 +59,8 @@ export type MoodboardSpan = 'full' | 'large' | 'wide' | 'medium' | 'compact'
 export interface ProjectGalleryItem {
   src: string
   alt: string
+  titulo?: string
+  legenda?: string
   span?: MoodboardSpan
 }
 
@@ -68,12 +70,48 @@ export interface ProjectResult {
   rotulo: string
 }
 
+/** Imagem contextual exibida dentro de uma decisão do case. */
+export interface ProjectDecisionImage {
+  src: string
+  alt: string
+  legenda?: string
+}
+
 /** Uma decisão do case: o que estava em jogo, o que foi considerado e o que foi escolhido. */
 export interface ProjectDecision {
   titulo: string
   contexto?: string
   alternativas?: string[]
   escolha: string
+  imagem?: ProjectDecisionImage
+}
+
+/** Link externo complementar exibido na barra lateral do case (ex.: assistente ou repositório relacionado). */
+export interface ProjectExternalLink {
+  label: string
+  url: string
+  tipo?: 'demo' | 'codigo'
+}
+
+export type ProjectToolIconId =
+  | 'html5'
+  | 'css3'
+  | 'javascript'
+  | 'figma'
+  | 'webcomponents'
+  | 'nodejs'
+  | 'express'
+  | 'gemini'
+
+export interface ProjectToolItem {
+  icone: ProjectToolIconId
+  nome: string
+  detalhe?: string
+}
+
+export interface ProjectToolGroup {
+  grupo: string
+  itens: ProjectToolItem[]
 }
 
 export interface ProjectJsonEntry {
@@ -102,7 +140,7 @@ export interface ProjectJsonEntry {
   descricao?: string[]
   destaques?: string[]
   /** Case: o problema ou desafio que o projeto resolve. */
-  problema?: string
+  problema?: string | string[]
   /** Case: decisões tomadas, com alternativas consideradas e a escolha final. */
   decisoes?: ProjectDecision[]
   /** Case: números de resultado exibidos em destaque na página do projeto. */
@@ -112,6 +150,8 @@ export interface ProjectJsonEntry {
   skills: string[]
   linkCodigo: string
   linkProjeto: string
+  linksExtras?: ProjectExternalLink[]
+  ferramentas?: ProjectToolGroup[]
 }
 
 export type ProjectsJson = Record<ProjectCategory, ProjectJsonEntry[]>
@@ -132,7 +172,7 @@ export interface ShowcaseItem {
   year?: string
   description: string[]
   highlights: string[]
-  problem?: string
+  problem?: string | string[]
   decisions: ProjectDecision[]
   results: ProjectResult[]
   reflection: string[]
@@ -141,6 +181,8 @@ export interface ShowcaseItem {
   url: string
   linkCodigo?: string
   linkProjeto?: string
+  extraLinks: ProjectExternalLink[]
+  toolGroups: ProjectToolGroup[]
   image?: string
   imageLabel?: string
   tabletImage?: string
