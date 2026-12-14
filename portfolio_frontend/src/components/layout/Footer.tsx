@@ -21,7 +21,7 @@ export function Footer() {
                 Vamos construir algo <span className="text-primary">juntos</span>.
               </>
             }
-            description="Tem uma vaga, um projeto ou só quer trocar uma ideia sobre front-end ou acessibilidade? Me manda um e-mail ou me chama nas redes."
+            description="Tem um projeto ou só quer trocar uma ideia sobre design ou tecnologia? Me manda um e-mail ou me chama nas redes."
           >
             {/* E-mail is the main action; the networks below are the alternative. */}
             <div className="mt-5">

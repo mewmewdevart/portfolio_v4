@@ -46,7 +46,7 @@ export default function App({ initialPath }: AppProps) {
               <ExperienceSection />
               <EducationSection />
               <div className="flex justify-center">
-                <ResumeButton />
+                <ResumeButton disabled />
               </div>
             </TopPanel>
             <ShowcaseGrid />

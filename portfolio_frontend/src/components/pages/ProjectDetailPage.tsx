@@ -4,6 +4,7 @@ import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import type { ProjectKind } from '../../types'
 import { Container } from '../ui/Container'
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
+import { InlineMarkdown } from '../ui/InlineMarkdown'
 import { getProjectImageSrcSet } from '../../lib/images'
 import { PlaceholderImage } from '../ui/PlaceholderImage'
 import { ProjectToolIcon } from '../ui/ProjectToolIcon'
@@ -324,7 +325,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   </h2>
                   <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.description.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
+                      <p key={paragraph}><InlineMarkdown text={paragraph} /></p>
                     ))}
                   </div>
                   {project.toolGroups.length > 0 && (
@@ -369,11 +370,11 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   <h2 id="project-problem-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
                     O desafio
                   </h2>
-                  <p className="mt-3.5 text-base leading-relaxed font-medium text-ink sm:text-lg">{problemParagraphs[0]}</p>
+                  <p className="mt-3.5 text-base leading-relaxed font-medium text-ink sm:text-lg"><InlineMarkdown text={problemParagraphs[0]} /></p>
                   {problemParagraphs.length > 1 && (
                     <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-ink-soft sm:text-[15px]">
                       {problemParagraphs.slice(1).map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
+                        <p key={paragraph}><InlineMarkdown text={paragraph} /></p>
                       ))}
                     </div>
                   )}
@@ -394,7 +395,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                           </span>
                           {decision.titulo}
                         </h3>
-                        {decision.contexto && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{decision.contexto}</p>}
+                        {decision.contexto && <p className="mt-2 text-sm leading-relaxed text-ink-soft"><InlineMarkdown text={decision.contexto} /></p>}
                         {decision.alternativas && decision.alternativas.length > 0 && (
                           <div className="mt-3">
                             <p className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Considerado</p>
@@ -402,7 +403,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                               {decision.alternativas.map((option) => (
                                 <li key={option} className="flex items-start gap-2.5">
                                   <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-line" />
-                                  <span>{option}</span>
+                                  <span><InlineMarkdown text={option} /></span>
                                 </li>
                               ))}
                             </ul>
@@ -410,7 +411,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                         )}
                         <div className="mt-3 rounded-[10px] bg-page px-4 py-3">
                           <p className="text-xs font-bold tracking-[0.04em] text-primary-text uppercase">Escolha</p>
-                          <p className="mt-1 text-sm leading-relaxed text-ink">{decision.escolha}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-ink"><InlineMarkdown text={decision.escolha} /></p>
                         </div>
                         {decision.imagem && (
                           <figure className="mt-4">
@@ -513,7 +514,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                     {project.highlights.map((highlight) => (
                       <li key={highlight} className="flex items-start gap-3">
                         <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
-                        <span>{highlight}</span>
+                        <span><InlineMarkdown text={highlight} /></span>
                       </li>
                     ))}
                   </ul>
@@ -527,7 +528,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   </h2>
                   <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.reflection.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
+                      <p key={paragraph}><InlineMarkdown text={paragraph} /></p>
                     ))}
                   </div>
                 </section>

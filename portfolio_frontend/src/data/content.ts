@@ -2,14 +2,15 @@ import type {
   ProjectCategory,
   ProjectJsonEntry,
   ProjectKind,
-  ProjectsJson,
+  ProjectsBySection,
   ShowcaseItem,
   ShowcaseSectionConfig,
   ShowcaseSectionId,
 } from '../types'
-import rawProjects from './projects.json'
+// Gerado a partir de content/<pasta>/*.md (veja scripts/projects-content.ts e content/README.md).
+import rawProjects from 'virtual:projects'
 
-const projectsData = rawProjects as ProjectsJson
+const projectsData: ProjectsBySection = rawProjects
 
 export const MAX_SECTION_ITEMS = 6
 
@@ -39,6 +40,7 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
     categoria: entry.categoria,
     tipo: entry.tipo,
     featured: Boolean(entry.destaque),
+    order: entry.ordem,
     awardBadge: entry.selo || undefined,
     format: entry.formato,
     title: entry.titulo,
@@ -72,6 +74,10 @@ const mapProjectToShowcaseItem = (entry: ProjectJsonEntry): ShowcaseItem => {
 
 export function prioritizeShowcaseItems(items: ShowcaseItem[]): ShowcaseItem[] {
   return [...items].sort((a, b) => {
+    // Quem tem `ordem` no .md vem primeiro, na ordem definida; o resto segue a regra por tipo.
+    const orderA = a.order ?? Number.POSITIVE_INFINITY
+    const orderB = b.order ?? Number.POSITIVE_INFINITY
+    if (orderA !== orderB) return orderA - orderB
     const kindDiff = KIND_PRIORITY[a.tipo] - KIND_PRIORITY[b.tipo]
     if (kindDiff !== 0) return kindDiff
     return Number(Boolean(b.featured)) - Number(Boolean(a.featured))
@@ -108,7 +114,7 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
     subtitle: 'Projetos web e de software',
     effect: 'wipe',
     tone: 'muted',
-    items: prioritizeShowcaseItems([...projectsData.web, ...projectsData.sistemas].map(mapProjectToShowcaseItem)).slice(
+    items: prioritizeShowcaseItems(projectsData.desenvolvimento.map(mapProjectToShowcaseItem)).slice(
       0,
       MAX_SECTION_ITEMS,
     ),
@@ -147,8 +153,24 @@ export function getProjectById(id: string): ShowcaseItem | undefined {
   return allProjects.find((project) => project.id === id)
 }
 
+/** IDs do antigo projects.json; mantidos para que links antigos (/projeto/<id>) continuem abrindo. */
+const LEGACY_PROJECT_IDS: Record<string, string> = {
+  'web-f1rst-santander': 'santander-portal-desenvolvedor',
+  'web-clarke-energia': 'clarke-energia',
+  'web-retro-portfolio': 'retro-os',
+  'web-mutirao-gs-2026': 'mutirao-citizen-tech',
+  'web-khipu-guaraci': 'khipu-guaraci',
+  'web-aurora-fiap': 'aurora-people-analytics',
+  'web-sue-the-real': 'sue-the-real',
+  'design-mutirao': 'mutirao-design-system',
+  'design-mewmewdevart-brand': 'mewmewdevart-brand-guideline',
+  'oss-42csstober': '42csstober',
+  'oss-42sp-dojos-gatinho': 'dojo-css-gatinho',
+}
+
 export function getProjectBySlugOrId(slugOrId: string): ShowcaseItem | undefined {
-  return allProjects.find((project) => project.slug === slugOrId || project.id === slugOrId)
+  const key = LEGACY_PROJECT_IDS[slugOrId] ?? slugOrId
+  return allProjects.find((project) => project.slug === key || project.id === key)
 }
 
 export function getRelatedProjects(project: ShowcaseItem, limit = 3): ShowcaseItem[] {

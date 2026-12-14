@@ -32,7 +32,7 @@ export const linksProfile = {
 
 /** Same destinations as the old Linktree, in priority order. */
 export const bioLinks: BioLink[] = [
-  { id: 'portfolio', label: 'Portfólio', description: 'Cases, projetos e currículo', href: '/', icon: 'portfolio', tone: 'panel', wide: true },
+  { id: 'portfolio', label: 'Portfólio (⚠️ Em Construção )', description: 'Código, Design e Open Source', href: '/', icon: 'portfolio', tone: 'panel', wide: true },
   { id: 'linkedin', label: 'LinkedIn', description: 'Networking', href: socialUrl('linkedin'), icon: 'linkedin', tone: 'secondary' },
   { id: 'github', label: 'GitHub', description: 'Repositórios de código', href: socialUrl('github'), icon: 'github', tone: 'panel' },
   { id: 'behance', label: 'Behance', description: 'Design gráfico', href: socialUrl('behance'), icon: 'behance', tone: 'panel' },

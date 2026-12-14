@@ -1,34 +1,37 @@
 import { profile, siteConfig, skillGroups } from '../../data/site'
-import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
+// Usados pela lista de destaques rápidos (comentada abaixo):
+// import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import { PlaceholderImage } from '../ui/PlaceholderImage'
 import { SocialLinks } from '../ui/SocialLinks'
 
+/*
 const QUICK_HIGHLIGHTS = [
   {
-    id: 'web-retro-portfolio',
+    id: 'retro-os',
     tag: '1º lugar · 300+',
     title: 'Google AI x DEV',
     ariaLabel: 'Ver projeto: Retrô OS, 1º lugar entre mais de 300 portfólios no desafio Google AI x DEV',
   },
   {
-    id: 'web-mutirao-gs-2026',
+    id: 'mutirao-citizen-tech',
     tag: '3x em 1º Lugar',
     title: 'Desafios da FIAP',
     ariaLabel: 'Ver projeto: Mutirão Citizen Tech, FIAP',
   },
   {
-    id: 'oss-42csstober',
+    id: '42csstober',
     tag: 'Criadora · OSS',
     title: '42CSSTober',
     ariaLabel: 'Ver projeto: 42CSSTober, desafio open source criado por Larissa',
   },
   {
-    id: 'oss-42sp-dojos-gatinho',
+    id: 'dojo-css-gatinho',
     tag: '42 São Paulo',
     title: 'Dojo CSS Gatinho',
     ariaLabel: 'Ver projeto: Dojo CSS Gatinho, 42 São Paulo',
   },
 ] as const
+*/
 
 export function AboutSection() {
   return (
@@ -64,7 +67,7 @@ export function AboutSection() {
             <SocialLinks />
           </div>
 
-          <ul className="mt-5 grid w-full max-w-[340px] grid-cols-2 gap-2.5" aria-label="Destaques rápidos">
+          {/* <ul className="mt-5 grid w-full max-w-[340px] grid-cols-2 gap-2.5" aria-label="Destaques rápidos">
             {QUICK_HIGHLIGHTS.map((item) => (
               <li key={item.id}>
                 <a
@@ -78,7 +81,7 @@ export function AboutSection() {
                 </a>
               </li>
             ))}
-          </ul>
+          </ul> */}
         </div>
 
         <dl className="self-start text-xs">

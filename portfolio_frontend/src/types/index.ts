@@ -102,6 +102,16 @@ export type ProjectToolIconId =
   | 'nodejs'
   | 'express'
   | 'gemini'
+  | 'react'
+  | 'typescript'
+  | 'vite'
+  | 'tailwind'
+  | 'xstate'
+  | 'vitest'
+  | 'i18next'
+  | 'pwa'
+  | 'aistudio'
+  | 'antigravity'
 
 export interface ProjectToolItem {
   icone: ProjectToolIconId
@@ -119,6 +129,8 @@ export interface ProjectJsonEntry {
   categoria: ProjectCategory
   tipo: ProjectKind
   destaque?: boolean
+  /** Posição fixa na home (campo `ordem` do .md). Sem ela, vale a regra por tipo. */
+  ordem?: number
   selo?: string
   formato?: string
   slug?: string
@@ -154,7 +166,8 @@ export interface ProjectJsonEntry {
   ferramentas?: ProjectToolGroup[]
 }
 
-export type ProjectsJson = Record<ProjectCategory, ProjectJsonEntry[]>
+/** Projetos lidos de content/<pasta>/*.md, já agrupados por seção do site. */
+export type ProjectsBySection = Record<ShowcaseSectionId, ProjectJsonEntry[]>
 
 export interface ShowcaseItem {
   id: string
@@ -162,6 +175,7 @@ export interface ShowcaseItem {
   categoria: ProjectCategory
   tipo: ProjectKind
   featured?: boolean
+  order?: number
   awardBadge?: string
   format?: string
   title: string
