@@ -25,7 +25,7 @@ capa: Logo do Mutirão, com o símbolo colorido e o nome em branco sobre fundo r
 
 Nem todo problema que pode ser resolvido com tecnologia começa com uma ideia de aplicativo. Às vezes, começa com uma situação cotidiana que, quando observada de perto, revela uma série de atritos acumulados. Foi a partir dessa perspectiva que desenvolvemos o Mutirão: uma plataforma web colaborativa pensada para conectar familiares e cuidadores, organizar turnos, registrar medicamentos e facilitar a continuidade do cuidado.
 
-Desenvolvido em equipe para a Global Solution 2026 da FIAP (desafio Citizen Tech), o projeto conquistou o 1º lugar e se relaciona aos ODS 3 (Saúde e Bem-Estar), ODS 5 (Igualdade de Gênero, meta 5.4) e ODS 10 (Redução das Desigualdades). Minha participação envolveu a prototipação de interfaces no Figma e o desenvolvimento front-end (e o chatbot), com atenção especial à arquitetura das informações, acessibilidade, testes automatizados e documentação.
+Desenvolvido pelo grupo Ctrl + People, formado por Ingrid Silva de Lima, Larissa Cristina Benedito (eu) e Mayla Mayumi Motobe, para a Global Solution 2026 da FIAP (desafio Citizen Tech), o projeto conquistou o 1º lugar e se relaciona aos ODS 3 (Saúde e Bem-Estar), ODS 5 (Igualdade de Gênero, meta 5.4) e ODS 10 (Redução das Desigualdades). Minha participação envolveu a prototipação de interfaces no Figma e o desenvolvimento front-end (e o chatbot), com atenção especial à arquitetura das informações, acessibilidade, testes automatizados e documentação.
 
 ## Problema
 

@@ -25,7 +25,7 @@ capa: Miniatura do Portal Institucional Khipu - Guaraci, VR Code Arena
 
 Khipu é o portal de Guaraci, uma cidade fictícia que foi parar no fundo do mar. O nome vem dos khipus, os cordões com nós que os povos andinos usavam para guardar informação, e o slogan resume a ideia: "os laços que conectam Guaraci".
 
-Fizemos o projeto em equipe, o grupo Ctrl + People, para o desafio VR Code Arena do NEXT FIAP 2026. A proposta era um portal que mantivesse conectada uma cidade inteira espalhada entre cúpulas, túneis e módulos pressurizados. A gente levou isso a sério: o site tem a história da cidade, um mapa, indicadores que mostram o que está em risco, seis habitantes com personalidade própria, um mural de recados, um formulário de contato, uma rádio comunal e um mensageiro, o ChasquiBOT, que descobre quem pode te ajudar.
+Fizemos o projeto no grupo Ctrl + People, formado por Ingrid Silva de Lima, Larissa Cristina Benedito (eu) e Mayla Mayumi Motobe, para o desafio VR Code Arena do NEXT FIAP 2026. A proposta era um portal que mantivesse conectada uma cidade inteira espalhada entre cúpulas, túneis e módulos pressurizados. A gente levou isso a sério: o site tem a história da cidade, um mapa, indicadores que mostram o que está em risco, seis habitantes com personalidade própria, um mural de recados, um formulário de contato, uma rádio comunal e um mensageiro, o ChasquiBOT, que descobre quem pode te ajudar.
 
 No time, fiquei com o UX/UI Design e o desenvolvimento front-end, incluindo o ChasquiBOT, da lógica de pontuação das palavras-chave até o painel de conversa.
 

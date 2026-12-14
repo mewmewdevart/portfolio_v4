@@ -7,7 +7,7 @@ destaque: true
 ordem: 3
 formato: Landing Page
 contexto: FIAP × Aurora × Google · Enterprise Challenge (People First Cup)
-papel: "UX/UI Design e Desenvolvimento Front-end, incluindo o chatbot IRIS · Equipe Ctrl + People (3 pessoas)"
+papel: "UX/UI Design e Desenvolvimento Front-end, incluindo o chatbot IRIS"
 ano: 2026
 skills: [HTML5/CSS3, JavaScript, VLibras]
 site: https://aurora-ctrl-people-2026.vercel.app/
@@ -28,7 +28,7 @@ capa: Miniatura da Landing Page do projeto Aurora - People Analytics, FIAP
 
 Aurora é uma plataforma de People Analytics e gestão de performance: ela cruza dados de desempenho, cultura e engajamento para que RH e lideranças tomem decisões sobre pessoas com base em dados, e não em achismo.
 
-Criamos a landing page dela em equipe, o grupo Ctrl + People, para o Enterprise Challenge (People First Cup), uma parceria da FIAP com a Aurora e o Google. O projeto passou por três etapas, do protótipo à entrega final, e a página conta a proposta no formato problema, agitação e solução: primeiro os cenários que a empresa reconhece, depois quanto isso custa, e só então o que muda com a Aurora.
+Criamos a landing page dela no grupo Ctrl + People, formado por Ingrid Silva de Lima, Larissa Cristina Benedito (eu) e Mayla Mayumi Motobe, para o Enterprise Challenge (People First Cup), uma parceria da FIAP com a Aurora e o Google. O projeto passou por três etapas, do protótipo à entrega final, e a página conta a proposta no formato problema, agitação e solução: primeiro os cenários que a empresa reconhece, depois quanto isso custa, e só então o que muda com a Aurora.
 
 No time, fiquei com o UX/UI Design e o desenvolvimento front-end, incluindo o chatbot IRIS, da conversa na tela até a integração com o Gemini.
 
