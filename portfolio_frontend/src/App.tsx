@@ -4,6 +4,7 @@ import { SkipLink } from './components/layout/SkipLink'
 import { TopPanel } from './components/layout/TopPanel'
 import { LinksPage } from './components/pages/LinksPage'
 import { ProjectDetailPage } from './components/pages/ProjectDetailPage'
+import { ProjectsPage } from './components/pages/ProjectsPage'
 import { AboutSection } from './components/sections/AboutSection'
 import { EducationSection, ExperienceSection } from './components/sections/ExperienceSection'
 import { HeroSection } from './components/sections/HeroSection'
@@ -38,6 +39,8 @@ export default function App({ initialPath }: AppProps) {
       <main id="conteudo" tabIndex={-1} className="outline-none">
         {activeRoute?.type === 'project' ? (
           <ProjectDetailPage key={activeRoute.id} projectId={activeRoute.id} />
+        ) : activeRoute?.type === 'projects' ? (
+          <ProjectsPage activeSection={activeRoute.section} />
         ) : (
           <>
             <TopPanel>

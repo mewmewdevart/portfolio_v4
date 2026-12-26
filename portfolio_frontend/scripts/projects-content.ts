@@ -589,8 +589,8 @@ function parseProjectFile(
   return { entry, section: folder.section, ordem, fileName, autoRelated: meta.relacionados === undefined }
 }
 
-/** Primeira palavra do slug: "mutirao-citizen-tech" e "mutirao-design-system" são da mesma família. */
-const slugFamily = (slug: string) => slug.split('-')[0]
+/** Prefixo de família (<origem>-<nome>): "fiap-mutirao-citizen-tech" e "fiap-mutirao-design-system" são da mesma família. */
+const slugFamily = (slug: string) => slug.split('-').slice(0, 2).join('-')
 
 /** Lê todas as pastas de `content/` e monta os projetos por seção. */
 export function loadProjects(contentDir: string, publicDir: string): LoadedProjects {

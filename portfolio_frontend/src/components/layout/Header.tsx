@@ -84,7 +84,9 @@ export function Header({ initialPath }: HeaderProps) {
         const project = getProjectById(activeRoute.id)
         return project ? `#${getSectionIdForCategory(project.categoria)}` : ''
       })()
-      : ''
+      : activeRoute?.type === 'projects' && activeRoute.section
+        ? `#${activeRoute.section}`
+        : ''
 
   const activeSection = routeSection || scrollSection
 

@@ -7,25 +7,25 @@ import { SocialLinks } from '../ui/SocialLinks'
 /*
 const QUICK_HIGHLIGHTS = [
   {
-    id: 'retro-os',
+    id: 'google-dev-retro-os-challenge',
     tag: '1º lugar · 300+',
     title: 'Google AI x DEV',
     ariaLabel: 'Ver projeto: Retrô OS, 1º lugar entre mais de 300 portfólios no desafio Google AI x DEV',
   },
   {
-    id: 'mutirao-citizen-tech',
+    id: 'fiap-mutirao-citizen-tech',
     tag: '3x em 1º Lugar',
     title: 'Desafios da FIAP',
     ariaLabel: 'Ver projeto: Mutirão Citizen Tech, FIAP',
   },
   {
-    id: '42csstober',
+    id: '42sp-csstober-css-art',
     tag: 'Criadora · OSS',
     title: '42CSSTober',
     ariaLabel: 'Ver projeto: 42CSSTober, desafio open source criado por Larissa',
   },
   {
-    id: 'dojo-css-gatinho',
+    id: '42sp-dojo-css-gatinho',
     tag: '42 São Paulo',
     title: 'Dojo CSS Gatinho',
     ariaLabel: 'Ver projeto: Dojo CSS Gatinho, 42 São Paulo',

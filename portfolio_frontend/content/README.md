@@ -17,7 +17,8 @@ Cada projeto do portfólio é **um arquivo `.md`** nesta pasta, mais **uma pasta
 | `oss/`             | OSS             |
 | `blog/`            | Blog (pausada)  |
 
-- O **nome do arquivo vira a URL**: `design/meu-projeto.md` abre em `/projetos/meu-projeto`.
+- O **nome do arquivo vira a URL**: `design/fiap-mutirao-design-system.md` abre em `/projetos/fiap-mutirao-design-system`.
+- **Padrão de URL (SEO/AEO):** use `<origem>-<nome>-<contexto>` em `kebab-case`, sem acentos ou palavras redundantes (ex.: `fiap-mutirao-citizen-tech`, `fiap-aurora-people-analytics`, `42sp-csstober-css-art`, `clarke-energia-institucional`). Isso associa entidade/instituição + projeto + contexto logo na URL para buscadores e mecanismos de resposta (AEO).
 - Arquivos que começam com `_` são ignorados.
 - Para esconder um projeto sem apagar, coloque `rascunho: true` no topo.
 - Cada seção mostra no máximo 6 projetos. Quem tem `ordem` aparece primeiro, do menor para o maior. Os outros vêm depois, por `tipo` (Trabalho → Desafio → Comunidade → Estudo), depois `destaque: true`, depois o nome do arquivo.
@@ -67,8 +68,8 @@ ferramentas:
 Ícones disponíveis: `figma`, `html5`, `css3`, `javascript`, `webcomponents`, `nodejs`, `express`, `gemini`.
 Para escrever um detalhe embaixo de uma ferramenta, use `Chatbot: [{ nodejs: Back-end e testes }, express]`.
 
-**Relacionados:** projetos de seções diferentes com a mesma primeira palavra no nome do arquivo se ligam sozinhos
-(`mutirao-citizen-tech` ↔ `mutirao-design-system`). Para escolher à mão: `relacionados: [outro-projeto]`; para desligar: `relacionados: []`.
+**Relacionados:** projetos de seções diferentes com o mesmo prefixo `<origem>-<nome>` no nome do arquivo se ligam sozinhos
+(`fiap-mutirao-citizen-tech` ↔ `fiap-mutirao-design-system`). Para escolher à mão: `relacionados: [outro-projeto]`; para desligar: `relacionados: []`.
 
 ## Corpo do arquivo
 

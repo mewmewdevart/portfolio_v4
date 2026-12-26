@@ -59,7 +59,7 @@ Acessibilidade não deveria ser uma etapa final. Familiares e cuidadores podem t
 
 Referências da WCAG 2.2 e da ABNT NBR 17225:2025 aplicadas em todas as 14 páginas com CSS modular e sistema de design (tokens CSS, componentes reutilizáveis e regras compartilhadas). São três configurações visuais (Neutro, mais discreto; Acolhedor, mais caloroso; e Alto Contraste, com contraste reforçado), fonte de 80% a 140%, espaçamento entre linhas, destaque de links, redução de animações, navegação por teclado, indicadores de foco, skip links e VLibras.
 
-![Painel de Ajustes de leitura aplicado de forma consistente sobre as 14 páginas, aqui exibido no tema Acolhedor junto ao botão do VLibras.](/images/projects/mutirao-design-system/hover.webp)
+![Painel de Ajustes de leitura aplicado de forma consistente sobre as 14 páginas, aqui exibido no tema Acolhedor junto ao botão do VLibras.](/images/projects/fiap-mutirao-design-system/hover.webp)
 
 ### Privacidade também faz parte da experiência
 

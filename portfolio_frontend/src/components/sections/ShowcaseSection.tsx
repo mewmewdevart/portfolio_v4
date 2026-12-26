@@ -1,24 +1,28 @@
 import { useRef } from 'react'
+import { getProjectsHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
-import type { SectionTone, ShowcaseItem, TitleEffect } from '../../types'
+import type { SectionTone, ShowcaseItem, ShowcaseSectionId, TitleEffect } from '../../types'
+import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
 import { SectionTitle } from '../ui/SectionTitle'
 import { ShowcaseCard } from '../ui/ShowcaseCard'
 
 interface ShowcaseSectionProps {
-  id: string
+  id: ShowcaseSectionId
   title: string
   subtitle: string
   effect: TitleEffect
   tone: SectionTone
   items: ShowcaseItem[]
+  totalCount?: number
 }
 
-/** Shared showcase grid displaying up to 6 curated projects per section. */
-export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: ShowcaseSectionProps) {
+/** Shared showcase grid displaying up to 6 curated projects per section, with a "Ver mais" CTA when more exist. */
+export function ShowcaseSection({ id, title, subtitle, effect, tone, items, totalCount }: ShowcaseSectionProps) {
   const scope = useRef<HTMLElement>(null)
   useScrollReveal(scope)
   const titleId = `${id}-title`
+  const hasMore = (totalCount ?? items.length) > items.length
 
   return (
     <section ref={scope} id={id} aria-labelledby={titleId} className={`py-16 sm:py-24 ${tone === 'muted' ? 'bg-page' : 'bg-panel'}`}>
@@ -42,6 +46,18 @@ export function ShowcaseSection({ id, title, subtitle, effect, tone, items }: Sh
             </li>
           ))}
         </ul>
+
+        {hasMore && (
+          <div className="mt-10 flex justify-center sm:mt-12">
+            <ButtonLink
+              href={getProjectsHref(id)}
+              onClick={handleSpaLinkClick}
+              aria-label={`Ver todos os ${totalCount} projetos de ${title}`}
+            >
+              Ver mais
+            </ButtonLink>
+          </div>
+        )}
       </Container>
     </section>
   )

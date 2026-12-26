@@ -5,12 +5,67 @@
   "redirects": [
     {
       "source": "/projetos/one-beat-min",
-      "destination": "/projetos/sue-the-real",
+      "destination": "/projetos/sue-the-real-website",
       "permanent": true
     },
     {
       "source": "/projetos/hit-it-back",
-      "destination": "/projetos/sue-the-real",
+      "destination": "/projetos/sue-the-real-website",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/sue-the-real",
+      "destination": "/projetos/sue-the-real-website",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/clarke-energia",
+      "destination": "/projetos/clarke-energia-institucional",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/retro-os",
+      "destination": "/projetos/google-dev-retro-os-challenge",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/aurora-people-analytics",
+      "destination": "/projetos/fiap-aurora-people-analytics",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/mutirao-citizen-tech",
+      "destination": "/projetos/fiap-mutirao-citizen-tech",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/khipu-guaraci",
+      "destination": "/projetos/fiap-khipu-vr-code-arena",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/mutirao-design-system",
+      "destination": "/projetos/fiap-mutirao-design-system",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/42csstober",
+      "destination": "/projetos/42sp-csstober-css-art",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/dojo-css-gatinho",
+      "destination": "/projetos/42sp-dojo-css-gatinho",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/diretriz-seo-aeo",
+      "destination": "/projetos/santander-diretriz-seo-aeo",
+      "permanent": true
+    },
+    {
+      "source": "/projetos/retro-portfolio-article",
+      "destination": "/projetos/dev-retro-os-artigo",
       "permanent": true
     }
   ],

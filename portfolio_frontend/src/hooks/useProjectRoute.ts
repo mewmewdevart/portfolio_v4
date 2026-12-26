@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore, type MouseEvent } from 'react'
 import { getProjectBySlugOrId } from '../data/content'
 import { applyDocumentSeo, resolveSeoForRoute } from '../data/seo'
+import type { ShowcaseSectionId } from '../types'
 
 const CANONICAL_PROJECT_PREFIX = '/projetos/'
 const LEGACY_HASH_PROJECT_PREFIX = '#/projeto/'
@@ -11,10 +12,21 @@ const NAVIGATE_EVENT = 'app:navigate'
 /** Link-in-bio page, rendered without the site header and footer. */
 export const LINKS_PATH = '/links'
 
+/** Full projects catalog page (all sections, with optional `?secao=` filter). */
+export const PROJECTS_PATH = '/projetos'
+
+const VALID_SECTIONS = new Set<ShowcaseSectionId>(['desenvolvimento', 'design', 'oss'])
+
 export type AppRoute =
   | { type: 'project'; id: string; slug: string; canonicalPath: string }
+  | { type: 'projects'; section?: ShowcaseSectionId; canonicalPath: string }
   | { type: 'links'; canonicalPath: string }
   | null
+
+/** Returns the pathname used to open the full projects catalog, optionally pre-filtered by section. */
+export function getProjectsHref(section?: ShowcaseSectionId): string {
+  return section ? `${PROJECTS_PATH}?secao=${encodeURIComponent(section)}` : PROJECTS_PATH
+}
 
 /** Returns the canonical pathname used to open a project detail page. */
 export function getProjectHref(slugOrId: string): string {
@@ -41,12 +53,20 @@ function resolveProjectRoute(slugOrId: string): AppRoute {
   }
 }
 
-export function parseAppRoute(pathname?: string, hash?: string): AppRoute {
+export function parseAppRoute(pathname?: string, hash?: string, search?: string): AppRoute {
   const currentPath = pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
   const currentHash = hash ?? (typeof window !== 'undefined' ? window.location.hash : '')
+  const currentSearch = search ?? (typeof window !== 'undefined' ? window.location.search : '')
+  const normalizedPath = currentPath.replace(/\/+$/, '')
 
-  if (currentPath.replace(/\/+$/, '') === LINKS_PATH) {
+  if (normalizedPath === LINKS_PATH) {
     return { type: 'links', canonicalPath: LINKS_PATH }
+  }
+
+  if (normalizedPath === PROJECTS_PATH) {
+    const rawSection = new URLSearchParams(currentSearch).get('secao') as ShowcaseSectionId | null
+    const section = rawSection && VALID_SECTIONS.has(rawSection) ? rawSection : undefined
+    return { type: 'projects', section, canonicalPath: PROJECTS_PATH }
   }
 
   const projectSlugOrId =
@@ -61,15 +81,21 @@ export function parseAppRoute(pathname?: string, hash?: string): AppRoute {
   return null
 }
 
-function getRouteSnapshotKey(pathname?: string, hash?: string): string {
-  const route = parseAppRoute(pathname, hash)
+function getRouteSnapshotKey(pathname?: string, hash?: string, search?: string): string {
+  const route = parseAppRoute(pathname, hash, search)
   if (!route) return ''
   if (route.type === 'links') return 'links'
+  if (route.type === 'projects') return `projects|${route.section ?? ''}`
   return `project|${route.id}|${route.slug}`
 }
 
 function parseSnapshotKey(key: string): AppRoute {
   if (key === 'links') return { type: 'links', canonicalPath: LINKS_PATH }
+  if (key.startsWith('projects|')) {
+    const rawSection = key.slice('projects|'.length) as ShowcaseSectionId
+    const section = rawSection && VALID_SECTIONS.has(rawSection) ? rawSection : undefined
+    return { type: 'projects', section, canonicalPath: PROJECTS_PATH }
+  }
   if (!key || !key.startsWith('project|')) return null
   const [, id, slug] = key.split('|')
   return {
@@ -174,8 +200,8 @@ export function useAppRoute(initialPath?: string): AppRoute {
   const routeKey = useSyncExternalStore(
     subscribe,
     () => getRouteSnapshotKey(),
-    // On the client, hydrate with the real URL so prerendered routes (/links, /projetos/...) match the server HTML.
-    () => (initialPath !== undefined ? getRouteSnapshotKey(initialPath, '') : getRouteSnapshotKey()),
+    // On the client, hydrate with the real URL so prerendered routes (/links, /projetos, /projetos/...) match the server HTML.
+    () => (initialPath !== undefined ? getRouteSnapshotKey(initialPath, '', '') : getRouteSnapshotKey()),
   )
   const activeRoute = parseSnapshotKey(routeKey)
 

@@ -213,6 +213,8 @@ export interface ShowcaseSectionConfig {
   effect: TitleEffect
   tone: SectionTone
   items: ShowcaseItem[]
+  /** Total de projetos na seção (quando maior que `items.length`, exibe o botão "Ver mais"). */
+  totalCount?: number
 }
 
 export type SocialNetwork = 'github' | 'linkedin' | 'behance' | 'figma' | 'codepen'

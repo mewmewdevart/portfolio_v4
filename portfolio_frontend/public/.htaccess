@@ -19,8 +19,18 @@ DirectorySlash Off
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
-  # 3. Old project slugs (same as vercel.json "redirects").
-  RewriteRule ^projetos/(one-beat-min|hit-it-back)/?$ /projetos/sue-the-real [R=301,L]
+  # 3. Old project slugs (same as vercel.json "redirects", direct 301 without chains).
+  RewriteRule ^projetos/(one-beat-min|hit-it-back|sue-the-real)/?$ /projetos/sue-the-real-website [R=301,L]
+  RewriteRule ^projetos/clarke-energia/?$ /projetos/clarke-energia-institucional [R=301,L]
+  RewriteRule ^projetos/retro-os/?$ /projetos/google-dev-retro-os-challenge [R=301,L]
+  RewriteRule ^projetos/aurora-people-analytics/?$ /projetos/fiap-aurora-people-analytics [R=301,L]
+  RewriteRule ^projetos/mutirao-citizen-tech/?$ /projetos/fiap-mutirao-citizen-tech [R=301,L]
+  RewriteRule ^projetos/khipu-guaraci/?$ /projetos/fiap-khipu-vr-code-arena [R=301,L]
+  RewriteRule ^projetos/mutirao-design-system/?$ /projetos/fiap-mutirao-design-system [R=301,L]
+  RewriteRule ^projetos/42csstober/?$ /projetos/42sp-csstober-css-art [R=301,L]
+  RewriteRule ^projetos/dojo-css-gatinho/?$ /projetos/42sp-dojo-css-gatinho [R=301,L]
+  RewriteRule ^projetos/diretriz-seo-aeo/?$ /projetos/santander-diretriz-seo-aeo [R=301,L]
+  RewriteRule ^projetos/retro-portfolio-article/?$ /projetos/dev-retro-os-artigo [R=301,L]
 
   # 4. Remove trailing slash (vercel.json "trailingSlash": false).
   RewriteCond %{REQUEST_FILENAME} !-f

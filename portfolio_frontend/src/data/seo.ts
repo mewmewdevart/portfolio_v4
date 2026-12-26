@@ -202,12 +202,54 @@ const LINKS_SEO: PageSeoMetadata = {
   jsonLd: [],
 }
 
+const PROJECTS_INDEX_SEO: PageSeoMetadata = {
+  title: `Todos os Projetos · ${siteConfig.shortName}`,
+  description: `Catálogo completo de projetos de desenvolvimento front-end, design systems, acessibilidade (WCAG), PWA e código aberto de ${siteConfig.name} (${siteConfig.brandName}).`,
+  canonicalUrl: `${SITE_URL}/projetos`,
+  robots: 'index, follow',
+  ogType: 'website',
+  ogTitle: `Todos os Projetos · ${siteConfig.brandName}`,
+  ogDescription: `Todos os cases de desenvolvimento, design e open source de ${siteConfig.name}.`,
+  ogUrl: `${SITE_URL}/projetos`,
+  ogImage: `${SITE_URL}${siteConfig.defaultOgImage}`,
+  ogImageAlt: `Projetos de ${siteConfig.name} (${siteConfig.brandName})`,
+  jsonLd: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `Todos os Projetos de ${siteConfig.name}`,
+      url: `${SITE_URL}/projetos`,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      author: { '@id': `${SITE_URL}/#person` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: allProjects.length,
+        itemListElement: allProjects.map((project, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: buildProjectSchema(project),
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Projetos', item: `${SITE_URL}/projetos` },
+      ],
+    },
+  ],
+}
+
 export function resolveSeoForRoute(
-  route: { type: 'project'; id: string } | { type: 'links' } | null,
+  route: { type: 'project'; id: string } | { type: 'projects' } | { type: 'links' } | null,
   pathname = '/',
 ): PageSeoMetadata {
   if (!route) return HOME_SEO
   if (route.type === 'links') return LINKS_SEO
+  if (route.type === 'projects') return PROJECTS_INDEX_SEO
   const project = getProjectBySlugOrId(route.id)
   return project ? getProjectSeo(project) : getNotFoundSeo(pathname)
 }

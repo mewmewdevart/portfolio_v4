@@ -77,7 +77,7 @@ function buildRobotsTxt(siteUrl) {
   return `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`
 }
 
-function buildLlmsTxt({ siteUrl, siteConfig, profile, showcaseSections, prioritizeShowcaseItems, socialLinks }) {
+function buildLlmsTxt({ siteUrl, siteConfig, profile, allShowcaseSections, prioritizeShowcaseItems, socialLinks }) {
   const lines = [
     `# ${siteConfig.name} (${siteConfig.shortName})`,
     '',
@@ -89,7 +89,8 @@ function buildLlmsTxt({ siteUrl, siteConfig, profile, showcaseSections, prioriti
     '## Seções',
     '',
     `- [Página inicial](${siteUrl}/): Visão geral, destaques, resumo profissional e vitrine de projetos.`,
-    ...showcaseSections.map(
+    `- [Todos os projetos](${siteUrl}/projetos): Catálogo completo de projetos de desenvolvimento, design e código aberto.`,
+    ...allShowcaseSections.map(
       (section) =>
         `- [${section.title}](${siteUrl}/#${encodeURIComponent(section.id)}): ${section.subtitle} (${section.items.length} ${section.items.length === 1 ? 'item' : 'itens'}).`,
     ),
@@ -98,7 +99,7 @@ function buildLlmsTxt({ siteUrl, siteConfig, profile, showcaseSections, prioriti
     '',
   ]
 
-  for (const section of showcaseSections) {
+  for (const section of allShowcaseSections) {
     lines.push(`### ${section.title}`, '')
     for (const item of prioritizeShowcaseItems(section.items)) {
       const caseUrl = `${siteUrl}/projetos/${encodeURIComponent(item.slug)}`
@@ -133,11 +134,11 @@ async function main() {
   const template = fs.readFileSync(templatePath, 'utf-8')
   const ssrEntryUrl = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href
   const {
+    allShowcaseSections,
     getPrerenderRoutes,
     prioritizeShowcaseItems,
     profile,
     renderRoute,
-    showcaseSections,
     SITE_URL,
     siteConfig,
     socialLinks,
@@ -186,7 +187,7 @@ async function main() {
     siteUrl: SITE_URL,
     siteConfig,
     profile,
-    showcaseSections,
+    allShowcaseSections,
     prioritizeShowcaseItems,
     socialLinks,
   })

@@ -107,17 +107,15 @@ export function getSectionIdForCategory(category: ProjectCategory): ShowcaseSect
   return category
 }
 
-export const showcaseSections: ShowcaseSectionConfig[] = [
+/** Todas as seções ativas com a lista completa de projetos priorizados (usada em `/projetos` e no `llms.txt`). */
+export const allShowcaseSections: ShowcaseSectionConfig[] = [
   {
     id: 'desenvolvimento',
     title: 'Desenvolvimento',
     subtitle: 'Projetos web e de software',
     effect: 'wipe',
     tone: 'muted',
-    items: prioritizeShowcaseItems(projectsData.desenvolvimento.map(mapProjectToShowcaseItem)).slice(
-      0,
-      MAX_SECTION_ITEMS,
-    ),
+    items: prioritizeShowcaseItems(projectsData.desenvolvimento.map(mapProjectToShowcaseItem)),
   },
   {
     id: 'design',
@@ -125,7 +123,7 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
     subtitle: 'Interfaces e identidade visual',
     effect: 'wipe',
     tone: 'white',
-    items: prioritizeShowcaseItems(projectsData.design.map(mapProjectToShowcaseItem)).slice(0, MAX_SECTION_ITEMS),
+    items: prioritizeShowcaseItems(projectsData.design.map(mapProjectToShowcaseItem)),
   },
   {
     id: 'oss',
@@ -133,7 +131,7 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
     subtitle: 'Código aberto e comunidade',
     effect: 'wipe',
     tone: 'muted',
-    items: prioritizeShowcaseItems(projectsData.oss.map(mapProjectToShowcaseItem)).slice(0, MAX_SECTION_ITEMS),
+    items: prioritizeShowcaseItems(projectsData.oss.map(mapProjectToShowcaseItem)),
   },
   // Pausado temporariamente: manutenção da seção de Blog suspensa
   // {
@@ -146,26 +144,48 @@ export const showcaseSections: ShowcaseSectionConfig[] = [
   // },
 ]
 
-/** Active projects rendered across the showcase sections (capped at the top items per section). */
-export const allProjects: ShowcaseItem[] = showcaseSections.flatMap((section) => section.items)
+/** Seções da Home, limitadas a `MAX_SECTION_ITEMS` (6) cards por seção, mantendo `totalCount` para o botão "Ver mais". */
+export const showcaseSections: ShowcaseSectionConfig[] = allShowcaseSections.map((section) => ({
+  ...section,
+  items: section.items.slice(0, MAX_SECTION_ITEMS),
+  totalCount: section.items.length,
+}))
+
+/** Todos os projetos ativos (incluindo os que aparecem além dos 6 primeiros da Home). */
+export const allProjects: ShowcaseItem[] = allShowcaseSections.flatMap((section) => section.items)
 
 export function getProjectById(id: string): ShowcaseItem | undefined {
   return allProjects.find((project) => project.id === id)
 }
 
-/** IDs do antigo projects.json; mantidos para que links antigos (/projeto/<id>) continuem abrindo. */
+/** IDs e slugs antigos; mantidos para que links antigos (/projeto/<id> e /projetos/<slug-antigo>) abram na URL canônica. */
 const LEGACY_PROJECT_IDS: Record<string, string> = {
+  // IDs do antigo projects.json
   'web-f1rst-santander': 'santander-portal-desenvolvedor',
-  'web-clarke-energia': 'clarke-energia',
-  'web-retro-portfolio': 'retro-os',
-  'web-mutirao-gs-2026': 'mutirao-citizen-tech',
-  'web-khipu-guaraci': 'khipu-guaraci',
-  'web-aurora-fiap': 'aurora-people-analytics',
-  'web-sue-the-real': 'sue-the-real',
-  'design-mutirao': 'mutirao-design-system',
+  'web-clarke-energia': 'clarke-energia-institucional',
+  'web-retro-portfolio': 'google-dev-retro-os-challenge',
+  'web-mutirao-gs-2026': 'fiap-mutirao-citizen-tech',
+  'web-khipu-guaraci': 'fiap-khipu-vr-code-arena',
+  'web-aurora-fiap': 'fiap-aurora-people-analytics',
+  'web-sue-the-real': 'sue-the-real-website',
+  'design-mutirao': 'fiap-mutirao-design-system',
   'design-mewmewdevart-brand': 'mewmewdevart-brand-guideline',
-  'oss-42csstober': '42csstober',
-  'oss-42sp-dojos-gatinho': 'dojo-css-gatinho',
+  'oss-42csstober': '42sp-csstober-css-art',
+  'oss-42sp-dojos-gatinho': '42sp-dojo-css-gatinho',
+  // Slugs anteriores (antes da padronização <origem>-<nome>-<contexto>)
+  'one-beat-min': 'sue-the-real-website',
+  'hit-it-back': 'sue-the-real-website',
+  'sue-the-real': 'sue-the-real-website',
+  'clarke-energia': 'clarke-energia-institucional',
+  'retro-os': 'google-dev-retro-os-challenge',
+  'aurora-people-analytics': 'fiap-aurora-people-analytics',
+  'mutirao-citizen-tech': 'fiap-mutirao-citizen-tech',
+  'khipu-guaraci': 'fiap-khipu-vr-code-arena',
+  'mutirao-design-system': 'fiap-mutirao-design-system',
+  '42csstober': '42sp-csstober-css-art',
+  'dojo-css-gatinho': '42sp-dojo-css-gatinho',
+  'diretriz-seo-aeo': 'santander-diretriz-seo-aeo',
+  'retro-portfolio-article': 'dev-retro-os-artigo',
 }
 
 export function getProjectBySlugOrId(slugOrId: string): ShowcaseItem | undefined {

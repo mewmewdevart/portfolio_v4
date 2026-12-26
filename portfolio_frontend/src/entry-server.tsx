@@ -2,7 +2,7 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App.tsx'
-import { allProjects, prioritizeShowcaseItems, showcaseSections } from './data/content'
+import { allProjects, allShowcaseSections, prioritizeShowcaseItems, showcaseSections } from './data/content'
 import { resolveSeoForRoute, type PageSeoMetadata } from './data/seo'
 import { profile, SITE_URL, siteConfig, socialLinks } from './data/site'
 import { parseAppRoute } from './hooks/useProjectRoute'
@@ -18,6 +18,7 @@ export interface PrerenderRouteSpec {
 export function getPrerenderRoutes(): PrerenderRouteSpec[] {
   return [
     { path: '/', priority: '1.0', changefreq: 'monthly' },
+    { path: '/projetos', priority: '0.9', changefreq: 'monthly' },
     { path: '/links', priority: '0.5', changefreq: 'monthly', sitemap: false },
     ...allProjects.map((project) => ({
       path: `/projetos/${encodeURIComponent(project.slug)}`,
@@ -38,4 +39,4 @@ export function renderRoute(pathname: string): { appHtml: string; seo: PageSeoMe
   return { appHtml, seo }
 }
 
-export { allProjects, prioritizeShowcaseItems, profile, showcaseSections, SITE_URL, siteConfig, socialLinks }
+export { allProjects, allShowcaseSections, prioritizeShowcaseItems, profile, showcaseSections, SITE_URL, siteConfig, socialLinks }
