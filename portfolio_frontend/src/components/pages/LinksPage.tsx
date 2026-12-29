@@ -1,13 +1,15 @@
 import { faArrowUpFromBracket } from '@fortawesome/free-solid-svg-icons/faArrowUpFromBracket'
 import { useCallback, useRef, useState } from 'react'
-import { bioLinks, linksProfile, type BioLink, type BioLinkIcon, type BioLinkTone } from '../../data/links'
+import type { BioLink, BioLinkIcon, BioLinkTone } from '../../data/links'
 import { handleSpaLinkClick } from '../../hooks/useProjectRoute'
+import { useI18n } from '../../i18n'
 import type { SocialNetwork } from '../../types'
 import { LogoMark } from '../layout/LogoMark'
 import { ContactCallout } from '../ui/ContactCallout'
 import { Container } from '../ui/Container'
 import { Copyright } from '../ui/Copyright'
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
+import { LanguageSwitcher } from '../ui/LanguageSwitcher'
 import { FaIcon, ShareLinksModal } from '../ui/ShareLinksModal'
 import { SocialIcon } from '../ui/SocialIcon'
 import { TileField } from '../ui/TileField'
@@ -103,6 +105,8 @@ function ArrowIcon() {
  * Lives outside the site chrome (no header or footer) so it loads fast from social bios.
  */
 export function LinksPage() {
+  const { t, data } = useI18n()
+  const { bioLinks, linksProfile } = data
   const [featuredLink, ...otherLinks] = bioLinks
   const [isShareOpen, setIsShareOpen] = useState(false)
   const shareButtonRef = useRef<HTMLButtonElement>(null)
@@ -131,12 +135,13 @@ export function LinksPage() {
             </div>
           </header>
 
-          {/* After the header in reading order (name first), pinned top-right visually. */}
+          {/* After the header in reading order (name first), pinned top-left / top-right visually. */}
+          <LanguageSwitcher className="absolute top-1 left-0" />
           <button
             ref={shareButtonRef}
             type="button"
             onClick={() => setIsShareOpen(true)}
-            aria-label="Compartilhar página de links"
+            aria-label={t.linksPage.shareButtonAria}
             aria-haspopup="dialog"
             aria-expanded={isShareOpen}
             className="absolute top-0 right-0 grid size-11 place-items-center rounded-full border border-line bg-panel text-ink shadow-xs transition-[translate,background-color,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-card"
@@ -144,7 +149,7 @@ export function LinksPage() {
             <FaIcon icon={faArrowUpFromBracket} className="size-4" />
           </button>
 
-          <nav aria-label="Links de Larissa Cristina Benedito" className="flex flex-col gap-3">
+          <nav aria-label={t.linksPage.navAriaLabel(linksProfile.name)} className="flex flex-col gap-3">
             {featuredLink && (
               <ul className="grid grid-cols-2 gap-3">
                 <li className={featuredLink.wide ? 'col-span-2' : undefined}>
@@ -154,7 +159,7 @@ export function LinksPage() {
             )}
 
             <h2 id="links-onde-encontrar" className="pt-1 text-center text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-              Onde me encontrar
+              {t.linksPage.whereToFindMe}
             </h2>
 
             <ul aria-labelledby="links-onde-encontrar" className="grid grid-cols-2 gap-3">
@@ -171,10 +176,12 @@ export function LinksPage() {
               titleId="links-contact-title"
               title={
                 <>
-                  Prefere um <span className="text-primary">e-mail</span>?
+                  {t.linksPage.emailCalloutPrefix}
+                  <span className="text-primary">{t.linksPage.emailCalloutHighlight}</span>
+                  {t.linksPage.emailCalloutSuffix}
                 </>
               }
-              description="Para oportunidades, parcerias ou só um oi."
+              description={t.linksPage.emailCalloutDescription}
             />
           </section>
 

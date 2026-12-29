@@ -1,4 +1,5 @@
 import { socialLinks } from '../../data/site'
+import { useI18n } from '../../i18n'
 import type { SocialNetwork } from '../../types'
 import { ExternalLink } from './ExternalLink'
 import { SocialIcon } from './SocialIcon'
@@ -14,8 +15,10 @@ const hoverBrandClasses: Record<SocialNetwork, string> = {
 
 /** Row of round white icon buttons (used in the profile and the footer). */
 export function SocialLinks() {
+  const { t } = useI18n()
+
   return (
-    <ul className="flex flex-wrap justify-center gap-3" aria-label="Redes sociais">
+    <ul className="flex flex-wrap justify-center gap-3" aria-label={t.socialLinks.listAriaLabel}>
       {socialLinks.map((link) => (
         <li key={link.network}>
           <Tooltip label={link.label}>

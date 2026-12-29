@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore, type MouseEvent } from 'react'
 import { getProjectBySlugOrId } from '../data/content'
-import { applyDocumentSeo, resolveSeoForRoute } from '../data/seo'
+import { applyDocumentSeo, resolveSeoForRoute, type SeoResolutionContext } from '../data/seo'
 import type { ShowcaseSectionId } from '../types'
 
 const CANONICAL_PROJECT_PREFIX = '/projetos/'
@@ -196,7 +196,7 @@ export function handleSpaLinkClick(event: MouseEvent<HTMLAnchorElement>) {
  * Client-side route state backed by real URLs (`/projetos/<slug>`),
  * with legacy `/projeto/<id>` and `#/projeto/<id>` support.
  */
-export function useAppRoute(initialPath?: string): AppRoute {
+export function useAppRoute(initialPath?: string, seoContext?: SeoResolutionContext): AppRoute {
   const routeKey = useSyncExternalStore(
     subscribe,
     () => getRouteSnapshotKey(),
@@ -204,6 +204,9 @@ export function useAppRoute(initialPath?: string): AppRoute {
     () => (initialPath !== undefined ? getRouteSnapshotKey(initialPath, '', '') : getRouteSnapshotKey()),
   )
   const activeRoute = parseSnapshotKey(routeKey)
+  const locale = seoContext?.locale
+  const bundle = seoContext?.bundle
+  const projects = seoContext?.projects
 
   useEffect(() => {
     const currentRoute = parseAppRoute()
@@ -211,7 +214,11 @@ export function useAppRoute(initialPath?: string): AppRoute {
       window.history.replaceState(null, '', currentRoute.canonicalPath)
     }
 
-    applyDocumentSeo(resolveSeoForRoute(currentRoute, window.location.pathname))
+    applyDocumentSeo(resolveSeoForRoute(currentRoute, window.location.pathname, { locale, bundle, projects }))
+  }, [routeKey, locale, bundle, projects])
+
+  useEffect(() => {
+    const currentRoute = parseAppRoute()
 
     if (currentRoute) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })

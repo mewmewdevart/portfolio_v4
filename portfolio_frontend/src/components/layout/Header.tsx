@@ -1,9 +1,10 @@
 import { useEffect, useState, type MouseEvent } from 'react'
-import { getProjectById, getSectionIdForCategory } from '../../data/content'
-import { navItems } from '../../data/site'
+import { getSectionIdForCategory } from '../../data/content'
 import { handleSpaLinkClick, useAppRoute } from '../../hooks/useProjectRoute'
+import { useI18n } from '../../i18n'
 import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
+import { LanguageSwitcher } from '../ui/LanguageSwitcher'
 import { Logo } from './Logo'
 
 interface HeaderProps {
@@ -13,6 +14,8 @@ interface HeaderProps {
 export function Header({ initialPath }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrollSection, setScrollSection] = useState<string>('')
+  const { t, data, getProjectById } = useI18n()
+  const { navItems } = data
   const activeRoute = useAppRoute(initialPath)
 
   useEffect(() => {
@@ -76,7 +79,7 @@ export function Header({ initialPath }: HeaderProps) {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', handleScroll)
     }
-  }, [activeRoute])
+  }, [activeRoute, navItems])
 
   const routeSection =
     activeRoute?.type === 'project'
@@ -110,11 +113,11 @@ export function Header({ initialPath }: HeaderProps) {
     <>
       <header className="fixed inset-x-0 top-0 z-40 bg-gradient-to-b from-panel via-panel/90 to-panel/0 backdrop-blur-[2px]">
         <Container width="narrow" className="relative flex h-[62px] items-center justify-between">
-          <a href="/" aria-label="Ir para o início" onClick={handleNavClick} className="rounded-md px-1">
+          <a href="/" aria-label={t.header.homeAriaLabel} onClick={handleNavClick} className="rounded-md px-1">
             <Logo />
           </a>
 
-          <nav aria-label="Navegação principal" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+          <nav aria-label={t.header.mainNavLabel} className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
             <ul className="flex items-center gap-6 xl:gap-10">
               {navItems.map((item) => {
                 const sectionAnchor = `#${item.href.replace(/^\/?#/, '')}`
@@ -140,9 +143,10 @@ export function Header({ initialPath }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitcher />
             <span className="hidden lg:inline-flex">
               <ButtonLink href="#contato" size="md" onClick={handleContactClick}>
-                Vamos conversar
+                {t.header.contactCta}
               </ButtonLink>
             </span>
             <button
@@ -150,7 +154,7 @@ export function Header({ initialPath }: HeaderProps) {
               className="grid size-11 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-page lg:hidden"
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
-              aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-label={isMenuOpen ? t.header.closeMenu : t.header.openMenu}
               onClick={() => setIsMenuOpen((open) => !open)}
             >
               <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -163,7 +167,7 @@ export function Header({ initialPath }: HeaderProps) {
 
       <nav
         id="mobile-menu"
-        aria-label="Navegação principal (mobile)"
+        aria-label={t.header.mobileNavLabel}
         hidden={!isMenuOpen}
         className="fixed inset-x-0 top-[62px] bottom-0 z-40 flex flex-col items-center justify-center bg-panel/96 backdrop-blur-md lg:hidden"
       >
@@ -191,7 +195,7 @@ export function Header({ initialPath }: HeaderProps) {
               onClick={handleContactClick}
               className="block rounded-full px-8 py-3 text-base font-medium tracking-[0.25em] text-ink uppercase transition-colors hover:bg-page"
             >
-              Vamos conversar
+              {t.header.contactCta}
             </a>
           </li>
         </ul>

@@ -107,55 +107,79 @@ export function getSectionIdForCategory(category: ProjectCategory): ShowcaseSect
   return category
 }
 
-/** Todas as seções ativas com a lista completa de projetos priorizados (usada em `/projetos` e no `llms.txt`). */
-export const allShowcaseSections: ShowcaseSectionConfig[] = [
-  {
-    id: 'desenvolvimento',
+export type SectionMetaMap = Record<ShowcaseSectionId, { title: string; subtitle: string }>
+
+const DEFAULT_SECTION_META: SectionMetaMap = {
+  desenvolvimento: {
     title: 'Desenvolvimento',
     subtitle: 'Projetos web e de software',
-    effect: 'wipe',
-    tone: 'muted',
-    items: prioritizeShowcaseItems(projectsData.desenvolvimento.map(mapProjectToShowcaseItem)),
   },
-  {
-    id: 'design',
+  design: {
     title: 'Design',
     subtitle: 'Interfaces e identidade visual',
-    effect: 'wipe',
-    tone: 'white',
-    items: prioritizeShowcaseItems(projectsData.design.map(mapProjectToShowcaseItem)),
   },
-  {
-    id: 'oss',
+  oss: {
     title: 'OSS',
     subtitle: 'Código aberto e comunidade',
-    effect: 'wipe',
-    tone: 'muted',
-    items: prioritizeShowcaseItems(projectsData.oss.map(mapProjectToShowcaseItem)),
   },
-  // Pausado temporariamente: manutenção da seção de Blog suspensa
-  // {
-  //   id: 'blog',
-  //   title: 'Blog',
-  //   subtitle: 'Artigos, conquistas e experimentos',
-  //   effect: 'wipe',
-  //   tone: 'white',
-  //   items: projectsData.blog.map(mapProjectToShowcaseItem),
-  // },
-]
+  blog: {
+    title: 'Blog',
+    subtitle: 'Artigos, conquistas e experimentos',
+  },
+}
+
+/** Constrói todas as seções ativas a partir de um conjunto de projetos e textos de seção (usado pelo i18n dinâmico). */
+export function buildAllShowcaseSections(
+  data: ProjectsBySection,
+  meta: SectionMetaMap = DEFAULT_SECTION_META,
+): ShowcaseSectionConfig[] {
+  return [
+    {
+      id: 'desenvolvimento',
+      title: meta.desenvolvimento.title,
+      subtitle: meta.desenvolvimento.subtitle,
+      effect: 'wipe',
+      tone: 'muted',
+      items: prioritizeShowcaseItems(data.desenvolvimento.map(mapProjectToShowcaseItem)),
+    },
+    {
+      id: 'design',
+      title: meta.design.title,
+      subtitle: meta.design.subtitle,
+      effect: 'wipe',
+      tone: 'white',
+      items: prioritizeShowcaseItems(data.design.map(mapProjectToShowcaseItem)),
+    },
+    {
+      id: 'oss',
+      title: meta.oss.title,
+      subtitle: meta.oss.subtitle,
+      effect: 'wipe',
+      tone: 'muted',
+      items: prioritizeShowcaseItems(data.oss.map(mapProjectToShowcaseItem)),
+    },
+  ]
+}
+
+export function buildHomeShowcaseSections(sections: ShowcaseSectionConfig[]): ShowcaseSectionConfig[] {
+  return sections.map((section) => ({
+    ...section,
+    items: section.items.slice(0, MAX_SECTION_ITEMS),
+    totalCount: section.items.length,
+  }))
+}
+
+/** Todas as seções ativas com a lista completa de projetos priorizados (usada em `/projetos` e no `llms.txt`). */
+export const allShowcaseSections: ShowcaseSectionConfig[] = buildAllShowcaseSections(projectsData)
 
 /** Seções da Home, limitadas a `MAX_SECTION_ITEMS` (6) cards por seção, mantendo `totalCount` para o botão "Ver mais". */
-export const showcaseSections: ShowcaseSectionConfig[] = allShowcaseSections.map((section) => ({
-  ...section,
-  items: section.items.slice(0, MAX_SECTION_ITEMS),
-  totalCount: section.items.length,
-}))
+export const showcaseSections: ShowcaseSectionConfig[] = buildHomeShowcaseSections(allShowcaseSections)
 
 /** Todos os projetos ativos (incluindo os que aparecem além dos 6 primeiros da Home). */
 export const allProjects: ShowcaseItem[] = allShowcaseSections.flatMap((section) => section.items)
 
-export function getProjectById(id: string): ShowcaseItem | undefined {
-  return allProjects.find((project) => project.id === id)
+export function getProjectById(id: string, projects: ShowcaseItem[] = allProjects): ShowcaseItem | undefined {
+  return projects.find((project) => project.id === id)
 }
 
 /** IDs e slugs antigos; mantidos para que links antigos (/projeto/<id> e /projetos/<slug-antigo>) abram na URL canônica. */
@@ -197,14 +221,17 @@ export function getRelatedProjects(project: ShowcaseItem, limit = 3): ShowcaseIt
   return allProjects.filter((item) => item.categoria === project.categoria && item.id !== project.id).slice(0, limit)
 }
 
-export function getAdjacentProjects(id: string): { prev: ShowcaseItem | null; next: ShowcaseItem | null } {
-  const index = allProjects.findIndex((project) => project.id === id)
+export function getAdjacentProjects(
+  id: string,
+  projects: ShowcaseItem[] = allProjects,
+): { prev: ShowcaseItem | null; next: ShowcaseItem | null } {
+  const index = projects.findIndex((project) => project.id === id)
   if (index === -1) return { prev: null, next: null }
-  if (allProjects.length < 2) return { prev: null, next: null }
+  if (projects.length < 2) return { prev: null, next: null }
   // Circular, so the last case still points readers to another project instead of a dead end.
-  const count = allProjects.length
+  const count = projects.length
   return {
-    prev: allProjects[(index - 1 + count) % count],
-    next: allProjects[(index + 1) % count],
+    prev: projects[(index - 1 + count) % count],
+    next: projects[(index + 1) % count],
   }
 }

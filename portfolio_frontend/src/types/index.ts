@@ -11,7 +11,7 @@ export interface ExperienceItem {
   organization: string
   location?: string
   /** Formato de trabalho, exibido como selo ao lado da empresa. */
-  workMode?: 'Híbrido' | 'Remoto' | 'Presencial'
+  workMode?: 'Híbrido' | 'Remoto' | 'Presencial' | 'Hybrid' | 'Remote' | 'On-site'
   /** Frase curta sempre visível, mesmo com o item fechado. */
   summary: string
   details: string[]

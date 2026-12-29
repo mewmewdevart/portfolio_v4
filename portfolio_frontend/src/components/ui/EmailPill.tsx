@@ -4,6 +4,7 @@ import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope'
 import { faPaperPlane } from '@fortawesome/free-solid-svg-icons/faPaperPlane'
 import { siteConfig } from '../../data/site'
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard'
+import { useI18n } from '../../i18n'
 import { FaIcon } from './ShareLinksModal'
 
 interface EmailPillProps {
@@ -25,6 +26,7 @@ const actionClasses =
  * Both variants ship in the prerendered HTML and CSS picks one, so nothing jumps after load.
  */
 export function EmailPill({ className = '' }: EmailPillProps) {
+  const { t } = useI18n()
   const { copyState, copied, copy } = useCopyToClipboard()
   const { email } = siteConfig
   const [user, domain] = email.split('@')
@@ -53,28 +55,30 @@ export function EmailPill({ className = '' }: EmailPillProps) {
       <button
         type="button"
         onClick={() => copy(email)}
-        aria-label={copied ? 'E-mail copiado' : `Copiar e-mail ${email}`}
+        aria-label={copied ? t.emailPill.copiedAria : t.emailPill.copyAria(email)}
         className={`${actionClasses} inline-flex pointer-coarse:hidden ${
           copied ? 'bg-primary text-white' : 'bg-secondary-soft text-ink hover:bg-secondary'
         }`}
       >
         <FaIcon icon={copied ? faCheck : faCopy} className="size-3.5" />
         {/* Icon-only below sm so the address fits on one line; aria-label keeps the name. */}
-        <span className="hidden sm:inline">{copied ? 'Copiado!' : copyState === 'error' ? 'Não copiou' : 'Copiar'}</span>
+        <span className="hidden sm:inline">
+          {copied ? t.emailPill.copied : copyState === 'error' ? t.emailPill.copyError : t.emailPill.copy}
+        </span>
       </button>
       <a
         href={`mailto:${email}`}
-        aria-label={`Enviar e-mail para ${email}`}
+        aria-label={t.emailPill.sendAria(email)}
         className={`${actionClasses} hidden bg-secondary-soft text-ink hover:bg-secondary pointer-coarse:inline-flex`}
       >
         <FaIcon icon={faPaperPlane} className="size-3.5" />
-        <span className="hidden sm:inline">Enviar</span>
+        <span className="hidden sm:inline">{t.emailPill.send}</span>
       </a>
       <span role="status" className="sr-only">
         {copied
-          ? 'E-mail copiado para a área de transferência.'
+          ? t.emailPill.statusCopied
           : copyState === 'error'
-            ? 'Não foi possível copiar automaticamente. Selecione o e-mail para copiar.'
+            ? t.emailPill.statusError
             : ''}
       </span>
     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { getAdjacentProjects, getProjectById, getSectionIdForCategory, sectionLabels, showcaseSectionTitles } from '../../data/content'
+import { getSectionIdForCategory } from '../../data/content'
 import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
+import { useI18n } from '../../i18n'
 import type { ProjectKind } from '../../types'
 import { Container } from '../ui/Container'
 import { ExternalIcon, ExternalLink } from '../ui/ExternalLink'
@@ -16,16 +17,7 @@ const DETAIL_BADGE_CLASSES: Record<ProjectKind, string> = {
   Estudo: 'border border-line bg-panel text-ink-soft',
 }
 
-const TOC_LABELS = {
-  sobre: 'Sobre o projeto',
-  desafio: 'O desafio',
-  decisoes: 'Decisões',
-  telas: 'Telas & recursos',
-  entregas: 'Entregas',
-  aprendizados: 'O que aprendi',
-} as const
-
-type TocId = keyof typeof TOC_LABELS
+type TocId = 'sobre' | 'desafio' | 'decisoes' | 'telas' | 'entregas' | 'aprendizados'
 
 interface LightboxImage {
   src: string
@@ -44,6 +36,7 @@ function ProjectImageLightbox({
   onClose: () => void
   returnFocusTo: HTMLElement | null
 }) {
+  const { t } = useI18n()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -83,7 +76,7 @@ function ProjectImageLightbox({
       <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
         <div className="min-w-0">
           <h2 id="project-lightbox-title" className="text-sm font-bold text-ink sm:text-base">
-            {image.titulo || 'Prévia da interface'}
+            {image.titulo || t.projectDetail.lightbox.defaultTitle}
           </h2>
           <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{image.legenda || image.alt}</p>
         </div>
@@ -91,7 +84,7 @@ function ProjectImageLightbox({
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
-          aria-label="Fechar visualização ampliada"
+          aria-label={t.projectDetail.lightbox.closeAriaLabel}
           className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-page text-sm font-bold text-ink transition-colors hover:border-ink/25 hover:bg-bubble/70"
         >
           ✕
@@ -161,6 +154,7 @@ interface ProjectDetailPageProps {
 
 /** Minimalist, focused project detail page with full-width hero image, 2-column editorial layout, and pager. */
 export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
+  const { t, getProjectById, getAdjacentProjects } = useI18n()
   const project = getProjectById(projectId)
   const [lightboxState, setLightboxState] = useState<{ image: LightboxImage; trigger: HTMLElement | null } | null>(null)
   const heroImageSrc = project?.image || project?.tabletImage
@@ -193,10 +187,10 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
     return (
       <section className="bg-page pt-[120px] pb-24">
         <Container className="max-w-[740px] text-center">
-          <p className="text-xs font-medium tracking-[0.2em] text-ink-muted uppercase">404 · Projeto</p>
-          <h1 className="mt-3 text-2xl font-bold text-ink sm:text-3xl">Projeto não encontrado</h1>
+          <p className="text-xs font-medium tracking-[0.2em] text-ink-muted uppercase">{t.projectDetail.notFoundEyebrow}</p>
+          <h1 className="mt-3 text-2xl font-bold text-ink sm:text-3xl">{t.projectDetail.notFoundTitle}</h1>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-            O identificador informado não corresponde a nenhum item publicado no portfólio.
+            {t.projectDetail.notFoundDescription}
           </p>
           <a
             href="/#desenvolvimento"
@@ -204,7 +198,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-7 text-sm font-bold tracking-wider text-white shadow-raised transition-[background-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-px hover:bg-ink/85 hover:shadow-raised-hover active:translate-y-0"
           >
             <span aria-hidden="true">←</span>
-            Voltar para os projetos
+            {t.projectDetail.notFoundBackCta}
           </a>
         </Container>
       </section>
@@ -212,8 +206,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
   }
 
   const sectionId = getSectionIdForCategory(project.categoria)
-  const categoryLabel = sectionLabels[project.categoria]
-  const sectionTitle = showcaseSectionTitles[sectionId]
+  const categoryLabel = t.showcase.sectionLabels[project.categoria]
+  const sectionTitle = t.showcase.sectionMeta[sectionId].title
+  const kindLabel = t.showcase.projectKinds[project.tipo]
   const sectionHref = `/#${sectionId}`
   const { prev, next } = getAdjacentProjects(project.id)
   const relatedVersions = project.relatedIds
@@ -226,11 +221,11 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
     <div className="bg-page pt-[90px] pb-20 sm:pt-[104px] sm:pb-24">
       <Container className="grid gap-y-8 sm:gap-y-10">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb">
+        <nav aria-label={t.projectDetail.breadcrumbLabel}>
           <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-soft">
             <li>
               <a href="/" onClick={handleSpaLinkClick} className="transition-colors hover:text-ink">
-                Início
+                {t.projectDetail.breadcrumbHome}
               </a>
             </li>
             <li aria-hidden="true" className="text-ink-muted">
@@ -279,9 +274,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
             </h1>
             <p className="max-w-[780px] text-sm leading-relaxed text-ink-soft sm:text-base">{project.subtitle}</p>
 
-            <ul aria-label="Categoria e tecnologias do projeto" className="flex flex-wrap items-center gap-1.5 pt-1">
+            <ul aria-label={t.projectDetail.categoryAndTechLabel} className="flex flex-wrap items-center gap-1.5 pt-1">
               <li className={`rounded-[6px] px-2.5 py-1 text-xs font-bold ${DETAIL_BADGE_CLASSES[project.tipo]}`}>
-                {project.tipo}
+                {kindLabel}
               </li>
               {project.awardBadge && (
                 <li className="rounded-[6px] bg-secondary-soft px-2.5 py-1 text-xs font-bold text-ink">
@@ -297,7 +292,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
 
             {project.results.length > 0 && (
               <dl
-                aria-label="Resultados do projeto"
+                aria-label={t.projectDetail.resultsLabel}
                 className="grid grid-cols-2 gap-x-6 gap-y-7 border-y border-line py-7 sm:flex sm:flex-wrap sm:gap-x-0"
               >
                 {project.results.map((result) => (
@@ -321,7 +316,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               {project.description.length > 0 && (
                 <section id="sobre" tabIndex={-1} aria-labelledby="project-overview-heading">
                   <h2 id="project-overview-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-                    Sobre o projeto
+                    {t.projectDetail.sections.overview}
                   </h2>
                   <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.description.map((paragraph) => (
@@ -331,7 +326,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   {project.toolGroups.length > 0 && (
                     <div className="mt-6 space-y-4 rounded-tile bg-panel p-5 shadow-card">
                       <h3 className="text-xs font-bold tracking-[0.12em] text-ink-muted uppercase">
-                        Ferramentas utilizadas
+                        {t.projectDetail.sections.toolsUsed}
                       </h3>
                       <div className="space-y-4">
                         {project.toolGroups.map((group) => (
@@ -368,7 +363,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               {problemParagraphs.length > 0 && (
                 <section id="desafio" tabIndex={-1} aria-labelledby="project-problem-heading" className="border-t border-line pt-8">
                   <h2 id="project-problem-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-                    O desafio
+                    {t.projectDetail.sections.problem}
                   </h2>
                   <p className="mt-3.5 text-base leading-relaxed font-medium text-ink sm:text-lg"><InlineMarkdown text={problemParagraphs[0]} /></p>
                   {problemParagraphs.length > 1 && (
@@ -384,7 +379,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               {project.decisions.length > 0 && (
                 <section id="decisoes" tabIndex={-1} aria-labelledby="project-decisions-heading" className="border-t border-line pt-8">
                   <h2 id="project-decisions-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-                    Decisões
+                    {t.projectDetail.sections.decisions}
                   </h2>
                   <ol className="mt-3.5 space-y-4">
                     {project.decisions.map((decision, index) => (
@@ -398,7 +393,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                         {decision.contexto && <p className="mt-2 text-sm leading-relaxed text-ink-soft"><InlineMarkdown text={decision.contexto} /></p>}
                         {decision.alternativas && decision.alternativas.length > 0 && (
                           <div className="mt-3">
-                            <p className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Considerado</p>
+                            <p className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">{t.projectDetail.sections.considered}</p>
                             <ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-ink-soft">
                               {decision.alternativas.map((option) => (
                                 <li key={option} className="flex items-start gap-2.5">
@@ -410,7 +405,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                           </div>
                         )}
                         <div className="mt-3 rounded-[10px] bg-page px-4 py-3">
-                          <p className="text-xs font-bold tracking-[0.04em] text-primary-text uppercase">Escolha</p>
+                          <p className="text-xs font-bold tracking-[0.04em] text-primary-text uppercase">{t.projectDetail.sections.choice}</p>
                           <p className="mt-1 text-sm leading-relaxed text-ink"><InlineMarkdown text={decision.escolha} /></p>
                         </div>
                         {decision.imagem && (
@@ -428,7 +423,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                                   event.currentTarget,
                                 )
                               }
-                              aria-label={`Ampliar imagem: ${decision.imagem.alt}`}
+                              aria-label={t.projectDetail.lightbox.zoomImageAria(decision.imagem.alt)}
                               className="group block w-full overflow-hidden rounded-[10px] border border-line/80 bg-page text-left transition-shadow duration-200 hover:shadow-card"
                             >
                               <img
@@ -453,7 +448,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               {showcaseScreens.length > 0 && (
                 <section id="telas" tabIndex={-1} aria-labelledby="project-screens-heading" className="border-t border-line pt-8">
                   <h2 id="project-screens-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-                    Telas & recursos em destaque
+                    {t.projectDetail.sections.screens}
                   </h2>
                   <div
                     className={`mt-3.5 grid grid-cols-1 gap-4 ${
@@ -475,7 +470,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                               event.currentTarget,
                             )
                           }
-                          aria-label={`Ampliar imagem: ${screen.titulo || screen.alt}`}
+                          aria-label={t.projectDetail.lightbox.zoomImageAria(screen.titulo || screen.alt)}
                           className="group relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line/80 bg-page text-left"
                         >
                           <img
@@ -508,7 +503,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   className={project.description.length > 0 ? 'border-t border-line pt-8' : undefined}
                 >
                   <h2 id="project-highlights-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-                    Principais entregas & decisões técnicas
+                    {t.projectDetail.sections.highlights}
                   </h2>
                   <ul className="mt-3.5 space-y-3 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.highlights.map((highlight) => (
@@ -524,7 +519,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               {project.reflection.length > 0 && (
                 <section id="aprendizados" tabIndex={-1} aria-labelledby="project-reflection-heading" className="border-t border-line pt-8">
                   <h2 id="project-reflection-heading" className="text-xs font-bold tracking-[0.18em] text-ink-muted uppercase">
-                    O que aprendi
+                    {t.projectDetail.sections.reflection}
                   </h2>
                   <div className="mt-3.5 space-y-4 text-sm leading-relaxed text-ink sm:text-[15px]">
                     {project.reflection.map((paragraph) => (
@@ -535,11 +530,11 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               )}
             </div>
 
-            <aside aria-label="Informações e links do projeto" className="space-y-6 rounded-tile bg-panel p-6 shadow-card lg:sticky lg:top-24">
+            <aside aria-label={t.projectDetail.meta.asideLabel} className="space-y-6 rounded-tile bg-panel p-6 shadow-card lg:sticky lg:top-24">
               {tocIds.length > 1 && (
                 <nav aria-labelledby="project-toc-heading" className="hidden border-b border-line pb-5 lg:block">
                   <h2 id="project-toc-heading" className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">
-                    Nesta página
+                    {t.projectDetail.toc.heading}
                   </h2>
                   <ol className="mt-2.5 space-y-0.5 border-l border-line">
                     {tocIds.map((id) => {
@@ -559,7 +554,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                                 : 'border-transparent font-medium text-ink-soft hover:text-ink'
                             }`}
                           >
-                            {TOC_LABELS[id]}
+                            {t.projectDetail.toc[id]}
                           </a>
                         </li>
                       )
@@ -571,25 +566,25 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
                 {project.context && (
                   <div>
-                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Contexto</dt>
+                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">{t.projectDetail.meta.context}</dt>
                     <dd className="mt-0.5 text-sm font-medium text-ink">{project.context}</dd>
                   </div>
                 )}
                 {project.role && (
                   <div>
-                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Meu papel</dt>
+                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">{t.projectDetail.meta.role}</dt>
                     <dd className="mt-0.5 text-sm font-medium text-ink">{project.role}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Categoria</dt>
+                  <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">{t.projectDetail.meta.category}</dt>
                   <dd className="mt-0.5 text-sm font-medium text-ink">
-                    {categoryLabel} · {project.tipo}
+                    {categoryLabel} · {kindLabel}
                   </dd>
                 </div>
                 {project.year && (
                   <div>
-                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Ano</dt>
+                    <dt className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">{t.projectDetail.meta.year}</dt>
                     <dd className="mt-0.5 text-sm font-medium text-ink">{project.year}</dd>
                   </div>
                 )}
@@ -602,7 +597,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                       href={project.linkProjeto}
                       className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-bold tracking-wide text-white shadow-raised transition-[background-color,box-shadow] duration-200 ease-out hover:bg-ink/85 hover:shadow-raised-hover"
                     >
-                      Ver projeto
+                      {t.projectDetail.meta.viewProject}
                       <ExternalIcon className="size-3.5" />
                     </ExternalLink>
                   )}
@@ -615,7 +610,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                           : 'bg-ink text-white shadow-raised hover:bg-ink/90'
                       }`}
                     >
-                      Ver código
+                      {t.projectDetail.meta.viewCode}
                       <ExternalIcon className="size-3.5" />
                     </ExternalLink>
                   )}
@@ -624,7 +619,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
 
               {project.extraLinks.length > 0 && (
                 <div className="border-t border-line pt-5">
-                  <h2 className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">Projetos & demos</h2>
+                  <h2 className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">{t.projectDetail.meta.extraLinks}</h2>
                   <ul className="mt-2.5 space-y-2">
                     {project.extraLinks.map((extra) => (
                       <li key={extra.url}>
@@ -644,7 +639,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               {relatedVersions.length > 0 && (
                 <nav aria-labelledby="project-related-heading" className="border-t border-line pt-5">
                   <h2 id="project-related-heading" className="text-xs font-bold tracking-[0.04em] text-ink-muted uppercase">
-                    Veja também
+                    {t.projectDetail.meta.seeAlso}
                   </h2>
                   <ul className="mt-2.5 space-y-2">
                     {relatedVersions.map((item) => (
@@ -656,7 +651,9 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                         >
                           <span className="min-w-0">
                             <span className="block text-xs font-medium text-ink-muted">
-                              {item.format ? `${sectionLabels[item.categoria]} · ${item.format}` : sectionLabels[item.categoria]}
+                              {item.format
+                                ? `${t.showcase.sectionLabels[item.categoria]} · ${item.format}`
+                                : t.showcase.sectionLabels[item.categoria]}
                             </span>
                             <span className="block text-sm font-bold text-ink">{item.title}</span>
                           </span>
@@ -678,7 +675,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
 
         {/* Navegação inferior: próximo projeto em destaque + anterior / voltar à lista */}
         <nav
-          aria-label="Navegação entre projetos"
+          aria-label={t.projectDetail.pager.navLabel}
           className="grid grid-cols-1 gap-4 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-stretch"
         >
           <div className="order-2 flex flex-col justify-center gap-3 md:order-1">
@@ -695,7 +692,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                   ←
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[11px] tracking-[0.08em] text-ink-muted uppercase">Anterior</span>
+                  <span className="block text-[11px] tracking-[0.08em] text-ink-muted uppercase">{t.projectDetail.pager.previous}</span>
                   <span className="block truncate">{prev.title}</span>
                 </span>
               </a>
@@ -705,7 +702,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
               onClick={handleSpaLinkClick}
               className="inline-flex h-11 w-fit items-center justify-center rounded-full bg-panel px-6 text-xs font-bold text-ink shadow-xs transition-colors duration-200 hover:bg-bubble/70"
             >
-              Voltar para {sectionTitle}
+              {t.projectDetail.pager.backToSection(sectionTitle)}
             </a>
           </div>
 
@@ -731,7 +728,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 )}
               </span>
               <span className="flex min-w-0 flex-col justify-center gap-1.5 p-5 sm:p-6">
-                <span className="text-xs font-bold tracking-[0.08em] text-primary-text uppercase">Próximo projeto</span>
+                <span className="text-xs font-bold tracking-[0.08em] text-primary-text uppercase">{t.projectDetail.pager.nextProject}</span>
                 <span className="flex items-center justify-between gap-4">
                   <span className="min-w-0 text-lg leading-snug font-bold text-ink sm:text-xl">{next.title}</span>
                   <span
@@ -743,7 +740,7 @@ export function ProjectDetailPage({ projectId }: ProjectDetailPageProps) {
                 </span>
                 {next.format && (
                   <span className="text-xs font-medium text-ink-muted">
-                    {sectionLabels[next.categoria]} · {next.format}
+                    {t.showcase.sectionLabels[next.categoria]} · {next.format}
                   </span>
                 )}
               </span>

@@ -6,7 +6,8 @@ import { faPalette } from '@fortawesome/free-solid-svg-icons/faPalette'
 import { faPenNib } from '@fortawesome/free-solid-svg-icons/faPenNib'
 import { faTerminal } from '@fortawesome/free-solid-svg-icons/faTerminal'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { mascotMessages, siteConfig } from '../../data/site'
+import { siteConfig } from '../../data/site'
+import { useI18n } from '../../i18n'
 import { prefersReducedMotion, useIsomorphicLayoutEffect } from '../../lib/motion'
 
 function useIsTouchDevice() {
@@ -35,8 +36,6 @@ const SPAM_CLICKS = 5
 const SPAM_WINDOW_MS = 2000
 /** How long the mascot ignores clicks while grumpy. */
 const GRUMPY_MS = 4500
-const GRUMPY_MESSAGE = 'Ei, calma! Não precisa apertar tantas vezes seguidas 😾'
-const CALM_MESSAGE = 'Pronto, passou. Pode clicar de novo, mas com calma 😺'
 
 const BURST_ICONS: readonly BurstIconSpec[] = [
   { id: 'code', icon: faCode, left: '20%', top: '26%', spin: 90, tilt: -14 },
@@ -48,12 +47,14 @@ const BURST_ICONS: readonly BurstIconSpec[] = [
 ]
 
 export function HeroSection() {
+  const { t, data } = useI18n()
+  const { mascotMessages } = data
   const scope = useRef<HTMLElement>(null)
   const [messageIndex, setMessageIndex] = useState(0)
   const [isSparkling, setIsSparkling] = useState(false)
   const sparkleTimerRef = useRef<number | undefined>(undefined)
   const [isGrumpy, setIsGrumpy] = useState(false)
-  const [overrideMessage, setOverrideMessage] = useState<string | null>(null)
+  const [overrideKind, setOverrideKind] = useState<'grumpy' | 'calm' | null>(null)
   const clickTimesRef = useRef<number[]>([])
   const grumpyTimerRef = useRef<number | undefined>(undefined)
   const isTouch = useIsTouchDevice()
@@ -253,7 +254,7 @@ export function HeroSection() {
     clickTimesRef.current = []
     setIsGrumpy(true)
     setIsSparkling(false)
-    setOverrideMessage(GRUMPY_MESSAGE)
+    setOverrideKind('grumpy')
     animateBubblePop(550)
 
     const mascotEl = scope.current?.querySelector<HTMLElement>('[data-mascot]')
@@ -273,7 +274,7 @@ export function HeroSection() {
 
     grumpyTimerRef.current = window.setTimeout(() => {
       setIsGrumpy(false)
-      setOverrideMessage(CALM_MESSAGE)
+      setOverrideKind('calm')
       animateBubblePop(550)
       if (!prefersReducedMotion()) sparkle(1200)
     }, GRUMPY_MS)
@@ -292,7 +293,7 @@ export function HeroSection() {
       return
     }
 
-    setOverrideMessage(null)
+    setOverrideKind(null)
     setMessageIndex((index) => (index + 1) % mascotMessages.length)
     if (prefersReducedMotion()) return
 
@@ -318,8 +319,15 @@ export function HeroSection() {
     animateBubblePop(450)
   }
 
+  const activeBubbleMessage =
+    overrideKind === 'grumpy'
+      ? t.hero.grumpyMessage
+      : overrideKind === 'calm'
+        ? t.hero.calmMessage
+        : mascotMessages[messageIndex % mascotMessages.length]
+
   return (
-    <section ref={scope} id="inicio" aria-label="Apresentação visual">
+    <section ref={scope} id="inicio" aria-label={t.hero.sectionAriaLabel}>
       <div data-hero-card className="relative mx-auto grid h-[250px] max-w-[740px] place-items-center overflow-hidden rounded-card bg-page sm:h-[300px] xl:h-[325px]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {BURST_ICONS.map(({ id, icon, left, top, tilt }) => {
@@ -355,7 +363,7 @@ export function HeroSection() {
             role="status"
             className="relative mb-6 min-w-0 max-w-[240px] origin-bottom-right rounded-control bg-bubble px-3 py-1.5 text-xs leading-snug font-bold text-ink sm:mb-8 sm:max-w-[270px] sm:px-4 sm:py-2.5 sm:leading-relaxed"
           >
-            {overrideMessage ?? mascotMessages[messageIndex]}
+            {activeBubbleMessage}
             <svg aria-hidden="true" viewBox="0 0 12 14" className="absolute right-[-9px] bottom-2.5 h-3 w-2.5 fill-bubble sm:right-[-10px] sm:h-3.5 sm:w-3">
               <path d="M0 0 C4 4 8 6 12 8 C7 9 3 11 0 14 Z" />
             </svg>
@@ -366,18 +374,14 @@ export function HeroSection() {
               aria-hidden="true"
               className="mb-1 mr-1 rounded-full bg-panel/90 px-2.5 py-0.5 text-xs font-medium tracking-wide text-ink-soft"
             >
-              {isTouch ? 'Toque em mim' : '~ Clique em mim'}
+              {isTouch ? t.hero.hintTouch : t.hero.hintClick}
             </span>
             <button
               type="button"
               data-mascot
               onClick={handleMascotClick}
               aria-disabled={isGrumpy || undefined}
-              aria-label={
-                isGrumpy
-                  ? 'Mascote gato bravo: aguarde alguns segundos para clicar de novo'
-                  : 'Mascote gato: clique para trocar a mensagem'
-              }
+              aria-label={isGrumpy ? t.hero.mascotAriaGrumpy : t.hero.mascotAriaIdle}
               className={`relative -mb-1 h-[62px] w-[100px] shrink-0 origin-bottom ${isGrumpy ? 'cursor-not-allowed' : 'cursor-pointer'} sm:-mb-1.5 sm:h-[76px] sm:w-[122px]`}
             >
               <svg

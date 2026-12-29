@@ -1,4 +1,5 @@
 import { siteConfig } from '../../data/site'
+import { useI18n } from '../../i18n'
 import { ButtonLink } from './ButtonLink'
 
 interface ResumeButtonProps {
@@ -25,18 +26,21 @@ const downloadIcon = (
 )
 
 /** Pill CTA button that downloads the resume PDF configured in siteConfig. */
-export function ResumeButton({ label = 'Baixar currículo', disabled = false, onClick }: ResumeButtonProps) {
+export function ResumeButton({ label, disabled = false, onClick }: ResumeButtonProps) {
+  const { t } = useI18n()
+  const resolvedLabel = label ?? t.resume.downloadResume
+
   if (disabled) {
     return (
       <button
         type="button"
         disabled
-        title="Currículo temporariamente indisponível"
-        aria-label={label === 'Baixar currículo' ? undefined : 'Baixar currículo'}
+        title={t.resume.resumeUnavailable}
+        aria-label={label ? t.resume.downloadResume : undefined}
         className="inline-flex h-11 min-w-[160px] cursor-not-allowed items-center justify-center gap-2 rounded-full border border-line bg-bubble px-7 text-sm font-bold tracking-wider text-ink-soft opacity-75"
       >
         {downloadIcon}
-        {label}
+        {resolvedLabel}
       </button>
     )
   }
@@ -46,12 +50,12 @@ export function ResumeButton({ label = 'Baixar currículo', disabled = false, on
       href={siteConfig.resumeUrl}
       download
       size="md"
-      aria-label={label === 'Baixar currículo' ? undefined : 'Baixar currículo'}
+      aria-label={label ? t.resume.downloadResume : undefined}
       onClick={onClick}
       className="gap-2"
     >
       {downloadIcon}
-      {label}
+      {resolvedLabel}
     </ButtonLink>
   )
 }

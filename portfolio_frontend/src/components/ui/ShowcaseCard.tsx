@@ -1,5 +1,6 @@
 import { useState, type FocusEvent, type ReactNode } from 'react'
 import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
+import { useI18n } from '../../i18n'
 import type { ProjectKind } from '../../types'
 import { ExternalIcon, ExternalLink } from './ExternalLink'
 import { PlaceholderImage } from './PlaceholderImage'
@@ -100,6 +101,8 @@ export function ShowcaseCard({
   meta,
   previewImage,
 }: ShowcaseCardProps) {
+  const { t } = useI18n()
+  const badgeLabel = badge ? t.showcase.projectKinds[badge] : undefined
   const visibleSkills = selectCardSkills(skills, badge, awardBadge)
   const hasSkills = visibleSkills.length > 0
   const preview = image && previewImage && previewImage !== image ? previewImage : undefined
@@ -126,7 +129,7 @@ export function ShowcaseCard({
       </div>
 
       {/* Link principal cobrindo todo o card */}
-      <a href={getProjectHref(id)} onClick={handleSpaLinkClick} aria-label={`Ver detalhes de ${title}`} className="absolute inset-0 z-10 rounded-tile" />
+      <a href={getProjectHref(id)} onClick={handleSpaLinkClick} aria-label={t.showcase.cardViewDetailsAria(title)} className="absolute inset-0 z-10 rounded-tile" />
 
       <div className="pointer-events-none relative z-20 flex flex-1 min-w-0 items-center justify-between gap-3 border-t border-line/70 bg-panel px-4 py-3.5 text-ink">
         <div className="min-w-0 flex-1">
@@ -137,7 +140,7 @@ export function ShowcaseCard({
           <div className="mt-2 flex flex-nowrap items-center gap-1.5 overflow-hidden">
             {badge && (
               <span className={`inline-flex shrink-0 items-center rounded-[6px] px-2 py-0.5 text-xs font-bold tracking-[0.02em] ${BADGE_VARIANT_CLASSES[badge]}`}>
-                {badge}
+                {badgeLabel}
               </span>
             )}
             {awardBadge && (
@@ -162,7 +165,7 @@ export function ShowcaseCard({
         {externalUrl && (
           <ExternalLink
             href={externalUrl}
-            aria-label={`Abrir ${title}`}
+            aria-label={t.showcase.cardOpenExternalAria(title)}
             className="pointer-events-auto relative z-30 -m-1.5 grid size-8 shrink-0 place-items-center rounded-full text-ink-soft transition-colors duration-200 hover:bg-page hover:text-ink"
           >
             <ExternalIcon className="size-4" />

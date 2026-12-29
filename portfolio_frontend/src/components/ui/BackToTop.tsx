@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { useI18n } from '../../i18n'
 
 export function BackToTop() {
+  const { t } = useI18n()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -16,7 +18,7 @@ export function BackToTop() {
         event.preventDefault()
         window.scrollTo({ top: 0, behavior: 'smooth' })
       }}
-      aria-label="Voltar ao topo"
+      aria-label={t.backToTop.ariaLabel}
       tabIndex={isVisible ? 0 : -1}
       aria-hidden={!isVisible}
       className={`fixed right-4 bottom-5 z-30 grid size-12 place-items-center rounded-full bg-ink text-white shadow-raised transition-[opacity,translate,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-ink/85 sm:right-6 sm:bottom-6 ${

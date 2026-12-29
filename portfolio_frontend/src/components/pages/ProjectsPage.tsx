@@ -1,7 +1,7 @@
 import { useRef } from 'react'
-import { allProjects, allShowcaseSections } from '../../data/content'
 import { getProjectsHref, handleSpaLinkClick, navigate } from '../../hooks/useProjectRoute'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
+import { useI18n } from '../../i18n'
 import type { ShowcaseSectionId } from '../../types'
 import { Container } from '../ui/Container'
 import { ShowcaseCard } from '../ui/ShowcaseCard'
@@ -12,6 +12,7 @@ interface ProjectsPageProps {
 
 /** Full catalog of all published portfolio projects, filterable by section. */
 export function ProjectsPage({ activeSection }: ProjectsPageProps) {
+  const { t, allProjects, allShowcaseSections } = useI18n()
   const scope = useRef<HTMLDivElement>(null)
   useScrollReveal(scope)
 
@@ -20,10 +21,10 @@ export function ProjectsPage({ activeSection }: ProjectsPageProps) {
     : undefined
 
   const visibleItems = currentSection ? currentSection.items : allProjects
-  const headingTitle = currentSection ? currentSection.title : 'Todos os projetos'
+  const headingTitle = currentSection ? currentSection.title : t.projectsPage.allProjectsTitle
   const headingSubtitle = currentSection
     ? currentSection.subtitle
-    : 'Catálogo completo de desenvolvimento, design e código aberto'
+    : t.projectsPage.allProjectsSubtitle
 
   const handleFilterClick = (sectionId?: ShowcaseSectionId) => {
     navigate(getProjectsHref(sectionId))
@@ -41,7 +42,7 @@ export function ProjectsPage({ activeSection }: ProjectsPageProps) {
             <svg viewBox="0 0 20 20" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12.5 15L7.5 10l5-5" />
             </svg>
-            Voltar ao início
+            {t.projectsPage.backToHome}
           </a>
 
           <header className="mt-8">
@@ -50,11 +51,11 @@ export function ProjectsPage({ activeSection }: ProjectsPageProps) {
               <span className="text-primary">.</span>
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
-              {headingSubtitle} ({visibleItems.length} {visibleItems.length === 1 ? 'projeto' : 'projetos'}).
+              {headingSubtitle} ({t.projectsPage.projectCount(visibleItems.length)}).
             </p>
           </header>
 
-          <nav aria-label="Filtrar projetos por seção" className="mt-6 flex flex-wrap items-center gap-2">
+          <nav aria-label={t.projectsPage.filterNavLabel} className="mt-6 flex flex-wrap items-center gap-2">
             <button
               type="button"
               aria-pressed={!activeSection}
@@ -65,7 +66,7 @@ export function ProjectsPage({ activeSection }: ProjectsPageProps) {
                   : 'border border-line bg-panel text-ink-soft hover:bg-page hover:text-ink'
               }`}
             >
-              Todos
+              {t.projectsPage.filterAll}
               <span className={!activeSection ? 'text-white/80' : 'text-ink-muted'}>({allProjects.length})</span>
             </button>
 

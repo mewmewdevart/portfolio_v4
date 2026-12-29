@@ -1,4 +1,5 @@
-import { profile, siteConfig, skillGroups } from '../../data/site'
+import { siteConfig } from '../../data/site'
+import { useI18n } from '../../i18n'
 // Usados pela lista de destaques rápidos (comentada abaixo):
 // import { getProjectHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import { PlaceholderImage } from '../ui/PlaceholderImage'
@@ -34,6 +35,9 @@ const QUICK_HIGHLIGHTS = [
 */
 
 export function AboutSection() {
+  const { t, data } = useI18n()
+  const { profile, skillGroups, siteMeta } = data
+
   return (
     <section id="sobre" aria-labelledby="about-title" className="px-2 sm:px-4">
       <div className="mx-auto grid max-w-[740px] gap-6 md:grid-cols-2 md:gap-6">
@@ -41,7 +45,7 @@ export function AboutSection() {
           <div className="flex items-center gap-4">
             <PlaceholderImage
               src="/image_profile.webp"
-              label={`Foto de ${siteConfig.name}`}
+              label={t.about.profilePhotoLabel(siteConfig.name)}
               loading="eager"
               fetchPriority="high"
               className="size-[72px] shrink-0 rounded-full object-top"
@@ -52,7 +56,7 @@ export function AboutSection() {
                 <span className="text-primary">.</span>
               </h1>
               <p className="mt-0.5 text-xs text-ink-soft">
-                {siteConfig.shortName} · {siteConfig.location}
+                {siteConfig.shortName} · {siteMeta.location}
               </p>
             </div>
           </div>

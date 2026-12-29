@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { getProjectsHref, handleSpaLinkClick } from '../../hooks/useProjectRoute'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
+import { useI18n } from '../../i18n'
 import type { SectionTone, ShowcaseItem, ShowcaseSectionId, TitleEffect } from '../../types'
 import { ButtonLink } from '../ui/ButtonLink'
 import { Container } from '../ui/Container'
@@ -19,6 +20,7 @@ interface ShowcaseSectionProps {
 
 /** Shared showcase grid displaying up to 6 curated projects per section, with a "Ver mais" CTA when more exist. */
 export function ShowcaseSection({ id, title, subtitle, effect, tone, items, totalCount }: ShowcaseSectionProps) {
+  const { t } = useI18n()
   const scope = useRef<HTMLElement>(null)
   useScrollReveal(scope)
   const titleId = `${id}-title`
@@ -52,9 +54,9 @@ export function ShowcaseSection({ id, title, subtitle, effect, tone, items, tota
             <ButtonLink
               href={getProjectsHref(id)}
               onClick={handleSpaLinkClick}
-              aria-label={`Ver todos os ${totalCount} projetos de ${title}`}
+              aria-label={t.showcase.viewAllAriaLabel(totalCount ?? items.length, title)}
             >
-              Ver mais
+              {t.showcase.viewMore}
             </ButtonLink>
           </div>
         )}

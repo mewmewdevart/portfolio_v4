@@ -4,9 +4,9 @@ import { faEnvelope } from '@fortawesome/free-solid-svg-icons/faEnvelope'
 import { faLink } from '@fortawesome/free-solid-svg-icons/faLink'
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark'
 import { useEffect, useRef, type RefObject } from 'react'
-import { linksProfile } from '../../data/links'
 import { siteConfig } from '../../data/site'
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard'
+import { useI18n } from '../../i18n'
 import { LogoMark } from '../layout/LogoMark'
 import { ExternalLink } from './ExternalLink'
 import { SocialIcon } from './SocialIcon'
@@ -37,6 +37,8 @@ function WhatsAppIcon({ className = 'size-5' }: { className?: string }) {
 
 /** Accessible share modal matching the portfolio design system (card preview + copy, WhatsApp, email, LinkedIn). */
 export function ShareLinksModal({ isOpen, onClose, returnFocusRef }: ShareLinksModalProps) {
+  const { t, data } = useI18n()
+  const { linksProfile } = data
   const { copyState, copied, copy } = useCopyToClipboard()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
@@ -95,13 +97,13 @@ export function ShareLinksModal({ isOpen, onClose, returnFocusRef }: ShareLinksM
       <div className="p-5 sm:p-6">
         <div className="relative flex items-center justify-center">
           <h2 id="share-links-title" className="text-base font-bold text-ink">
-            Compartilhar Links da Larissa
+            {t.shareModal.title}
           </h2>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            aria-label="Fechar modal de compartilhamento"
+            aria-label={t.shareModal.closeAria}
             className="absolute right-0 grid size-11 place-items-center rounded-full border border-line bg-page text-ink transition-colors hover:border-ink/25 hover:bg-bubble/70"
           >
             <FaIcon icon={faXmark} className="size-4" />
@@ -122,21 +124,21 @@ export function ShareLinksModal({ isOpen, onClose, returnFocusRef }: ShareLinksM
             <button
               type="button"
               onClick={handleCopy}
-              aria-label={copied ? 'Link copiado' : 'Copiar link'}
+              aria-label={copied ? t.shareModal.copiedLinkAria : t.shareModal.copyLinkAria}
               className={`${circleBtnBase} ${copied ? 'bg-primary text-white' : 'bg-secondary-soft text-ink hover:bg-secondary'
                 }`}
             >
               <FaIcon icon={copied ? faCheck : faLink} className="size-4" />
             </button>
             <span className="text-xs font-medium text-ink-soft">
-              {copied ? 'Copiado!' : copyState === 'error' ? 'Não copiou' : 'Copiar link'}
+              {copied ? t.shareModal.copied : copyState === 'error' ? t.shareModal.copyError : t.shareModal.copyLink}
             </span>
           </li>
 
           <li className="flex flex-col items-center gap-1.5">
             <ExternalLink
               href={whatsappHref}
-              aria-label="Compartilhar no WhatsApp"
+              aria-label={t.shareModal.shareWhatsappAria}
               className={`${circleBtnBase} border border-line bg-page text-ink hover:border-transparent hover:bg-[#128C7E] hover:text-white focus-visible:bg-[#128C7E] focus-visible:text-white`}
             >
               <WhatsAppIcon className="size-5" />
@@ -147,18 +149,18 @@ export function ShareLinksModal({ isOpen, onClose, returnFocusRef }: ShareLinksM
           <li className="flex flex-col items-center gap-1.5">
             <a
               href={mailHref}
-              aria-label="Compartilhar por E-mail"
+              aria-label={t.shareModal.shareEmailAria}
               className={`${circleBtnBase} border border-line bg-page text-ink hover:border-transparent hover:bg-accent-soft hover:text-ink focus-visible:bg-accent-soft`}
             >
               <FaIcon icon={faEnvelope} className="size-4" />
             </a>
-            <span className="text-xs font-medium text-ink-soft">E-mail</span>
+            <span className="text-xs font-medium text-ink-soft">{t.shareModal.emailLabel}</span>
           </li>
 
           <li className="flex flex-col items-center gap-1.5">
             <ExternalLink
               href={linkedInHref}
-              aria-label="Compartilhar no LinkedIn"
+              aria-label={t.shareModal.shareLinkedInAria}
               className={`${circleBtnBase} border border-line bg-page text-ink hover:border-transparent hover:bg-[#0A66C2] hover:text-white focus-visible:bg-[#0A66C2] focus-visible:text-white`}
             >
               <SocialIcon network="linkedin" className="size-4" />
@@ -169,9 +171,9 @@ export function ShareLinksModal({ isOpen, onClose, returnFocusRef }: ShareLinksM
 
         <span role="status" className="sr-only">
           {copied
-            ? 'Link copiado para a área de transferência.'
+            ? t.shareModal.statusCopied
             : copyState === 'error'
-              ? 'Não foi possível copiar. Selecione o endereço no cartão para copiar manualmente.'
+              ? t.shareModal.statusError
               : ''}
         </span>
       </div>

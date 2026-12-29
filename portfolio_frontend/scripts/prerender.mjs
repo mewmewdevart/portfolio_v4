@@ -40,7 +40,7 @@ function buildSeoHead(seo, siteName) {
     `    <meta name="robots" content="${escapeHtml(seo.robots)}" />`,
     `    <link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`,
     `    <meta property="og:type" content="${escapeHtml(seo.ogType)}" />`,
-    `    <meta property="og:locale" content="pt_BR" />`,
+    `    <meta property="og:locale" content="${escapeHtml(seo.ogLocale || 'pt_BR')}" />`,
     `    <meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
     `    <meta property="og:title" content="${escapeHtml(seo.ogTitle)}" />`,
     `    <meta property="og:description" content="${escapeHtml(seo.ogDescription)}" />`,

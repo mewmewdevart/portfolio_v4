@@ -51,13 +51,13 @@ type BodyField = 'descricao' | 'problema' | 'decisoes' | 'destaques' | 'resultad
 
 /** Títulos aceitos para cada seção do corpo (comparados sem acento e em minúsculas). */
 const SECTION_ALIASES: Record<BodyField, string[]> = {
-  descricao: ['sobre', 'sobre o projeto', 'descricao', 'visao geral', 'resumo'],
-  problema: ['problema', 'o problema', 'desafio', 'o desafio'],
-  decisoes: ['decisoes', 'decisoes de design', 'decisoes tecnicas', 'decisoes de projeto'],
-  destaques: ['destaques', 'entregas', 'principais entregas'],
-  resultados: ['resultados', 'numeros', 'impacto'],
-  reflexao: ['reflexao', 'aprendizados', 'o que aprendi'],
-  galeria: ['galeria', 'telas', 'imagens'],
+  descricao: ['sobre', 'sobre o projeto', 'descricao', 'visao geral', 'resumo', 'about', 'about the project', 'overview', 'summary'],
+  problema: ['problema', 'o problema', 'desafio', 'o desafio', 'problem', 'the problem', 'challenge', 'the challenge'],
+  decisoes: ['decisoes', 'decisoes de design', 'decisoes tecnicas', 'decisoes de projeto', 'decisions', 'design decisions', 'technical decisions'],
+  destaques: ['destaques', 'entregas', 'principais entregas', 'highlights', 'deliverables', 'key deliverables'],
+  resultados: ['resultados', 'numeros', 'impacto', 'results', 'metrics', 'impact'],
+  reflexao: ['reflexao', 'aprendizados', 'o que aprendi', 'reflection', 'learnings', 'what i learned'],
+  galeria: ['galeria', 'telas', 'imagens', 'gallery', 'screens', 'images'],
 }
 
 /** Campos que só podem vir do frontmatter (o corpo cuida dos demais). */
@@ -238,7 +238,8 @@ function textItems(blocks: Block[]): string[] {
   })
 }
 
-const LABEL_RE = /^(?:\*\*|__)?\s*(escolha|considerado|alternativas|alternativas consideradas|contexto)\s*:?\s*(?:\*\*|__)?\s*:?\s*/i
+const LABEL_RE =
+  /^(?:\*\*|__)?\s*(escolha|choice|considerado|considered|alternativas|alternativas consideradas|alternatives|contexto|context)\s*:?\s*(?:\*\*|__)?\s*:?\s*/i
 
 function parseDecision(title: string, blocks: Block[], file: string, warnings: string[]): ProjectDecision {
   const contexto: string[] = []
@@ -255,9 +256,9 @@ function parseDecision(title: string, blocks: Block[], file: string, warnings: s
       const label = LABEL_RE.exec(block.text)
       const kind = label?.[1].toLowerCase()
       const rest = label ? block.text.slice(label[0].length).trim() : block.text
-      if (kind === 'escolha') escolha = rest
-      else if (kind === 'contexto') contexto.push(rest)
-      else if (kind?.startsWith('alternativas') || kind === 'considerado') {
+      if (kind === 'escolha' || kind === 'choice') escolha = rest
+      else if (kind === 'contexto' || kind === 'context') contexto.push(rest)
+      else if (kind?.startsWith('alternativas') || kind === 'alternatives' || kind === 'considerado' || kind === 'considered') {
         if (rest) alternativas.push(rest)
       } else contexto.push(block.text)
     }
@@ -592,11 +593,16 @@ function parseProjectFile(
 /** Prefixo de família (<origem>-<nome>): "fiap-mutirao-citizen-tech" e "fiap-mutirao-design-system" são da mesma família. */
 const slugFamily = (slug: string) => slug.split('-').slice(0, 2).join('-')
 
-/** Lê todas as pastas de `content/` e monta os projetos por seção. */
-export function loadProjects(contentDir: string, publicDir: string): LoadedProjects {
+/**
+ * Lê todas as pastas de `content/` e monta os projetos por seção.
+ * Quando `locale` é informado (ex.: `'en'`), procura traduções em `content/<locale>/<pasta>/<arquivo>.md`
+ * e faz fallback automático para o arquivo base em português quando não existir tradução.
+ */
+export function loadProjects(contentDir: string, publicDir: string, locale?: string): LoadedProjects {
   const warnings: string[] = []
   const files: string[] = []
   const parsed: ParsedFile[] = []
+  const localeRoot = locale && locale !== 'pt-BR' ? path.join(contentDir, locale) : null
 
   for (const [folderName, folder] of Object.entries(FOLDERS)) {
     const dir = path.join(contentDir, folderName)
@@ -604,8 +610,14 @@ export function loadProjects(contentDir: string, publicDir: string): LoadedProje
     for (const name of fs.readdirSync(dir).sort()) {
       // Arquivos que começam com "_" (como _modelo.md) são ignorados.
       if (!name.toLowerCase().endsWith('.md') || name.startsWith('_')) continue
-      const filePath = path.join(dir, name)
-      files.push(filePath)
+      const baseFilePath = path.join(dir, name)
+      const localizedFilePath = localeRoot ? path.join(localeRoot, folderName, name) : null
+      const hasLocalized = Boolean(localizedFilePath && fs.existsSync(localizedFilePath))
+      const filePath = hasLocalized && localizedFilePath ? localizedFilePath : baseFilePath
+
+      files.push(baseFilePath)
+      if (hasLocalized && localizedFilePath) files.push(localizedFilePath)
+
       const item = parseProjectFile(filePath, folder, publicDir, warnings)
       if (item) parsed.push(item)
     }

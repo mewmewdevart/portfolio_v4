@@ -1,12 +1,14 @@
 import { siteConfig } from '../../data/site'
+import { useI18n } from '../../i18n'
 import { Container } from '../ui/Container'
 import { ContactCallout } from '../ui/ContactCallout'
 import { Copyright } from '../ui/Copyright'
 import { SocialLinks } from '../ui/SocialLinks'
 import { TileField } from '../ui/TileField'
 
-/** Contact footer: "Vamos conversar" call to action, e-mail, social links and credits, flanked by decorative tile fields. */
+/** Contact footer: call to action, e-mail, social links and credits, flanked by decorative tile fields. */
 export function Footer() {
+  const { t, data } = useI18n()
 
   return (
     <footer id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-panel py-16 sm:py-24">
@@ -18,10 +20,12 @@ export function Footer() {
             titleId="contact-title"
             title={
               <>
-                Vamos construir algo <span className="text-primary">juntos</span>.
+                {t.footer.titlePrefix}
+                <span className="text-primary">{t.footer.titleHighlight}</span>
+                {t.footer.titleSuffix}
               </>
             }
-            description="Tem um projeto ou só quer trocar uma ideia sobre design ou tecnologia? Me manda um e-mail ou me chama nas redes."
+            description={t.footer.description}
           >
             {/* E-mail is the main action; the networks below are the alternative. */}
             <div className="mt-5">
@@ -30,9 +34,9 @@ export function Footer() {
           </ContactCallout>
 
           <p className="mt-10 text-xs leading-relaxed text-ink-soft">
-            {siteConfig.name} · {siteConfig.role}
+            {siteConfig.name} · {data.siteMeta.role}
             <br />
-            {siteConfig.location}
+            {data.siteMeta.location}
           </p>
           <Copyright className="mt-2" />
         </div>

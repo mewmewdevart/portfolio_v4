@@ -13,13 +13,15 @@ import { BackToTop } from './components/ui/BackToTop'
 import { ClickStamp } from './components/ui/ClickStamp'
 import { ResumeButton } from './components/ui/ResumeButton'
 import { useAppRoute } from './hooks/useProjectRoute'
+import { I18nProvider, useI18n } from './i18n'
 
 interface AppProps {
   initialPath?: string
 }
 
-export default function App({ initialPath }: AppProps) {
-  const activeRoute = useAppRoute(initialPath)
+function AppContent({ initialPath }: AppProps) {
+  const { locale, bundle, allProjects } = useI18n()
+  const activeRoute = useAppRoute(initialPath, { locale, bundle, projects: allProjects })
 
   if (activeRoute?.type === 'links') {
     return (
@@ -60,5 +62,13 @@ export default function App({ initialPath }: AppProps) {
       <BackToTop />
       <ClickStamp />
     </div>
+  )
+}
+
+export default function App({ initialPath }: AppProps) {
+  return (
+    <I18nProvider>
+      <AppContent initialPath={initialPath} />
+    </I18nProvider>
   )
 }
